@@ -11,15 +11,27 @@ export const csvEditorMeta: ToolDefinition = {
     title: { fa: "ویرایشگر CSV", en: "CSV Editor" },
     seoTitle: {
         fa: "ویرایشگر CSV آنلاین به شکل جدول",
-        en: "CSV Editor: Edit CSV Files as a Table Online",
+        en: "CSV Editor: Edit CSV Files Online as a Table",
     },
     description: {
-        fa: "فایل CSV یا TSV را به شکل جدول باز کنید، خانه‌ها را ویرایش کنید، سطر و ستون بیفزایید یا حذف کنید، مرتب کنید و دوباره دانلود کنید.",
-        en: "Open a CSV or TSV file as a table, edit cells, add or delete rows and columns, sort, and download it again.",
+        fa: "فایل CSV را مثل یک جدول باز و ویرایش کنید: خانه‌ها را عوض کنید، سطر و ستون اضافه یا حذف کنید، مرتب کنید و دوباره ذخیره کنید. بی‌نیاز به اکسل و بی‌بارگذاری.",
+        en: "Open a CSV file as a table and edit it: change cells, add or delete rows and columns, sort, and save it again. No Excel needed, and nothing is uploaded.",
     },
     keywords: {
-        fa: ["ویرایشگر csv", "ویرایش فایل csv", "نمایش csv", "باز کردن csv"],
-        en: ["csv editor", "csv viewer", "edit csv online", "tsv editor", "csv table"],
+        fa: [
+            "ویرایشگر csv",
+            "ویرایش فایل csv آنلاین",
+            "باز کردن فایل csv",
+            "csv viewer",
+            "ویرایش csv بدون اکسل",
+        ],
+        en: [
+            "csv editor",
+            "edit csv online",
+            "csv viewer",
+            "open csv file online",
+            "csv editor without excel",
+        ],
     },
     presets: [],
     execution: "worker",
