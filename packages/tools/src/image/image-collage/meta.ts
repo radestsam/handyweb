@@ -10,16 +10,22 @@ export const imageCollageMeta: ToolDefinition = {
     tags: ["image", "collage", "grid", "photo"],
     title: { fa: "ساخت کلاژ عکس", en: "Image Collage Maker" },
     seoTitle: {
-        fa: "ساخت کلاژ عکس آنلاین بی‌بارگذاری",
-        en: "Image Collage Maker: Photo Grid Online",
+        fa: "ساخت کلاژ عکس آنلاین و رایگان",
+        en: "Image Collage Maker: Free Photo Grid Online",
     },
     description: {
-        fa: "چند عکس را در یک جدول با فاصله، نسبت و رنگ پس‌زمینه دلخواه کنار هم بگذارید و کلاژ را به JPEG، PNG یا WebP دانلود کنید.",
-        en: "Put several photos in a grid with the gap, cell ratio, and background color you choose, and download the collage as JPEG, PNG, or WebP.",
+        fa: "چند عکس را در یک جدول مرتب کنار هم بگذارید، فاصله، نسبت و رنگ پس‌زمینه را انتخاب کنید و کلاژ را دانلود کنید. عکس‌ها آپلود نمی‌شوند.",
+        en: "Put several photos side by side in a neat grid, choose the gap, ratio, and background color, and download your collage. Your photos are never uploaded.",
     },
     keywords: {
-        fa: ["ساخت کلاژ", "کلاژ عکس", "چسباندن عکس‌ها کنار هم"],
-        en: ["collage maker", "photo collage", "photo grid maker", "combine images"],
+        fa: ["ساخت کلاژ", "کلاژ عکس آنلاین", "چسباندن چند عکس کنار هم", "ساخت عکس ترکیبی"],
+        en: [
+            "collage maker",
+            "photo collage online",
+            "photo grid maker",
+            "combine photos into one",
+            "free collage maker",
+        ],
     },
     presets: [],
     execution: "main-thread",
