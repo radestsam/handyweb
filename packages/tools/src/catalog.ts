@@ -143,6 +143,7 @@ import { pwaManifestGeneratorMeta } from "./developer/pwa-manifest-generator/met
 import { htmlTableGeneratorMeta } from "./developer/html-table-generator/meta";
 import { iframeGeneratorMeta } from "./developer/iframe-generator/meta";
 import { codeScreenshotMeta } from "./developer/code-screenshot/meta";
+import { markdownTableEditorMeta } from "./developer/markdown-table-editor/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -293,4 +294,5 @@ export const catalog: readonly ToolDefinition[] = [
     htmlTableGeneratorMeta,
     iframeGeneratorMeta,
     codeScreenshotMeta,
+    markdownTableEditorMeta,
 ];
