@@ -114,4 +114,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "json-to-code": () => import("./developer/json-to-code/ui"),
     "json-schema-generator": () => import("./developer/json-schema-generator/ui"),
     "json-tree-viewer": () => import("./developer/json-tree-viewer/ui"),
+    "jsonpath-tester": () => import("./developer/jsonpath-tester/ui"),
 };
