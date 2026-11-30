@@ -114,6 +114,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | JSON String Escaper and Unescaper   | Developer                | `packages/tools/src/developer/json-string`             | None                                                                                                        |
 | JSON to Code                        | Developer                | `packages/tools/src/developer/json-to-code`            | None                                                                                                        |
 | JSON Schema Generator               | Developer                | `packages/tools/src/developer/json-schema-generator`   | None                                                                                                        |
+| JSON Tree Viewer                    | Developer                | `packages/tools/src/developer/json-tree-viewer`        | None                                                                                                        |
 
 ## Add a Tool
 

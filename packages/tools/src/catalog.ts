@@ -107,6 +107,7 @@ import { mimeTypesMeta } from "./network/mime-types/meta";
 import { ipRangesMeta } from "./network/ip-ranges/meta";
 import { jsonToCodeMeta } from "./developer/json-to-code/meta";
 import { jsonSchemaGeneratorMeta } from "./developer/json-schema-generator/meta";
+import { jsonTreeViewerMeta } from "./developer/json-tree-viewer/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -221,4 +222,5 @@ export const catalog: readonly ToolDefinition[] = [
     ipRangesMeta,
     jsonToCodeMeta,
     jsonSchemaGeneratorMeta,
+    jsonTreeViewerMeta,
 ];
