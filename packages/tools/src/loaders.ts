@@ -143,4 +143,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "readme-generator": () => import("./developer/readme-generator/ui"),
     "changelog-generator": () => import("./developer/changelog-generator/ui"),
     "license-picker": () => import("./developer/license-picker/ui"),
+    "dockerfile-generator": () => import("./developer/dockerfile-generator/ui"),
 };
