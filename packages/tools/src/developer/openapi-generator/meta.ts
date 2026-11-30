@@ -10,16 +10,22 @@ export const openApiGeneratorMeta: ToolDefinition = {
     tags: ["openapi", "swagger", "api", "yaml"],
     title: { fa: "ساخت سند OpenAPI", en: "OpenAPI Generator" },
     seoTitle: {
-        fa: "ساخت سند OpenAPI 3.1 از نمونه JSON",
-        en: "OpenAPI Generator: OpenAPI 3.1 from JSON Samples",
+        fa: "ساخت سند OpenAPI و Swagger از نمونه JSON",
+        en: "OpenAPI Generator: Swagger Spec from JSON",
     },
     description: {
-        fa: "مسیرهای API را با نمونه JSON درخواست و پاسخ بنویسید و یک سند OpenAPI 3.1 (Swagger) در YAML یا JSON بگیرید.",
-        en: "Describe API endpoints with JSON samples of the request and the response, and get an OpenAPI 3.1 (Swagger) document in YAML or JSON.",
+        fa: "مسیرهای API را با نمونه JSON درخواست و پاسخ تعریف کنید و یک سند OpenAPI 3.1 (Swagger) آماده به YAML یا JSON بگیرید. اسکیماها خودکار ساخته می‌شوند.",
+        en: "Describe your API endpoints with sample JSON requests and responses, and get a ready OpenAPI 3.1 (Swagger) spec in YAML or JSON. Schemas are created for you.",
     },
     keywords: {
-        fa: ["ساخت openapi", "ساخت swagger", "مستند api", "openapi yaml"],
-        en: ["openapi generator", "swagger generator", "openapi from json", "create openapi spec"],
+        fa: ["ساخت swagger", "ساخت openapi", "مستندسازی api", "ساخت سند api از json"],
+        en: [
+            "openapi generator",
+            "swagger generator",
+            "openapi spec from json",
+            "create openapi yaml",
+            "api documentation generator",
+        ],
     },
     presets: [],
     execution: "main-thread",
