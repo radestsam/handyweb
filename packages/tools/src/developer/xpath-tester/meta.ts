@@ -10,16 +10,22 @@ export const xpathTesterMeta: ToolDefinition = {
     tags: ["xpath", "xml", "query", "test"],
     title: { fa: "آزمون XPath", en: "XPath Tester" },
     seoTitle: {
-        fa: "آزمون XPath روی XML در مرورگر",
-        en: "XPath Tester: Run XPath 1.0 on XML Online",
+        fa: "آزمون XPath آنلاین روی XML",
+        en: "XPath Tester: Test XPath Expressions Online",
     },
     description: {
-        fa: "یک عبارت XPath را روی XML اجرا کنید و گره‌های یافته را با مسیرشان، یا نتیجه عددی و رشته‌ای را ببینید. فضای نام‌ها هم پشتیبانی می‌شوند.",
-        en: "Run an XPath expression on XML, and see the matching nodes with their paths, or a number, string, or boolean result. Namespaces work too.",
+        fa: "عبارت XPath را روی XML امتحان کنید و گره‌های پیدا شده را با مسیرشان ببینید. توابعی مثل count() و sum() و فضای نام‌ها هم پشتیبانی می‌شوند.",
+        en: "Test an XPath expression on XML and see the matching nodes with their paths. Functions like count() and sum() and namespaces are supported.",
     },
     keywords: {
-        fa: ["آزمون xpath", "xpath", "جستجو در xml"],
-        en: ["xpath tester", "xpath evaluator", "xpath online", "test xpath", "xml query"],
+        fa: ["تست xpath", "xpath آنلاین", "جستجو در xml"],
+        en: [
+            "xpath tester",
+            "xpath online",
+            "test xpath expression",
+            "xpath evaluator",
+            "xml xpath query",
+        ],
     },
     presets: [],
     execution: "main-thread",
