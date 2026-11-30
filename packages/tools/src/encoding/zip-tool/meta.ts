@@ -10,16 +10,28 @@ export const zipToolMeta: ToolDefinition = {
     tags: ["zip", "archive", "unzip", "compress"],
     title: { fa: "باز کردن و ساخت ZIP", en: "ZIP Extractor and Creator" },
     seoTitle: {
-        fa: "باز کردن و ساخت ZIP در مرورگر، بی‌بارگذاری",
-        en: "ZIP Extractor and Creator: Unzip in Your Browser",
+        fa: "باز کردن و ساخت ZIP آنلاین، بی‌بارگذاری",
+        en: "ZIP Extractor and Creator: Unzip Files Online",
     },
     description: {
-        fa: "یک فایل ZIP را باز کنید و فایل‌هایش را جدا دانلود کنید، یا از چند فایل یک ZIP بسازید. فایل‌ها بارگذاری نمی‌شوند.",
-        en: "Open a ZIP file and download its files one by one, or make a ZIP from several files. Nothing is uploaded.",
+        fa: "فایل ZIP را در مرورگر باز کنید و هر فایل را جدا دانلود کنید، یا چند فایل را در یک ZIP بگذارید. فایل‌ها هرگز آپلود نمی‌شوند و نام‌های فارسی هم درست می‌مانند.",
+        en: "Open a ZIP file in your browser and download each file, or put several files into one ZIP. Your files are never uploaded.",
     },
     keywords: {
-        fa: ["باز کردن zip", "ساخت zip", "استخراج فایل zip", "فشرده سازی فایل"],
-        en: ["unzip online", "zip extractor", "create zip", "open zip file", "zip files"],
+        fa: [
+            "باز کردن فایل zip آنلاین",
+            "استخراج zip",
+            "ساخت فایل zip",
+            "فشرده سازی فایل آنلاین",
+            "unzip آنلاین",
+        ],
+        en: [
+            "unzip online",
+            "zip extractor",
+            "open zip file online",
+            "create zip file online",
+            "extract zip in browser",
+        ],
     },
     presets: [
         {
