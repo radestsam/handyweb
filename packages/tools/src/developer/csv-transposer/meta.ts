@@ -10,16 +10,22 @@ export const csvTransposerMeta: ToolDefinition = {
     tags: ["csv", "transpose", "table"],
     title: { fa: "جابه‌جایی سطر و ستون CSV", en: "CSV Transposer" },
     seoTitle: {
-        fa: "جابه‌جایی سطر و ستون CSV (ترانهاده)",
-        en: "CSV Transposer: Swap Rows and Columns",
+        fa: "جابه‌جایی سطر و ستون CSV آنلاین",
+        en: "CSV Transposer: Swap Rows and Columns Online",
     },
     description: {
-        fa: "سطرهای یک جدول CSV را به ستون و ستون‌ها را به سطر تبدیل کنید. خانه‌های درون گیومه و جداکننده نگه داشته می‌شوند.",
-        en: "Turn the rows of a CSV table into columns and the columns into rows. Quoted cells and the delimiter are kept.",
+        fa: "سطرهای جدول CSV را به ستون و ستون‌ها را به سطر تبدیل کنید؛ همان کار Transpose در اکسل، بدون اکسل و بی‌بارگذاری.",
+        en: "Turn the rows of a CSV table into columns and the columns into rows, like Transpose in Excel, without Excel and without uploading.",
     },
     keywords: {
-        fa: ["جابه‌جایی سطر و ستون", "ترانهاده csv", "تبدیل سطر به ستون"],
-        en: ["transpose csv", "csv transposer", "swap rows and columns", "rows to columns"],
+        fa: ["جابه‌جایی سطر و ستون", "ترانهاده جدول", "transpose csv", "تبدیل سطر به ستون اکسل"],
+        en: [
+            "transpose csv",
+            "csv transposer",
+            "swap rows and columns",
+            "convert rows to columns",
+            "transpose table online",
+        ],
     },
     presets: [],
     execution: "main-thread",
