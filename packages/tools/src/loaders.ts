@@ -121,4 +121,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "csv-column-manager": () => import("./developer/csv-column-manager/ui"),
     "curl-to-fetch": () => import("./developer/curl-to-fetch/ui"),
     "curl-builder": () => import("./developer/curl-builder/ui"),
+    "mock-data-generator": () => import("./developer/mock-data-generator/ui"),
 };

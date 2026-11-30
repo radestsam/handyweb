@@ -122,6 +122,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | CSV Column Manager                  | Developer                | `packages/tools/src/developer/csv-column-manager`      | None                                                                                                        |
 | cURL to Fetch Converter             | Developer                | `packages/tools/src/developer/curl-to-fetch`           | None                                                                                                        |
 | cURL Command Builder                | Developer                | `packages/tools/src/developer/curl-builder`            | None                                                                                                        |
+| Mock Data Generator                 | Developer                | `packages/tools/src/developer/mock-data-generator`     | None                                                                                                        |
 
 ## Add a Tool
 
