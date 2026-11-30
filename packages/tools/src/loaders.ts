@@ -124,4 +124,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "mock-data-generator": () => import("./developer/mock-data-generator/ui"),
     "env-editor": () => import("./developer/env-editor/ui"),
     "gitignore-generator": () => import("./developer/gitignore-generator/ui"),
+    "zip-tool": () => import("./encoding/zip-tool/ui"),
 };
