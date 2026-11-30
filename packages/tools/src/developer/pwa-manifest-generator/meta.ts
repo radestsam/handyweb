@@ -8,21 +8,21 @@ export const pwaManifestGeneratorMeta: ToolDefinition = {
     alsoIn: [],
     related: ["favicon-generator"],
     tags: ["pwa", "manifest", "web-app"],
-    title: { fa: "ساخت مانیفست PWA", en: "PWA Manifest Generator" },
+    title: { fa: "ساخت manifest برای PWA", en: "PWA Manifest Generator" },
     seoTitle: {
-        fa: "ساخت مانیفست PWA (manifest.webmanifest)",
-        en: "PWA Manifest Generator (manifest.webmanifest)",
+        fa: "ساخت manifest برای PWA (manifest.json)",
+        en: "PWA Manifest Generator (manifest.json)",
     },
     description: {
-        fa: "یک Web App Manifest با نام، رنگ‌ها، جهت راست‌به‌چپ و آیکون‌ها بسازید و برچسب‌های HTML آن را بگیرید. فیلدهای لازم برای نصب بررسی می‌شوند.",
-        en: "Make a Web App Manifest with names, colors, right-to-left direction, and icons, and get its HTML tags. The fields that installation needs are checked.",
+        fa: "فایل manifest وب‌اپ را با نام، رنگ‌ها، آیکون‌ها و جهت راست‌به‌چپ بسازید و تگ‌های HTML آن را بگیرید. موارد لازم برای نصب‌پذیری هم بررسی می‌شود.",
+        en: "Create your web app manifest with names, colors, icons, and right-to-left support, and get its HTML tags. Install requirements are checked too.",
     },
     keywords: {
-        fa: ["مانیفست pwa", "manifest.json", "وب اپ"],
+        fa: ["ساخت manifest pwa", "manifest.json", "وب اپ نصب‌شدنی"],
         en: [
             "pwa manifest generator",
-            "web app manifest",
             "manifest.json generator",
+            "web app manifest",
             "webmanifest",
         ],
     },
