@@ -379,7 +379,9 @@ export default function CsvEditor({ locale }: ToolUiProps) {
                             disabled={output === ""}
                             onClick={() =>
                                 downloadBlob(
-                                    new Blob(["﻿", output], { type: "text/csv;charset=utf-8" }),
+                                    new Blob(["\uFEFF", output], {
+                                        type: "text/csv;charset=utf-8",
+                                    }),
                                     delimiter === "\t" ? "table.tsv" : "table.csv",
                                 )
                             }
