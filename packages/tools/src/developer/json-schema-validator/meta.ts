@@ -6,7 +6,7 @@ export const jsonSchemaValidatorMeta: ToolDefinition = {
     aliases: ["json-schema", "validate-json-schema", "json-schema-checker"],
     category: "developer",
     alsoIn: [],
-    related: ["json-formatter", "json-diff"],
+    related: ["json-formatter", "json-diff", "json-schema-generator"],
     tags: ["json", "schema", "validate"],
     title: { fa: "بررسی JSON با JSON Schema", en: "JSON Schema Validator" },
     seoTitle: {

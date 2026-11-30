@@ -112,4 +112,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "mime-types": () => import("./network/mime-types/ui"),
     "ip-ranges": () => import("./network/ip-ranges/ui"),
     "json-to-code": () => import("./developer/json-to-code/ui"),
+    "json-schema-generator": () => import("./developer/json-schema-generator/ui"),
 };
