@@ -10,18 +10,18 @@ export const csvToChartMeta: ToolDefinition = {
     tags: ["csv", "chart", "graph", "png"],
     title: { fa: "ساخت نمودار از CSV", en: "CSV to Chart" },
     seoTitle: {
-        fa: "ساخت نمودار از CSV: میله‌ای، خطی و دایره‌ای",
-        en: "CSV to Chart: Bar, Line, and Pie Chart Maker",
+        fa: "ساخت نمودار از CSV و اکسل",
+        en: "CSV to Chart: Make Bar, Line, and Pie Charts",
     },
     description: {
-        fa: "یک جدول CSV را بچسبانید و نمودار میله‌ای، خطی یا دایره‌ای بسازید و آن را PNG دانلود کنید. عددهای فارسی هم خوانده می‌شوند.",
-        en: "Paste a CSV table, make a bar, line, or pie chart, and download it as a PNG. Persian digits are read too.",
+        fa: "داده CSV یا اکسل را بچسبانید و نمودار میله‌ای، خطی یا دایره‌ای بسازید و PNG آن را دانلود کنید. عددهای فارسی هم خوانده می‌شوند.",
+        en: "Paste CSV or Excel data, make a bar, line, or pie chart, and download it as a PNG. Persian digits work too.",
     },
     keywords: {
-        fa: ["ساخت نمودار", "نمودار از اکسل", "نمودار میله‌ای", "نمودار دایره‌ای"],
+        fa: ["ساخت نمودار آنلاین", "نمودار از اکسل", "نمودار میله‌ای", "نمودار دایره‌ای"],
         en: [
             "csv to chart",
-            "chart maker",
+            "chart maker online",
             "bar chart maker",
             "pie chart maker",
             "line graph maker",
