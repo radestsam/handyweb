@@ -21,21 +21,18 @@ export const jwtDecoderMeta: ToolDefinition = {
         en: "JWT Decoder and Builder: Read and Sign Tokens",
     },
     description: {
-        fa: "سربرگ و بدنه توکن JWT را بخوانید و زمان‌های exp، nbf و iat را به تاریخ ببینید، یا یک توکن تازه با HS256، RS256، PS256 یا ES256 بسازید و امضا کنید.",
-        en: "Read the header and payload of a JWT and see the exp, nbf, and iat times as dates, or build and sign a new token with HS256, RS256, PS256, or ES256.",
+        fa: "توکن JWT را بچسبانید تا هدر، payload و تاریخ انقضای آن را ببینید، یا توکن تازه‌ای با HS256، RS256 یا ES256 بسازید و امضا کنید. کلید از مرورگر بیرون نمی‌رود.",
+        en: "Paste a JWT to read its header, payload, and expiry date, or build and sign a new token with HS256, RS256, or ES256. Your key never leaves the browser.",
     },
     keywords: {
-        fa: ["jwt", "رمزگشایی jwt", "توکن", "خواندن توکن", "بررسی توکن", "ساخت jwt", "امضای jwt"],
+        fa: ["رمزگشایی jwt", "ساخت توکن jwt", "jwt decoder", "خواندن توکن", "امضای jwt"],
         en: [
             "jwt decoder",
-            "decode jwt",
-            "jwt parser",
-            "json web token",
-            "jwt payload",
-            "jwt exp",
             "jwt encoder",
             "jwt generator",
-            "sign jwt",
+            "decode jwt online",
+            "sign jwt hs256",
+            "jwt exp",
         ],
     },
     presets: [
