@@ -60,8 +60,8 @@ function syntaxError(position: number, en: string, fa: string): ToolFailure {
     );
 }
 
-const NAME_FIRST = /[A-Za-z_\u0080-￿]/;
-const NAME_CHAR = /[A-Za-z0-9_\u0080-￿]/;
+const NAME_FIRST = /[A-Za-z_\u0080-\uFFFF]/;
+const NAME_CHAR = /[A-Za-z0-9_\u0080-\uFFFF]/;
 const FUNCTIONS = new Set(["length", "count", "match", "search", "value"]);
 
 class Parser {
