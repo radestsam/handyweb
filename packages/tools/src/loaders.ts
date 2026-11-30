@@ -137,4 +137,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "json-to-html-table": () => import("./developer/json-to-html-table/ui"),
     "glob-tester": () => import("./developer/glob-tester/ui"),
     "xpath-tester": () => import("./developer/xpath-tester/ui"),
+    "css-selector-tester": () => import("./developer/css-selector-tester/ui"),
 };
