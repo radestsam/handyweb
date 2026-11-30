@@ -141,4 +141,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "mock-api-generator": () => import("./developer/mock-api-generator/ui"),
     "commit-message-generator": () => import("./developer/commit-message-generator/ui"),
     "readme-generator": () => import("./developer/readme-generator/ui"),
+    "changelog-generator": () => import("./developer/changelog-generator/ui"),
 };
