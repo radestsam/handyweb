@@ -14,12 +14,12 @@ export const jsonToHtmlTableMeta: ToolDefinition = {
         en: "JSON to HTML Table Converter with Preview",
     },
     description: {
-        fa: "یک آرایه یا شیء JSON را به کد جدول HTML با سرستون، جدول‌های تودرتو و CSS ساده تبدیل کنید و پیش‌نمایش آن را ببینید.",
-        en: "Convert a JSON array or object into HTML table code with headers, nested tables, and basic CSS, and see a preview.",
+        fa: "آرایه یا شیء JSON را به کد جدول HTML آماده تبدیل کنید؛ با سرستون، جدول‌های تو در تو و CSS ساده، و پیش از کپی نتیجه را ببینید.",
+        en: "Convert a JSON array or object into ready HTML table code, with headers, nested tables, and basic CSS, and preview it before you copy.",
     },
     keywords: {
-        fa: ["تبدیل json به html", "جدول html از json", "json به جدول"],
-        en: ["json to html table", "json to table", "convert json to html", "json table generator"],
+        fa: ["تبدیل json به html", "تبدیل json به جدول", "نمایش json در جدول"],
+        en: ["json to html table", "json to table", "convert json to html", "json table viewer"],
     },
     presets: [],
     execution: "main-thread",
