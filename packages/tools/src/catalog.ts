@@ -128,6 +128,7 @@ import { csvToSqlMeta } from "./developer/csv-to-sql/meta";
 import { csvToMarkdownMeta } from "./developer/csv-to-markdown/meta";
 import { jsonToSqlMeta } from "./developer/json-to-sql/meta";
 import { sqlToCsvMeta } from "./developer/sql-to-csv/meta";
+import { jsonToHtmlTableMeta } from "./developer/json-to-html-table/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -263,4 +264,5 @@ export const catalog: readonly ToolDefinition[] = [
     csvToMarkdownMeta,
     jsonToSqlMeta,
     sqlToCsvMeta,
+    jsonToHtmlTableMeta,
 ];

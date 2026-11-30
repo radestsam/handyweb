@@ -135,6 +135,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | CSV to Markdown Table               | Developer                | `packages/tools/src/developer/csv-to-markdown`         | None                                                                                                        |
 | JSON to SQL Converter               | Developer                | `packages/tools/src/developer/json-to-sql`             | None                                                                                                        |
 | SQL to CSV Converter                | Developer                | `packages/tools/src/developer/sql-to-csv`              | None                                                                                                        |
+| JSON to HTML Table                  | Developer                | `packages/tools/src/developer/json-to-html-table`      | None                                                                                                        |
 
 ## Add a Tool
 
