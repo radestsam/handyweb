@@ -3,7 +3,13 @@ import type { ToolDefinition } from "@handyweb/core";
 export const regexTesterMeta: ToolDefinition = {
     id: "regex-tester",
     slug: "regex-tester",
-    aliases: ["regex", "regexp-tester", "regular-expression-tester", "regex-checker"],
+    aliases: [
+        "regex",
+        "regexp-tester",
+        "regular-expression-tester",
+        "regex-checker",
+        "regex-explainer",
+    ],
     category: "developer",
     alsoIn: ["text"],
     related: ["text-diff", "unicode-explorer"],
@@ -14,12 +20,19 @@ export const regexTesterMeta: ToolDefinition = {
         en: "Regex Tester for JavaScript Regular Expressions",
     },
     description: {
-        fa: "یک الگوی regex جاوااسکریپت را روی نوشته بیازمایید، یافته‌ها و گروه‌ها را ببینید و از الگوهای کند آگاه شوید. با نوشته فارسی و \\p{…} هم کار می‌کند.",
-        en: "Test a JavaScript regular expression on text, see the matches and groups, and get a warning for slow patterns. It works with Persian text and \\p{…} too.",
+        fa: "الگوی regex جاوااسکریپت را روی متن امتحان کنید، تطابق‌ها و گروه‌ها را ببینید و توضیح ساده هر بخش الگو را بخوانید. با متن فارسی و \\p{…} هم کار می‌کند.",
+        en: "Test a JavaScript regex on your text, see the matches and groups, and read a plain explanation of each part of the pattern. Works with Persian text and \\p{…} too.",
     },
     keywords: {
-        fa: ["regex", "عبارت باقاعده", "الگوی جستجو", "تست regex", "ریجکس"],
-        en: ["regex tester", "regexp", "regular expression", "regex test", "javascript regex"],
+        fa: ["regex", "عبارت باقاعده", "الگوی جستجو", "تست regex", "ریجکس", "توضیح regex"],
+        en: [
+            "regex tester",
+            "regexp",
+            "regular expression",
+            "regex test",
+            "javascript regex",
+            "regex explainer",
+        ],
     },
     presets: [],
     execution: "worker",
