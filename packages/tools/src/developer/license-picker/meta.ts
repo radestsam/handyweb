@@ -11,20 +11,20 @@ export const licensePickerMeta: ToolDefinition = {
     title: { fa: "انتخاب مجوز متن‌باز", en: "Open Source License Picker" },
     seoTitle: {
         fa: "انتخاب مجوز متن‌باز و ساخت فایل LICENSE",
-        en: "Open Source License Picker and LICENSE Maker",
+        en: "Open Source License Picker and LICENSE File",
     },
     description: {
-        fa: "به چند پرسش پاسخ دهید و مجوزهای متن‌باز جور (MIT، Apache، GPL و دیگران) را ببینید. برای MIT، ISC و BSD فایل LICENSE با نام شما ساخته می‌شود.",
-        en: "Answer a few questions and see the open source licenses that fit (MIT, Apache, GPL, and others). For MIT, ISC, and BSD, get a LICENSE file with your name.",
+        fa: "نمی‌دانید MIT، Apache یا GPL؟ به چند پرسش ساده پاسخ دهید تا مجوزهای مناسب را ببینید، و فایل LICENSE را با نام خود بسازید.",
+        en: "Not sure between MIT, Apache, and GPL? Answer a few simple questions to see the licenses that fit, and make a LICENSE file with your name.",
     },
     keywords: {
-        fa: ["انتخاب مجوز", "مجوز متن‌باز", "mit یا gpl", "فایل license"],
+        fa: ["انتخاب مجوز", "مجوز متن باز", "فرق mit و gpl", "فایل license"],
         en: [
             "choose a license",
             "open source license picker",
             "mit vs gpl",
-            "license generator",
-            "license file",
+            "mit vs apache",
+            "license file generator",
         ],
     },
     presets: [],
