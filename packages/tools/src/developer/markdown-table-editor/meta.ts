@@ -10,12 +10,12 @@ export const markdownTableEditorMeta: ToolDefinition = {
     tags: ["markdown", "table", "editor", "format"],
     title: { fa: "ویرایشگر جدول Markdown", en: "Markdown Table Editor" },
     seoTitle: {
-        fa: "ویرایشگر جدول Markdown و مرتب کردن آن",
-        en: "Markdown Table Editor and Formatter",
+        fa: "ویرایشگر جدول Markdown آنلاین",
+        en: "Markdown Table Editor and Formatter Online",
     },
     description: {
-        fa: "یک جدول Markdown را بچسبانید یا از نو بسازید، خانه‌ها، سطرها، ستون‌ها و چینش را ویرایش کنید و جدول مرتب‌شده را کپی کنید.",
-        en: "Paste a Markdown table or start a new one, edit the cells, rows, columns, and alignment, and copy the tidy table.",
+        fa: "جدول Markdown را بچسبانید یا از صفر بسازید، خانه‌ها و ستون‌ها را مثل یک جدول ویرایش کنید و نسخه مرتب و هم‌تراز آن را کپی کنید.",
+        en: "Paste a Markdown table or start from scratch, edit cells and columns like a spreadsheet, and copy a neatly aligned version.",
     },
     keywords: {
         fa: ["جدول markdown", "ویرایش جدول markdown", "ساخت جدول مارک‌داون"],
@@ -23,7 +23,7 @@ export const markdownTableEditorMeta: ToolDefinition = {
             "markdown table editor",
             "markdown table generator",
             "format markdown table",
-            "md table",
+            "markdown table formatter",
         ],
     },
     presets: [],
