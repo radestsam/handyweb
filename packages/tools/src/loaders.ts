@@ -146,4 +146,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "dockerfile-generator": () => import("./developer/dockerfile-generator/ui"),
     "nginx-config-generator": () => import("./developer/nginx-config-generator/ui"),
     "pwa-manifest-generator": () => import("./developer/pwa-manifest-generator/ui"),
+    "html-table-generator": () => import("./developer/html-table-generator/ui"),
 };
