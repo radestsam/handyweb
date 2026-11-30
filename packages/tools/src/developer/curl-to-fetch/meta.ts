@@ -14,17 +14,22 @@ export const curlToFetchMeta: ToolDefinition = {
         en: "cURL to Fetch Converter: JavaScript and Python",
     },
     description: {
-        fa: "یک فرمان curl را به کد fetch جاوااسکریپت یا requests پایتون تبدیل کنید. سرآیندها، بدنه JSON، فرم و احراز هویت پایه خوانده می‌شوند.",
-        en: "Convert a curl command into JavaScript fetch code or Python requests code. Headers, JSON bodies, forms, and basic auth are read.",
+        fa: "فرمان curl را بچسبانید و کد آماده fetch جاوااسکریپت یا requests پایتون بگیرید؛ با هدرها، بدنه JSON، فرم و Basic Auth. هیچ درخواستی فرستاده نمی‌شود.",
+        en: "Paste a curl command and get ready JavaScript fetch or Python requests code, with headers, JSON body, forms, and basic auth. No request is ever sent.",
     },
     keywords: {
-        fa: ["تبدیل curl به fetch", "تبدیل curl به پایتون", "curl به جاوااسکریپت"],
+        fa: [
+            "تبدیل curl به fetch",
+            "تبدیل curl به پایتون",
+            "تبدیل curl به جاوااسکریپت",
+            "curl به requests",
+        ],
         en: [
             "curl to fetch",
             "curl to javascript",
-            "curl to python",
+            "curl to python requests",
             "curl converter",
-            "curl to requests",
+            "convert curl to code",
         ],
     },
     presets: [
