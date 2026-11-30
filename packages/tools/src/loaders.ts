@@ -120,4 +120,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "csv-transposer": () => import("./developer/csv-transposer/ui"),
     "csv-column-manager": () => import("./developer/csv-column-manager/ui"),
     "curl-to-fetch": () => import("./developer/curl-to-fetch/ui"),
+    "curl-builder": () => import("./developer/curl-builder/ui"),
 };
