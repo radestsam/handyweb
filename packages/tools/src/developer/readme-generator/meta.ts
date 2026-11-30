@@ -9,17 +9,19 @@ export const readmeGeneratorMeta: ToolDefinition = {
     related: ["markdown-editor"],
     tags: ["readme", "markdown", "github", "documentation"],
     title: { fa: "ساخت فایل README", en: "README Generator" },
-    seoTitle: {
-        fa: "ساخت فایل README برای GitHub به فارسی و انگلیسی",
-        en: "README Generator for GitHub Projects",
-    },
+    seoTitle: { fa: "ساخت فایل README برای گیت‌هاب", en: "README Generator for GitHub Projects" },
     description: {
-        fa: "نام، شرح، ویژگی‌ها، نصب، کاربرد و مجوز پروژه را بنویسید و یک README.md مرتب با سرفصل‌های فارسی یا انگلیسی بگیرید.",
-        en: "Fill in the name, description, features, installation, usage, and license of a project, and get a tidy README.md with English or Persian headings.",
+        fa: "نام، توضیح، ویژگی‌ها، نصب و مجوز پروژه را وارد کنید و یک README.md مرتب برای گیت‌هاب با سرفصل‌های فارسی یا انگلیسی بگیرید.",
+        en: "Fill in your project's name, description, features, install steps, and license, and get a tidy README.md for GitHub with English or Persian headings.",
     },
     keywords: {
-        fa: ["ساخت readme", "readme گیت‌هاب", "فایل readme فارسی"],
-        en: ["readme generator", "github readme generator", "readme.md template", "create readme"],
+        fa: ["ساخت readme", "فایل readme گیت‌هاب", "نمونه readme فارسی"],
+        en: [
+            "readme generator",
+            "github readme generator",
+            "readme.md template",
+            "create readme file",
+        ],
     },
     presets: [],
     execution: "main-thread",
