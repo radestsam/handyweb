@@ -3,7 +3,13 @@ import type { ToolDefinition } from "@handyweb/core";
 export const base64Meta: ToolDefinition = {
     id: "base64",
     slug: "base64",
-    aliases: ["base64-encoder", "base64-decoder", "base64-encode", "base64-decode"],
+    aliases: [
+        "base64-encoder",
+        "base64-decoder",
+        "base64-encode",
+        "base64-decode",
+        "basic-auth-encoder",
+    ],
     category: "encoding",
     alsoIn: ["developer"],
     related: ["json-formatter", "url-encoding"],
@@ -27,6 +33,15 @@ export const base64Meta: ToolDefinition = {
             title: { fa: "رمزگشایی Base64", en: "Base64 Decoder" },
             keywords: { fa: ["رمزگشایی"], en: ["decode"] },
             options: { mode: "decode" },
+        },
+        {
+            id: "basic-auth",
+            title: { fa: "ساخت سرآیند Basic Auth", en: "Basic Auth Header Generator" },
+            keywords: {
+                fa: ["basic auth", "سرآیند authorization"],
+                en: ["basic auth header", "basic authentication encoder", "authorization header"],
+            },
+            options: { mode: "basic-auth" },
         },
     ],
     execution: "main-thread",
