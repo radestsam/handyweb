@@ -69,11 +69,13 @@ The filter field at the top of the tool sidebar is the site search. Press `/` or
 ## Privacy Checks
 
 - A tool marked `local` never sends its input, its output, or a file name over the network.
-- The site has no analytics, trackers, remote fonts, or third-party scripts.
-- The only browser storage keys are `handyweb:theme` and `handyweb:locale`. The site stores no user content.
-- A Content-Security-Policy blocks every script, style, font, and request that does not come from the site. The build writes it as headers for the host and as a meta tag in each page, from `apps/web/security-headers.json`. See [security-headers.md](security-headers.md).
+- The only third-party script is Google Analytics through Google Tag Manager (`apps/web/src/analytics.ts`). It does not load in automated browsers (`navigator.webdriver`), so tests and CI send no visits.
+- The only browser storage keys are `handyweb:theme` and `handyweb:locale`, plus the `_ga` cookies of Google Analytics. The site stores no user content.
+- A Content-Security-Policy blocks every script, style, font, and request that does not come from the site or from the Google Analytics hosts. The build writes it as headers for the host and as a meta tag in each page, from `apps/web/security-headers.json`. See [security-headers.md](security-headers.md).
 
 `tests/privacy/tools.spec.ts` opens every published tool in both languages and runs it with its example input. It fails on a request to another origin, on a request that contains the input or the result, and on any other stored data. The one exception is the static file cache of the service worker (see "Offline Use"): it may hold only files of the site, with no query string and no tool input or output in the URL.
+
+`tests/privacy/analytics.spec.ts` turns the analytics tag on, answers the Google hosts locally, runs three tools, and fails if any request URL or body to Google holds the tool input or result.
 
 ## Offline Use
 
