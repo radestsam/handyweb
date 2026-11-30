@@ -1,16 +1,22 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { ObjectUrls } from "@handyweb/core/files";
-import { decodeImage, renderToBlob, type OutputType } from "@handyweb/core/image";
+import { downloadBlob, ObjectUrls } from "@handyweb/core/files";
+import {
+    decodeImage,
+    makePreviewSource,
+    previewScale,
+    renderToBlob,
+    type OutputType,
+} from "@handyweb/core/image";
 import { toToolError, type ToolError } from "@handyweb/core/runtime";
 import {
     Button,
     ErrorMessage,
     FileDrop,
+    LivePreview,
     Segmented,
     UI_STRINGS,
     type ToolUiProps,
 } from "@handyweb/core/ui";
-import { ResultCard } from "../shared/cards";
 import { shared } from "../shared/i18n";
 import { strings } from "./i18n";
 import { collageLayout, defaultColumns, MAX_IMAGES, placeImage, type Fit } from "./logic";
@@ -36,12 +42,11 @@ export default function ImageCollage({ locale }: ToolUiProps) {
     const [fit, setFit] = useState<Fit>("cover");
     const [background, setBackground] = useState("#ffffff");
     const [format, setFormat] = useState<OutputType>("image/jpeg");
-    const [result, setResult] = useState<{
-        url: string;
-        blob: Blob;
-        width: number;
-        height: number;
-    } | null>(null);
+    // Each photo is decoded once: the full bitmap for the file, a small copy for the preview.
+    const [decoded, setDecoded] = useState<
+        Record<string, { full: ImageBitmap; small: ImageBitmap }>
+    >({});
+    const cache = useRef(new Map<string, { full: ImageBitmap; small: ImageBitmap }>());
     const [error, setError] = useState<ToolError | null>(null);
     const [busy, setBusy] = useState(false);
     const columnsId = useId();
@@ -49,12 +54,38 @@ export default function ImageCollage({ locale }: ToolUiProps) {
 
     useEffect(() => {
         const store = urls.current;
-        return () => store.revokeAll();
+        const bitmaps = cache.current;
+        return () => {
+            store.revokeAll();
+            for (const { full, small } of bitmaps.values()) {
+                if (small !== full) small.close();
+                full.close();
+            }
+        };
     }, []);
+
+    useEffect(() => {
+        let current = true;
+        void (async () => {
+            for (const item of items) {
+                if (cache.current.has(item.url)) continue;
+                try {
+                    const full = (await decodeImage(item.file)).bitmap;
+                    const small = (await makePreviewSource(full, 600)).image;
+                    cache.current.set(item.url, { full, small });
+                } catch (caught) {
+                    if (current) setError(toToolError(caught));
+                }
+            }
+            if (current) setDecoded(Object.fromEntries(cache.current));
+        })();
+        return () => {
+            current = false;
+        };
+    }, [items]);
 
     const cols = columns || defaultColumns(items.length);
     const add = (files: File[]) => {
-        setResult(null);
         setError(null);
         const room = MAX_IMAGES - items.length;
         setItems([
@@ -67,57 +98,62 @@ export default function ImageCollage({ locale }: ToolUiProps) {
         const [item] = next.splice(index, 1);
         next.splice(Math.min(Math.max(index + offset, 0), next.length), 0, item as Item);
         setItems(next);
-        setResult(null);
     };
 
-    const make = async () => {
+    const ready = items.length > 0 && items.every((item) => decoded[item.url]);
+    const layout = collageLayout({
+        count: Math.max(1, items.length),
+        columns: cols,
+        width: Number(width),
+        cellRatio: RATIOS[ratio] ?? 1,
+        gap: Number(gap),
+    });
+    const scale = previewScale(layout.width, layout.height);
+
+    /** Draws the collage at a scale, with the full bitmaps (file) or the small copies (preview). */
+    const draw = (context: CanvasRenderingContext2D, scale: number, size: "full" | "small") => {
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+        context.fillStyle = background;
+        context.fillRect(0, 0, layout.width, layout.height);
+        items.forEach((item, i) => {
+            const bitmaps = decoded[item.url];
+            const cell = layout.cells[i];
+            if (!bitmaps || !cell) return;
+            const { full } = bitmaps;
+            const source = bitmaps[size];
+            const { from, to } = placeImage(full, cell, fit);
+            const k = source.width / full.width;
+            context.drawImage(
+                source,
+                from.x * k,
+                from.y * k,
+                from.width * k,
+                from.height * k,
+                to.x,
+                to.y,
+                to.width,
+                to.height,
+            );
+        });
+    };
+
+    const download = async () => {
         setBusy(true);
         setError(null);
-        if (result) urls.current.revoke(result.url);
-        setResult(null);
-        const bitmaps: ImageBitmap[] = [];
         try {
-            for (const item of items) bitmaps.push((await decodeImage(item.file)).bitmap);
-            const layout = collageLayout({
-                count: bitmaps.length,
-                columns: cols,
-                width: Number(width),
-                cellRatio: RATIOS[ratio] ?? 1,
-                gap: Number(gap),
-            });
             const blob = await renderToBlob(
                 layout.width,
                 layout.height,
-                (context) => {
-                    context.fillStyle = background;
-                    context.fillRect(0, 0, layout.width, layout.height);
-                    bitmaps.forEach((bitmap, i) => {
-                        const { from, to } = placeImage(bitmap, layout.cells[i] as never, fit);
-                        context.drawImage(
-                            bitmap,
-                            from.x,
-                            from.y,
-                            from.width,
-                            from.height,
-                            to.x,
-                            to.y,
-                            to.width,
-                            to.height,
-                        );
-                    });
-                },
+                (context) => draw(context, 1, "full"),
                 format,
             );
-            setResult({
-                url: urls.current.create(blob),
+            downloadBlob(
                 blob,
-                width: layout.width,
-                height: layout.height,
-            });
+                `collage.${format === "image/jpeg" ? "jpg" : format === "image/png" ? "png" : "webp"}`,
+            );
         } catch (caught) {
             setError(toToolError(caught));
         } finally {
-            for (const bitmap of bitmaps) bitmap.close();
             setBusy(false);
         }
     };
@@ -153,8 +189,14 @@ export default function ImageCollage({ locale }: ToolUiProps) {
                                     aria-label={`${t("remove")}: ${item.file.name}`}
                                     onClick={() => {
                                         urls.current.revoke(item.url);
+                                        const bitmaps = cache.current.get(item.url);
+                                        if (bitmaps) {
+                                            if (bitmaps.small !== bitmaps.full)
+                                                bitmaps.small.close();
+                                            bitmaps.full.close();
+                                            cache.current.delete(item.url);
+                                        }
                                         setItems(items.filter((_, i) => i !== index));
-                                        setResult(null);
                                     }}
                                 >
                                     ×
@@ -239,32 +281,42 @@ export default function ImageCollage({ locale }: ToolUiProps) {
                     ]}
                 />
             </div>
-            <div>
-                <Button
-                    variant="primary"
-                    disabled={items.length === 0 || busy}
-                    onClick={() => void make()}
-                    data-tool-run=""
+            {ready && (
+                <section
+                    className="flex flex-col gap-3 rounded-2xl border border-border bg-bg p-4"
+                    aria-label={shared.result[locale]}
                 >
-                    {busy ? UI_STRINGS.working[locale] : t("make")}
-                </Button>
-            </div>
-            {error && <ErrorMessage error={error} locale={locale} />}
-            {result && (
-                <ResultCard
-                    locale={locale}
-                    url={result.url}
-                    blob={result.blob}
-                    name={`collage.${format === "image/jpeg" ? "jpg" : format === "image/png" ? "png" : "webp"}`}
-                    width={result.width}
-                    height={result.height}
-                    sourceBytes={0}
-                />
+                    <LivePreview
+                        source={{ image: decoded[items[0]!.url]!.small, scale }}
+                        width={layout.width}
+                        height={layout.height}
+                        draw={(context) => draw(context, scale, "small")}
+                        label={shared.result[locale]}
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                        <span
+                            className="tabular-nums"
+                            dir="ltr"
+                        >{`${layout.width} × ${layout.height}`}</span>
+                        <Button
+                            variant="primary"
+                            disabled={busy}
+                            onClick={() => void download()}
+                            data-tool-run=""
+                        >
+                            {busy ? UI_STRINGS.working[locale] : UI_STRINGS.download[locale]}
+                        </Button>
+                    </div>
+                </section>
             )}
+            {items.length > 0 && !ready && !error && (
+                <p className="text-sm text-muted">{UI_STRINGS.working[locale]}</p>
+            )}
+            {error && <ErrorMessage error={error} locale={locale} />}
             <input
                 type="hidden"
                 readOnly
-                value={result ? `${result.width}x${result.height}` : ""}
+                value={ready ? `${layout.width}x${layout.height}` : ""}
                 data-tool-output=""
             />
             <p className="text-xs text-muted">{shared.metadata[locale]}</p>

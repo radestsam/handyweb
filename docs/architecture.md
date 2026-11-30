@@ -46,6 +46,8 @@ Every page has a Persian and an English URL: `/fa/...` and `/en/...`. `/` goes t
 
 Each published tool gets a page per language at `/<locale>/tools/<slug>/`. An alias slug is a redirect page to the canonical one, and the sitemap leaves it out. `?preset=<id>` opens a tool with the options of one of its presets. The tool code loads on demand, so a page never loads the code of another tool.
 
+Image tools show their result live. `usePreviewSource` makes a small copy of the image (at most 1,200 px on the long side), and `LivePreview` redraws it on a canvas, at most once per frame, each time a setting changes (`@handyweb/core/image` and `@handyweb/core/ui`). The tool draws with one function, and the download runs the same function on the full image, so the file matches the preview. The compressor, the converter, and the favicon generator make their real result a short time after the last change, so they show the true file size.
+
 ## Source Links
 
 Each tool page links to the source folder of the tool at the release tag `v<version>`. `<version>` is the `version` field of the root `package.json`. The link is set in `apps/web/src/release.ts`. Tag each release `v<version>` on the commit that is deployed, so every link opens the code that the site runs.

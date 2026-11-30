@@ -16,5 +16,4 @@ export const strings = {
     cover: { fa: "پر کردن (برش)", en: "Fill (crop)" },
     contain: { fa: "جا دادن کامل", en: "Fit whole" },
     background: { fa: "رنگ پس‌زمینه", en: "Background" },
-    make: { fa: "ساخت کلاژ", en: "Make the collage" },
 } as const satisfies Record<string, LocalizedText>;
