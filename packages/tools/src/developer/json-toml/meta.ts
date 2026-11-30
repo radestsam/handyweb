@@ -8,18 +8,24 @@ export const jsonTomlMeta: ToolDefinition = {
     alsoIn: [],
     related: ["json-yaml", "json-formatter", "yaml-formatter"],
     tags: ["toml", "json", "convert", "config"],
-    title: { fa: "تبدیل TOML به JSON", en: "TOML and JSON Converter" },
+    title: { fa: "تبدیل TOML به JSON", en: "TOML to JSON Converter" },
     seoTitle: {
         fa: "تبدیل TOML به JSON و JSON به TOML آنلاین",
-        en: "TOML and JSON Converter: TOML to JSON and Back",
+        en: "TOML to JSON Converter (and JSON to TOML)",
     },
     description: {
-        fa: "فایل TOML (مانند Cargo.toml یا pyproject.toml) را به JSON تبدیل کنید یا JSON را به TOML. خطاها با شماره خط نشان داده می‌شوند.",
-        en: "Convert a TOML file (such as Cargo.toml or pyproject.toml) to JSON, or JSON to TOML. Errors show their line number.",
+        fa: "فایل TOML مثل Cargo.toml یا pyproject.toml را به JSON تبدیل کنید یا برعکس. اگر TOML خطا داشته باشد، شماره خط آن نشان داده می‌شود.",
+        en: "Convert a TOML file like Cargo.toml or pyproject.toml to JSON, or JSON to TOML. If the TOML has an error, you see its line number.",
     },
     keywords: {
-        fa: ["تبدیل toml به json", "تبدیل json به toml", "toml"],
-        en: ["toml to json", "json to toml", "toml converter", "toml validator", "toml parser"],
+        fa: ["تبدیل toml به json", "تبدیل json به toml", "بررسی فایل toml"],
+        en: [
+            "toml to json",
+            "json to toml",
+            "toml converter",
+            "toml validator",
+            "toml parser online",
+        ],
     },
     presets: [
         {
