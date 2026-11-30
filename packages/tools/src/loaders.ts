@@ -142,4 +142,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "commit-message-generator": () => import("./developer/commit-message-generator/ui"),
     "readme-generator": () => import("./developer/readme-generator/ui"),
     "changelog-generator": () => import("./developer/changelog-generator/ui"),
+    "license-picker": () => import("./developer/license-picker/ui"),
 };
