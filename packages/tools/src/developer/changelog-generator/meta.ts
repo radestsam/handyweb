@@ -10,20 +10,20 @@ export const changelogGeneratorMeta: ToolDefinition = {
     tags: ["changelog", "git", "release", "conventional-commits"],
     title: { fa: "ساخت تغییرنامه (Changelog)", en: "Changelog Generator" },
     seoTitle: {
-        fa: "ساخت تغییرنامه (Changelog) از پیام‌های کامیت",
-        en: "Changelog Generator from Git Commit Messages",
+        fa: "ساخت تغییرنامه (Changelog) از کامیت‌ها",
+        en: "Changelog Generator from Git Commits",
     },
     description: {
-        fa: "خروجی git log را بچسبانید و یک بخش CHANGELOG.md به شیوه Keep a Changelog یا Conventional Changelog بگیرید که بر پایه نوع کامیت گروه‌بندی شده است.",
-        en: "Paste the output of git log and get a CHANGELOG.md section in the Keep a Changelog or Conventional Changelog style, grouped by commit type.",
+        fa: "خروجی git log را بچسبانید و یک بخش CHANGELOG.md مرتب بر پایه Keep a Changelog بگیرید؛ کامیت‌ها بر اساس نوع گروه‌بندی می‌شوند.",
+        en: "Paste your git log and get a clean CHANGELOG.md section in the Keep a Changelog style, with commits grouped by type.",
     },
     keywords: {
-        fa: ["تغییرنامه", "changelog", "یادداشت انتشار"],
+        fa: ["ساخت changelog", "تغییرنامه نرم‌افزار", "یادداشت انتشار"],
         en: [
             "changelog generator",
             "release notes generator",
             "keep a changelog",
-            "conventional changelog",
+            "generate changelog from git log",
         ],
     },
     presets: [],
