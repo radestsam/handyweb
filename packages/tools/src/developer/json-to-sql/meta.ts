@@ -10,16 +10,22 @@ export const jsonToSqlMeta: ToolDefinition = {
     tags: ["json", "sql", "insert", "database"],
     title: { fa: "تبدیل JSON به SQL", en: "JSON to SQL Converter" },
     seoTitle: {
-        fa: "تبدیل JSON به SQL با CREATE TABLE و INSERT",
-        en: "JSON to SQL Converter: CREATE TABLE and INSERT",
+        fa: "تبدیل JSON به SQL: دستور INSERT و CREATE TABLE",
+        en: "JSON to SQL Converter: INSERT and CREATE TABLE",
     },
     description: {
-        fa: "یک آرایه JSON از شیءها را به دستورهای CREATE TABLE و INSERT برای PostgreSQL، MySQL، SQLite یا SQL Server تبدیل کنید.",
-        en: "Convert a JSON array of objects into CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite, or SQL Server.",
+        fa: "آرایه JSON را به دستورهای INSERT و CREATE TABLE برای MySQL، PostgreSQL، SQLite یا SQL Server تبدیل کنید. کلیدها ستون می‌شوند و داده تو در تو به JSON.",
+        en: "Turn a JSON array into INSERT and CREATE TABLE statements for MySQL, PostgreSQL, SQLite, or SQL Server. Keys become columns and nested data becomes JSON.",
     },
     keywords: {
         fa: ["تبدیل json به sql", "json به insert", "وارد کردن json به mysql"],
-        en: ["json to sql", "json to insert statements", "json to mysql", "json to postgresql"],
+        en: [
+            "json to sql",
+            "json to sql insert",
+            "json to mysql",
+            "json to postgresql",
+            "import json into sql",
+        ],
     },
     presets: [],
     execution: "main-thread",
