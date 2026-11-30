@@ -8,18 +8,18 @@ export const jsonXmlMeta: ToolDefinition = {
     alsoIn: [],
     related: ["xml-formatter", "json-formatter", "json-yaml"],
     tags: ["json", "xml", "convert"],
-    title: { fa: "تبدیل JSON به XML", en: "JSON and XML Converter" },
+    title: { fa: "تبدیل JSON به XML", en: "JSON to XML Converter" },
     seoTitle: {
         fa: "تبدیل JSON به XML و XML به JSON آنلاین",
-        en: "JSON and XML Converter: JSON to XML and Back",
+        en: "JSON to XML Converter (and XML to JSON)",
     },
     description: {
-        fa: "JSON را به XML یا XML را به JSON تبدیل کنید. ویژگی‌ها، متن و عنصرهای تکراری با یک قاعده روشن نگاشته می‌شوند.",
-        en: "Convert JSON to XML or XML to JSON. Attributes, text, and repeated elements follow one clear mapping.",
+        fa: "JSON را به XML یا XML را به JSON تبدیل کنید. ویژگی‌ها با @ و عنصرهای تکراری به شکل آرایه می‌آیند تا تبدیل در هر دو سو قابل پیش‌بینی باشد.",
+        en: "Convert JSON to XML or XML to JSON online. Attributes use @ and repeated elements become arrays, so the result is predictable both ways.",
     },
     keywords: {
-        fa: ["تبدیل json به xml", "تبدیل xml به json", "json xml"],
-        en: ["json to xml", "xml to json", "json xml converter", "convert xml to json"],
+        fa: ["تبدیل json به xml", "تبدیل xml به json", "مبدل json و xml"],
+        en: ["json to xml", "xml to json", "json to xml converter", "convert xml to json online"],
     },
     presets: [
         {
