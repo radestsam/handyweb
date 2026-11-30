@@ -150,4 +150,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "iframe-generator": () => import("./developer/iframe-generator/ui"),
     "code-screenshot": () => import("./developer/code-screenshot/ui"),
     "markdown-table-editor": () => import("./developer/markdown-table-editor/ui"),
+    "csv-to-chart": () => import("./developer/csv-to-chart/ui"),
 };
