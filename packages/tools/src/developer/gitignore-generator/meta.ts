@@ -11,20 +11,26 @@ export const gitignoreGeneratorMeta: ToolDefinition = {
     title: { fa: "ساخت فایل .gitignore", en: ".gitignore Generator" },
     seoTitle: {
         fa: "ساخت فایل .gitignore برای هر زبان و ویرایشگر",
-        en: ".gitignore Generator for Languages and Editors",
+        en: ".gitignore Generator for Any Language and IDE",
     },
     description: {
-        fa: "زبان‌ها، فریم‌ورک‌ها، ویرایشگرها و سیستم‌عامل‌های پروژه را برگزینید و یک فایل .gitignore بی‌تکرار بسازید.",
-        en: "Choose the languages, frameworks, editors, and operating systems of your project, and make one .gitignore file without repeated lines.",
+        fa: "زبان، فریم‌ورک، ویرایشگر و سیستم‌عامل پروژه را انتخاب کنید و یک فایل .gitignore کامل و بی‌تکرار بگیرید؛ برای Node، Python، Go، Android و بیشتر.",
+        en: "Pick your languages, frameworks, editor, and OS, and get one complete .gitignore file without repeated lines, for Node, Python, Go, Android, and more.",
     },
     keywords: {
-        fa: ["ساخت gitignore", "فایل gitignore", "gitignore نود", "gitignore پایتون"],
+        fa: [
+            "ساخت gitignore",
+            "فایل gitignore",
+            "gitignore برای node",
+            "gitignore پایتون",
+            "gitignore اندروید",
+        ],
         en: [
             "gitignore generator",
-            "create gitignore",
-            "gitignore node",
-            "gitignore python",
+            "create gitignore file",
             "gitignore template",
+            "gitignore for node",
+            "gitignore for python",
         ],
     },
     presets: [],
