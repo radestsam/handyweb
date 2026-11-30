@@ -8,18 +8,23 @@ export const csvTsvMeta: ToolDefinition = {
     alsoIn: [],
     related: ["json-csv"],
     tags: ["csv", "tsv", "convert", "table"],
-    title: { fa: "تبدیل CSV به TSV", en: "CSV and TSV Converter" },
+    title: { fa: "تبدیل CSV به TSV", en: "CSV to TSV Converter" },
     seoTitle: {
         fa: "تبدیل CSV به TSV و TSV به CSV آنلاین",
-        en: "CSV and TSV Converter: CSV to TSV and Back",
+        en: "CSV to TSV Converter (and TSV to CSV)",
     },
     description: {
-        fa: "جدول CSV را به TSV (جداشده با تب) یا TSV را به CSV تبدیل کنید. خانه‌های درون گیومه درست خوانده می‌شوند.",
-        en: "Convert a CSV table to TSV (tab-separated) or TSV to CSV. Quoted cells are read correctly.",
+        fa: "CSV را به TSV (جداشده با تب) یا برعکس تبدیل کنید. خانه‌هایی که ویرگول یا گیومه دارند درست می‌مانند و خروجی TSV را می‌توانید مستقیم در اکسل بچسبانید.",
+        en: "Convert CSV to TSV (tab-separated) or back. Cells with commas or quotes stay intact, and you can paste the TSV straight into Excel or Google Sheets.",
     },
     keywords: {
-        fa: ["تبدیل csv به tsv", "تبدیل tsv به csv", "جداشده با تب"],
-        en: ["csv to tsv", "tsv to csv", "tab separated values", "convert csv to tab delimited"],
+        fa: ["تبدیل csv به tsv", "تبدیل tsv به csv", "فایل جداشده با تب"],
+        en: [
+            "csv to tsv",
+            "tsv to csv",
+            "convert csv to tab delimited",
+            "tab separated values converter",
+        ],
     },
     presets: [
         {
