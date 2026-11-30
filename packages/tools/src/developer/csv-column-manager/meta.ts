@@ -14,16 +14,17 @@ export const csvColumnManagerMeta: ToolDefinition = {
         en: "CSV Column Manager: Remove, Reorder, Rename",
     },
     description: {
-        fa: "ستون‌های یک فایل CSV را برگزینید، حذف کنید، جابه‌جا کنید یا نام تازه بدهید و CSV تازه را کپی کنید.",
-        en: "Choose, remove, reorder, or rename the columns of a CSV file, and copy the new CSV.",
+        fa: "ستون‌های اضافه CSV را حذف کنید، ترتیبشان را عوض کنید یا نام تازه بدهید و فایل تازه را کپی کنید. داده هر ستون همراهش جابه‌جا می‌شود.",
+        en: "Delete the CSV columns you do not need, change their order, or rename them, and copy the new file. The data of each column moves with it.",
     },
     keywords: {
-        fa: ["حذف ستون csv", "جابه‌جایی ستون csv", "تغییر نام ستون csv"],
+        fa: ["حذف ستون csv", "تغییر ترتیب ستون csv", "تغییر نام ستون csv", "انتخاب ستون از csv"],
         en: [
-            "remove csv columns",
+            "remove columns from csv",
             "reorder csv columns",
             "rename csv columns",
-            "select csv columns",
+            "select columns from csv",
+            "csv column editor",
         ],
     },
     presets: [],
