@@ -11,20 +11,20 @@ export const envEditorMeta: ToolDefinition = {
     title: { fa: "ویرایشگر فایل .env", en: ".env File Editor" },
     seoTitle: {
         fa: "ویرایشگر فایل .env و ساخت .env.example",
-        en: ".env File Editor, Validator, and Example Maker",
+        en: ".env File Editor and .env.example Generator",
     },
     description: {
-        fa: "فایل .env را بخوانید، مشکل‌های آن را ببینید، مقدارهای محرمانه را پنهان کنید و .env.example، .env مرتب یا JSON بسازید.",
-        en: "Read a .env file, see its problems, hide secret values, and make a .env.example, a clean .env, or JSON.",
+        fa: "فایل .env را بچسبانید تا خطاها و کلیدهای تکراری را ببینید، رمزها پنهان بمانند و یک .env.example امن یا JSON بگیرید. چیزی ذخیره یا فرستاده نمی‌شود.",
+        en: "Paste a .env file to spot errors and duplicate keys, keep secrets hidden, and get a safe .env.example or JSON. Nothing is stored or sent.",
     },
     keywords: {
-        fa: ["فایل env", "dotenv", "ساخت env example", "تبدیل env به json"],
+        fa: ["فایل env", "ساخت env example", "تبدیل env به json", "بررسی فایل dotenv"],
         en: [
-            "env file editor",
+            ".env file editor",
+            "env example generator",
             "dotenv validator",
             "env to json",
-            "env example generator",
-            "dotenv",
+            "check .env file",
         ],
     },
     presets: [],
