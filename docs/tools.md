@@ -139,6 +139,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | Glob Tester                         | Developer                | `packages/tools/src/developer/glob-tester`             | None                                                                                                        |
 | XPath Tester                        | Developer                | `packages/tools/src/developer/xpath-tester`            | None                                                                                                        |
 | CSS Selector Tester                 | Developer                | `packages/tools/src/developer/css-selector-tester`     | None                                                                                                        |
+| Mock API Generator                  | Developer                | `packages/tools/src/developer/mock-api-generator`      | None                                                                                                        |
 
 ## Add a Tool
 
