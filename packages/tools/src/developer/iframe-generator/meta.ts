@@ -15,15 +15,15 @@ export const iframeGeneratorMeta: ToolDefinition = {
     tags: ["iframe", "embed", "youtube", "aparat", "html"],
     title: { fa: "ساخت کد iframe", en: "iFrame Generator" },
     seoTitle: {
-        fa: "ساخت کد iframe و جاسازی ویدیو یوتیوب و آپارات",
+        fa: "ساخت کد iframe و امبد ویدیو یوتیوب و آپارات",
         en: "iFrame Generator: Responsive Embed Code",
     },
     description: {
-        fa: "کد iframe واکنش‌گرا با عنوان، بارگذاری تنبل، sandbox و دسترسی‌ها بسازید. پیوندهای YouTube و آپارات خودکار به نشانی embed تبدیل می‌شوند.",
-        en: "Make responsive iframe code with a title, lazy loading, sandbox, and permissions. YouTube and Aparat links become embed links automatically.",
+        fa: "کد iframe واکنش‌گرا برای امبد ویدیو، نقشه یا صفحه بسازید. لینک یوتیوب و آپارات خودکار به لینک امبد تبدیل می‌شود.",
+        en: "Create responsive iframe code to embed a video, map, or page. YouTube and Aparat links are turned into embed links for you.",
     },
     keywords: {
-        fa: ["کد iframe", "جاسازی ویدیو", "embed آپارات", "embed یوتیوب"],
+        fa: ["کد iframe", "امبد ویدیو آپارات", "امبد یوتیوب", "قرار دادن ویدیو در سایت"],
         en: ["iframe generator", "embed code generator", "responsive iframe", "youtube embed code"],
     },
     presets: [],
