@@ -105,6 +105,7 @@ import { macFormatterMeta } from "./network/mac-formatter/meta";
 import { httpStatusMeta } from "./network/http-status/meta";
 import { mimeTypesMeta } from "./network/mime-types/meta";
 import { ipRangesMeta } from "./network/ip-ranges/meta";
+import { markdownTableEditorMeta } from "./developer/markdown-table-editor/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -217,4 +218,5 @@ export const catalog: readonly ToolDefinition[] = [
     httpStatusMeta,
     mimeTypesMeta,
     ipRangesMeta,
+    markdownTableEditorMeta,
 ];
