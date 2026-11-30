@@ -1,0 +1,61 @@
+import type { ToolDefinition } from "@handyweb/core";
+
+export const xpathTesterMeta: ToolDefinition = {
+    id: "xpath-tester",
+    slug: "xpath-tester",
+    aliases: ["xpath", "xpath-evaluator", "xpath-online"],
+    category: "developer",
+    alsoIn: [],
+    related: ["xml-formatter"],
+    tags: ["xpath", "xml", "query", "test"],
+    title: { fa: "آزمون XPath", en: "XPath Tester" },
+    seoTitle: {
+        fa: "آزمون XPath روی XML در مرورگر",
+        en: "XPath Tester: Run XPath 1.0 on XML Online",
+    },
+    description: {
+        fa: "یک عبارت XPath را روی XML اجرا کنید و گره‌های یافته را با مسیرشان، یا نتیجه عددی و رشته‌ای را ببینید. فضای نام‌ها هم پشتیبانی می‌شوند.",
+        en: "Run an XPath expression on XML, and see the matching nodes with their paths, or a number, string, or boolean result. Namespaces work too.",
+    },
+    keywords: {
+        fa: ["آزمون xpath", "xpath", "جستجو در xml"],
+        en: ["xpath tester", "xpath evaluator", "xpath online", "test xpath", "xml query"],
+    },
+    presets: [],
+    execution: "main-thread",
+    privacy: "local",
+    networkUse: "none",
+    maturity: "stable",
+    status: "published",
+    featured: false,
+    inputKinds: ["text"],
+    outputKinds: ["structured"],
+    limits: { maxInputBytes: 5_000_000 },
+    limitations: {
+        fa: "تنها XPath 1.0، چون مرورگرها XPath 2 و 3 ندارند. تا ۱٬۰۰۰ گره نشان داده می‌شود.",
+        en: "XPath 1.0 only, because browsers have no XPath 2 or 3. Up to 1,000 nodes are shown.",
+    },
+    guide: {
+        steps: [
+            { fa: "XML را بچسبانید.", en: "Paste the XML." },
+            { fa: "عبارت XPath را بنویسید.", en: "Type the XPath expression." },
+            {
+                fa: "گره‌ها یا نتیجه را بخوانید و کپی کنید.",
+                en: "Read and copy the nodes or the result.",
+            },
+        ],
+        faq: [
+            {
+                question: {
+                    fa: "چرا //item هیچ چیز نمی‌یابد؟",
+                    en: "Why does //item find nothing?",
+                },
+                answer: {
+                    fa: "اگر سند xmlns پیش‌فرض دارد، همه نام‌ها در آن فضای نام‌اند. با پیشوند بنویسید: //d:item.",
+                    en: "If the document has a default xmlns, every name is in that namespace. Write it with the prefix: //d:item.",
+                },
+            },
+        ],
+    },
+    example: '<library><book lang="fa"><title>Shahnameh</title></book></library>',
+};
