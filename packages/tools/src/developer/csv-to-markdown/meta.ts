@@ -10,20 +10,20 @@ export const csvToMarkdownMeta: ToolDefinition = {
     tags: ["csv", "markdown", "table"],
     title: { fa: "تبدیل CSV به جدول Markdown", en: "CSV to Markdown Table" },
     seoTitle: {
-        fa: "تبدیل CSV به جدول Markdown برای GitHub",
-        en: "CSV to Markdown Table Converter for GitHub",
+        fa: "تبدیل CSV به جدول Markdown، از اکسل هم",
+        en: "CSV to Markdown Table Converter",
     },
     description: {
-        fa: "یک جدول CSV یا خانه‌های کپی‌شده از Excel را به جدول Markdown (GFM) با چینش ستون‌ها و پیش‌نمایش تبدیل کنید.",
-        en: "Convert a CSV table, or cells copied from Excel, into a Markdown (GFM) table with column alignment and a preview.",
+        fa: "جدول CSV یا خانه‌های کپی‌شده از اکسل را به جدول Markdown مرتب برای GitHub، README یا وبلاگ تبدیل کنید؛ با چینش ستون‌ها و پیش‌نمایش.",
+        en: "Turn a CSV table, or cells copied from Excel, into a tidy Markdown table for GitHub, a README, or a blog, with column alignment and a preview.",
     },
     keywords: {
-        fa: ["تبدیل csv به markdown", "جدول markdown", "جدول گیت‌هاب"],
+        fa: ["تبدیل csv به markdown", "ساخت جدول markdown", "تبدیل اکسل به markdown"],
         en: [
             "csv to markdown",
             "csv to markdown table",
+            "excel to markdown table",
             "markdown table generator",
-            "excel to markdown",
         ],
     },
     presets: [],
