@@ -127,6 +127,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | .gitignore Generator                | Developer                | `packages/tools/src/developer/gitignore-generator`     | None                                                                                                        |
 | ZIP Extractor and Creator           | Encoding                 | `packages/tools/src/encoding/zip-tool`                 | None                                                                                                        |
 | OpenAPI Generator                   | Developer                | `packages/tools/src/developer/openapi-generator`       | `yaml`                                                                                                      |
+| OpenAPI Viewer                      | Developer                | `packages/tools/src/developer/openapi-viewer`          | `yaml`                                                                                                      |
 
 ## Add a Tool
 
