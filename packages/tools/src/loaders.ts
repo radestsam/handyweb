@@ -108,6 +108,7 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "code-reader": () => import("./qr/code-reader/ui"),
     "ip-calculator": () => import("./network/ip-calculator/ui"),
     "mac-formatter": () => import("./network/mac-formatter/ui"),
+    "nw-command-builder": () => import("./network/nw-command-builder/ui"),
     "http-status": () => import("./network/http-status/ui"),
     "mime-types": () => import("./network/mime-types/ui"),
     "ip-ranges": () => import("./network/ip-ranges/ui"),
