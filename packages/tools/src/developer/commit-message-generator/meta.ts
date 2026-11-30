@@ -11,19 +11,20 @@ export const commitMessageGeneratorMeta: ToolDefinition = {
     title: { fa: "ساخت پیام کامیت Git", en: "Git Commit Message Generator" },
     seoTitle: {
         fa: "ساخت پیام کامیت Git با Conventional Commits",
-        en: "Git Commit Message Generator (Conventional)",
+        en: "Git Commit Message Generator: Conventional",
     },
     description: {
-        fa: "نوع، دامنه، خلاصه و شرح تغییر را بنویسید و یک پیام کامیت Conventional Commits با بررسی طول و فرمان git commit بگیرید.",
-        en: "Fill in the type, scope, subject, and body of a change, and get a Conventional Commits message with length checks and the git commit command.",
+        fa: "نوع تغییر، دامنه و خلاصه را وارد کنید و یک پیام کامیت استاندارد Conventional Commits همراه با فرمان git commit آماده بگیرید. طول خطوط هم بررسی می‌شود.",
+        en: "Pick the change type, scope, and summary, and get a clean Conventional Commits message plus the ready git commit command. Line lengths are checked too.",
     },
     keywords: {
-        fa: ["پیام کامیت", "conventional commits", "کامیت گیت"],
+        fa: ["پیام کامیت", "نوشتن کامیت گیت", "conventional commits فارسی"],
         en: [
             "commit message generator",
             "conventional commits",
             "git commit message",
-            "semantic commit",
+            "semantic commit message",
+            "how to write a commit message",
         ],
     },
     presets: [],
