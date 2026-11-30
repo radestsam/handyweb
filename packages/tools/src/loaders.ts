@@ -145,4 +145,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "license-picker": () => import("./developer/license-picker/ui"),
     "dockerfile-generator": () => import("./developer/dockerfile-generator/ui"),
     "nginx-config-generator": () => import("./developer/nginx-config-generator/ui"),
+    "pwa-manifest-generator": () => import("./developer/pwa-manifest-generator/ui"),
 };

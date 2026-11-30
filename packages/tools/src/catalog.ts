@@ -139,6 +139,7 @@ import { changelogGeneratorMeta } from "./developer/changelog-generator/meta";
 import { licensePickerMeta } from "./developer/license-picker/meta";
 import { dockerfileGeneratorMeta } from "./developer/dockerfile-generator/meta";
 import { nginxConfigGeneratorMeta } from "./developer/nginx-config-generator/meta";
+import { pwaManifestGeneratorMeta } from "./developer/pwa-manifest-generator/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -285,4 +286,5 @@ export const catalog: readonly ToolDefinition[] = [
     licensePickerMeta,
     dockerfileGeneratorMeta,
     nginxConfigGeneratorMeta,
+    pwaManifestGeneratorMeta,
 ];
