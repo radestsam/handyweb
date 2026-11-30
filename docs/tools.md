@@ -132,6 +132,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | XML to CSV Converter                | Developer                | `packages/tools/src/developer/csv-xml`                 | None                                                                                                        |
 | CSV to TSV Converter                | Developer                | `packages/tools/src/developer/csv-tsv`                 | None                                                                                                        |
 | CSV to SQL Converter                | Developer                | `packages/tools/src/developer/csv-to-sql`              | None                                                                                                        |
+| CSV to Markdown Table               | Developer                | `packages/tools/src/developer/csv-to-markdown`         | None                                                                                                        |
 
 ## Add a Tool
 
