@@ -10,16 +10,16 @@ export const htmlTableGeneratorMeta: ToolDefinition = {
     tags: ["html", "table", "accessibility"],
     title: { fa: "ساخت جدول HTML", en: "HTML Table Generator" },
     seoTitle: {
-        fa: "ساخت جدول HTML دسترس‌پذیر از Excel",
-        en: "HTML Table Generator: Accessible HTML Tables",
+        fa: "ساخت جدول HTML آنلاین از اکسل",
+        en: "HTML Table Generator: Create Tables Online",
     },
     description: {
-        fa: "خانه‌های یک جدول را بنویسید یا از Excel بچسبانید و کد جدول HTML دسترس‌پذیر با caption و th scope بگیرید.",
-        en: "Type the cells of a table, or paste them from Excel, and get accessible HTML table code with a caption and th scope.",
+        fa: "خانه‌ها را بنویسید یا از اکسل بچسبانید و کد جدول HTML تمیز و دسترس‌پذیر با caption و سرستون بگیرید.",
+        en: "Type your cells or paste them from Excel, and get clean, accessible HTML table code with a caption and headers.",
     },
     keywords: {
-        fa: ["ساخت جدول html", "جدول html", "اکسل به html"],
-        en: ["html table generator", "html table maker", "excel to html table", "accessible table"],
+        fa: ["ساخت جدول html", "کد جدول html", "تبدیل اکسل به html"],
+        en: ["html table generator", "create html table", "excel to html table", "html table code"],
     },
     presets: [],
     execution: "main-thread",
