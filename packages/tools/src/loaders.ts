@@ -125,4 +125,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "env-editor": () => import("./developer/env-editor/ui"),
     "gitignore-generator": () => import("./developer/gitignore-generator/ui"),
     "zip-tool": () => import("./encoding/zip-tool/ui"),
+    "openapi-generator": () => import("./developer/openapi-generator/ui"),
 };
