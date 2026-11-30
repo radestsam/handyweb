@@ -10,16 +10,22 @@ export const openApiViewerMeta: ToolDefinition = {
     tags: ["openapi", "swagger", "api", "viewer"],
     title: { fa: "نمایشگر OpenAPI", en: "OpenAPI Viewer" },
     seoTitle: {
-        fa: "نمایشگر OpenAPI و Swagger بی‌بارگذاری",
-        en: "OpenAPI Viewer for Swagger and OpenAPI 3 Files",
+        fa: "نمایشگر OpenAPI و Swagger به‌صورت خوانا",
+        en: "OpenAPI Viewer: Read Swagger Files Online",
     },
     description: {
-        fa: "یک سند OpenAPI 3 یا Swagger 2.0 را بچسبانید و مسیرها، پارامترها، بدنه درخواست و پاسخ‌ها را به شکل خوانا ببینید.",
-        en: "Paste an OpenAPI 3 or Swagger 2.0 document, and read its operations, parameters, request bodies, and responses in a clear list.",
+        fa: "فایل OpenAPI 3 یا Swagger 2.0 را بچسبانید و همه مسیرها، پارامترها، بدنه درخواست و پاسخ‌ها را در یک فهرست مرتب و قابل جستجو ببینید.",
+        en: "Paste an OpenAPI 3 or Swagger 2.0 file and see every endpoint, parameter, request body, and response in a clean, searchable list.",
     },
     keywords: {
-        fa: ["نمایش openapi", "نمایش swagger", "مستند api", "خواندن swagger"],
-        en: ["openapi viewer", "swagger viewer", "view openapi spec", "openapi explorer"],
+        fa: ["نمایش swagger", "مشاهده فایل openapi", "خواندن مستند api", "swagger viewer"],
+        en: [
+            "openapi viewer",
+            "swagger viewer online",
+            "view openapi yaml",
+            "swagger ui alternative",
+            "openapi explorer",
+        ],
     },
     presets: [],
     execution: "main-thread",
