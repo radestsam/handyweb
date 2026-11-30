@@ -142,6 +142,7 @@ import { nginxConfigGeneratorMeta } from "./developer/nginx-config-generator/met
 import { pwaManifestGeneratorMeta } from "./developer/pwa-manifest-generator/meta";
 import { htmlTableGeneratorMeta } from "./developer/html-table-generator/meta";
 import { iframeGeneratorMeta } from "./developer/iframe-generator/meta";
+import { codeScreenshotMeta } from "./developer/code-screenshot/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -291,4 +292,5 @@ export const catalog: readonly ToolDefinition[] = [
     pwaManifestGeneratorMeta,
     htmlTableGeneratorMeta,
     iframeGeneratorMeta,
+    codeScreenshotMeta,
 ];

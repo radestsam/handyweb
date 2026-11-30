@@ -148,4 +148,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "pwa-manifest-generator": () => import("./developer/pwa-manifest-generator/ui"),
     "html-table-generator": () => import("./developer/html-table-generator/ui"),
     "iframe-generator": () => import("./developer/iframe-generator/ui"),
+    "code-screenshot": () => import("./developer/code-screenshot/ui"),
 };
