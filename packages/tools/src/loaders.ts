@@ -129,4 +129,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "openapi-viewer": () => import("./developer/openapi-viewer/ui"),
     "json-xml": () => import("./developer/json-xml/ui"),
     "csv-xml": () => import("./developer/csv-xml/ui"),
+    "csv-tsv": () => import("./developer/csv-tsv/ui"),
 };
