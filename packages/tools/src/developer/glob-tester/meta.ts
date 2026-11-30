@@ -11,15 +11,21 @@ export const globTesterMeta: ToolDefinition = {
     title: { fa: "آزمون الگوی glob", en: "Glob Tester" },
     seoTitle: {
         fa: "آزمون الگوی glob روی مسیر فایل‌ها",
-        en: "Glob Tester: Match File Paths with Patterns",
+        en: "Glob Tester: Test Glob Patterns Online",
     },
     description: {
-        fa: "الگوهای glob مانند src/**/*.ts و !*.test.ts را روی فهرستی از مسیرها بیازمایید و ببینید کدام مسیر با کدام الگو برابر است.",
-        en: "Test glob patterns such as src/**/*.ts and !*.test.ts on a list of paths, and see which path matches which pattern.",
+        fa: "الگوهای glob مثل src/**/*.ts و !*.test.ts را روی فهرست مسیرها امتحان کنید و ببینید کدام فایل انتخاب می‌شود و کدام الگو تصمیم گرفته است.",
+        en: "Try glob patterns like src/**/*.ts and !*.test.ts on a list of paths, and see which files match and which pattern decided.",
     },
     keywords: {
-        fa: ["آزمون glob", "الگوی glob", "wildcard"],
-        en: ["glob tester", "glob pattern", "glob matcher", "wildcard pattern test", "minimatch"],
+        fa: ["تست glob", "الگوی glob", "wildcard فایل", "تست الگوی gitignore"],
+        en: [
+            "glob tester",
+            "glob pattern tester",
+            "test glob pattern online",
+            "minimatch tester",
+            "wildcard path matcher",
+        ],
     },
     presets: [],
     execution: "main-thread",
