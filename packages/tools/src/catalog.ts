@@ -133,6 +133,7 @@ import { globTesterMeta } from "./developer/glob-tester/meta";
 import { xpathTesterMeta } from "./developer/xpath-tester/meta";
 import { cssSelectorTesterMeta } from "./developer/css-selector-tester/meta";
 import { mockApiGeneratorMeta } from "./developer/mock-api-generator/meta";
+import { commitMessageGeneratorMeta } from "./developer/commit-message-generator/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -273,4 +274,5 @@ export const catalog: readonly ToolDefinition[] = [
     xpathTesterMeta,
     cssSelectorTesterMeta,
     mockApiGeneratorMeta,
+    commitMessageGeneratorMeta,
 ];

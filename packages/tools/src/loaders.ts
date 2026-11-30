@@ -139,4 +139,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "xpath-tester": () => import("./developer/xpath-tester/ui"),
     "css-selector-tester": () => import("./developer/css-selector-tester/ui"),
     "mock-api-generator": () => import("./developer/mock-api-generator/ui"),
+    "commit-message-generator": () => import("./developer/commit-message-generator/ui"),
 };
