@@ -20,8 +20,8 @@ export const base64Meta: ToolDefinition = {
         en: "Base64 Encoder and Decoder Online (UTF-8)",
     },
     description: {
-        fa: "نوشته را به Base64 برگردانید یا Base64 را دوباره به نوشته درآورید. با UTF-8، نویسه‌های ایمن برای URL و نوشته فارسی کار می‌کند.",
-        en: "Encode text as Base64 or decode Base64 back to text. Supports UTF-8, the URL-safe alphabet, and Persian text.",
+        fa: "متن را به Base64 تبدیل کنید یا Base64 را به متن برگردانید، با پشتیبانی کامل از UTF-8 و متن فارسی. هدر Basic Auth هم می‌سازد و می‌خواند.",
+        en: "Encode text to Base64 or decode Base64 back to text, with full UTF-8 and Persian support. It also builds and reads Basic Auth headers.",
     },
     keywords: {
         fa: ["بیس۶۴", "بیس 64", "base64", "کدگذاری", "رمزگذاری", "رمزگشایی", "تبدیل متن"],
