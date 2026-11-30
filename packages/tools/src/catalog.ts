@@ -130,6 +130,7 @@ import { jsonToSqlMeta } from "./developer/json-to-sql/meta";
 import { sqlToCsvMeta } from "./developer/sql-to-csv/meta";
 import { jsonToHtmlTableMeta } from "./developer/json-to-html-table/meta";
 import { globTesterMeta } from "./developer/glob-tester/meta";
+import { xpathTesterMeta } from "./developer/xpath-tester/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -267,4 +268,5 @@ export const catalog: readonly ToolDefinition[] = [
     sqlToCsvMeta,
     jsonToHtmlTableMeta,
     globTesterMeta,
+    xpathTesterMeta,
 ];
