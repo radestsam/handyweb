@@ -122,6 +122,7 @@ import { zipToolMeta } from "./encoding/zip-tool/meta";
 import { openApiGeneratorMeta } from "./developer/openapi-generator/meta";
 import { openApiViewerMeta } from "./developer/openapi-viewer/meta";
 import { jsonXmlMeta } from "./developer/json-xml/meta";
+import { csvXmlMeta } from "./developer/csv-xml/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -251,4 +252,5 @@ export const catalog: readonly ToolDefinition[] = [
     openApiGeneratorMeta,
     openApiViewerMeta,
     jsonXmlMeta,
+    csvXmlMeta,
 ];

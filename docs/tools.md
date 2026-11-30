@@ -129,6 +129,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | OpenAPI Generator                   | Developer                | `packages/tools/src/developer/openapi-generator`       | `yaml`                                                                                                      |
 | OpenAPI Viewer                      | Developer                | `packages/tools/src/developer/openapi-viewer`          | `yaml`                                                                                                      |
 | JSON to XML Converter               | Developer                | `packages/tools/src/developer/json-xml`                | None                                                                                                        |
+| XML to CSV Converter                | Developer                | `packages/tools/src/developer/csv-xml`                 | None                                                                                                        |
 
 ## Add a Tool
 
