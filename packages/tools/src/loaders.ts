@@ -153,4 +153,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "csv-to-chart": () => import("./developer/csv-to-chart/ui"),
     "pivot-table": () => import("./developer/pivot-table/ui"),
     "json-toml": () => import("./developer/json-toml/ui"),
+    "image-collage": () => import("./image/image-collage/ui"),
 };

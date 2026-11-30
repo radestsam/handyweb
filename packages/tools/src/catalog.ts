@@ -147,6 +147,7 @@ import { markdownTableEditorMeta } from "./developer/markdown-table-editor/meta"
 import { csvToChartMeta } from "./developer/csv-to-chart/meta";
 import { pivotTableMeta } from "./developer/pivot-table/meta";
 import { jsonTomlMeta } from "./developer/json-toml/meta";
+import { imageCollageMeta } from "./image/image-collage/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -301,4 +302,5 @@ export const catalog: readonly ToolDefinition[] = [
     csvToChartMeta,
     pivotTableMeta,
     jsonTomlMeta,
+    imageCollageMeta,
 ];
