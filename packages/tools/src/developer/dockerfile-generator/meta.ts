@@ -14,16 +14,22 @@ export const dockerfileGeneratorMeta: ToolDefinition = {
         en: "Dockerfile Generator for Node, Python, and Go",
     },
     description: {
-        fa: "یک Dockerfile چندمرحله‌ای با کاربر غیرریشه و یک .dockerignore برای Node.js، Python، Go یا سایت ایستا بسازید.",
-        en: "Make a multi-stage Dockerfile with a non-root user, and a .dockerignore, for Node.js, Python, Go, or a static site.",
+        fa: "یک Dockerfile چندمرحله‌ای و امن با کاربر غیر root، به‌همراه .dockerignore برای Node.js، Python، Go یا سایت استاتیک بسازید.",
+        en: "Create a secure multi-stage Dockerfile with a non-root user, plus a .dockerignore, for Node.js, Python, Go, or a static site.",
     },
     keywords: {
-        fa: ["ساخت dockerfile", "داکر", "dockerfile نود", "dockerfile پایتون"],
+        fa: [
+            "ساخت dockerfile",
+            "داکر فایل",
+            "dockerfile نود",
+            "dockerfile پایتون",
+            "dockerfile گو",
+        ],
         en: [
             "dockerfile generator",
-            "dockerfile node",
-            "dockerfile python",
-            "dockerfile golang",
+            "dockerfile for node",
+            "dockerfile for python",
+            "golang dockerfile",
             "dockerignore",
         ],
     },
