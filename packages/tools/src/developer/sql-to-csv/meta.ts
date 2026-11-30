@@ -10,16 +10,22 @@ export const sqlToCsvMeta: ToolDefinition = {
     tags: ["sql", "csv", "insert", "dump"],
     title: { fa: "تبدیل SQL به CSV", en: "SQL to CSV Converter" },
     seoTitle: {
-        fa: "تبدیل SQL به CSV: خواندن دستورهای INSERT",
+        fa: "تبدیل SQL به CSV: خروجی گرفتن از INSERT",
         en: "SQL to CSV Converter for INSERT Statements",
     },
     description: {
-        fa: "سطرهای دستورهای INSERT یک فایل SQL (مانند خروجی mysqldump) را بخوانید و هر جدول را به CSV تبدیل کنید، بی آنکه SQL اجرا شود.",
-        en: "Read the rows of the INSERT statements of a SQL file (such as a mysqldump file), and turn each table into CSV, without running any SQL.",
+        fa: "فایل SQL یا خروجی mysqldump را بچسبانید و داده دستورهای INSERT هر جدول را به CSV برای اکسل بگیرید. هیچ SQLی اجرا نمی‌شود.",
+        en: "Paste a SQL file or a mysqldump export and get the data in its INSERT statements as CSV for Excel, one table at a time. No SQL is run.",
     },
     keywords: {
-        fa: ["تبدیل sql به csv", "insert به csv", "خروجی mysqldump به csv"],
-        en: ["sql to csv", "sql insert to csv", "sql dump to csv", "mysqldump to csv"],
+        fa: ["تبدیل sql به csv", "تبدیل sql به اکسل", "خروجی mysqldump به csv"],
+        en: [
+            "sql to csv",
+            "sql insert to csv",
+            "mysqldump to csv",
+            "sql to excel",
+            "convert sql dump to csv",
+        ],
     },
     presets: [],
     execution: "main-thread",
