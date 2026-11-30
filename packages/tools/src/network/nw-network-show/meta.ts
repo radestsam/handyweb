@@ -15,8 +15,8 @@ export const nwNetworkShowMeta: ToolDefinition = {
         en: "Show Network Settings with nw: Command",
     },
     description: {
-        fa: "فرمان nw network show را بسازید تا رابط‌ها، مسیرها، سرورهای DNS و پروکسی دستگاه خود را ببینید.",
-        en: "Build the nw network show command to list the interfaces, routes, DNS servers, and proxy settings of your own device. Handy before you report a network problem.",
+        fa: "فرمان nw network show را بسازید تا کارت‌های شبکه، مسیرها، سرورهای DNS و پروکسی دستگاه خود را ببینید. پیش از گزارش یک مشکل شبکه به کار می‌آید.",
+        en: "Build the nw network show command to see the network cards, routes, DNS servers, and proxy of your own device. Useful before you report a network problem.",
     },
     keywords: {
         fa: ["تنظیمات شبکه", "سرور dns دستگاه", "مسیرهای شبکه", "تنظیمات پروکسی"],

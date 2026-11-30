@@ -15,8 +15,8 @@ export const nwDnsTestMeta: ToolDefinition = {
         en: "DNS Lookup with nw: Command and How to Read It",
     },
     description: {
-        fa: "فرمان nw را برای تست DNS یک دامنه روی چند سرور DNS بسازید، با UDP، TCP، DoT یا DoH. با کدهای خطای NXDOMAIN و timeout آشنا شوید.",
-        en: "Build the nw command to look up a domain on one or more DNS servers over UDP, TCP, DoT, or DoH. Learn what NXDOMAIN and timeout errors mean.",
+        fa: "فرمان nw را بسازید تا یک دامنه را از چند سرور DNS بپرسد. با UDP، TCP، DoT و DoH کار می‌کند. معنی خطاهای NXDOMAIN و timeout را یاد بگیرید.",
+        en: "Build the nw command that asks DNS servers about a domain. Works with UDP, TCP, DoT, and DoH. Learn what NXDOMAIN and timeout errors mean.",
     },
     keywords: {
         fa: ["تست dns", "چک کردن dns", "مقایسه سرور dns", "dns lookup", "dot و doh", "nxdomain"],
@@ -45,14 +45,14 @@ export const nwDnsTestMeta: ToolDefinition = {
     },
     guide: {
         steps: [
-            { fa: "دامنه را بنویسید.", en: "Enter the domain." },
+            { fa: "دامنه را بنویسید.", en: "Type the domain." },
             {
                 fa: "اگر می‌خواهید سرورهای DNS را مقایسه کنید، هر کدام را در یک خط بنویسید.",
-                en: "To compare DNS servers, write each one on its own line.",
+                en: "To compare DNS servers, add each one on its own line.",
             },
             {
                 fa: "فرمان را کپی و در ترمینال اجرا کنید.",
-                en: "Copy the command and run it in your terminal.",
+                en: "Copy the command. Run it in your terminal.",
             },
         ],
         faq: [
@@ -63,14 +63,14 @@ export const nwDnsTestMeta: ToolDefinition = {
                 },
                 answer: {
                     fa: "اگر پاسخ‌ها فرق داشته باشند، یا یک سرور جواب ندهد، مشکل از همان سرور یا مسیر آن است، نه از دامنه.",
-                    en: "If the answers differ, or one server does not answer, the problem is that server or its path, not the domain.",
+                    en: "If the answers differ, or one server does not answer, the problem is that server, not the domain.",
                 },
             },
             {
                 question: { fa: "DoT و DoH چیستند؟", en: "What are DoT and DoH?" },
                 answer: {
                     fa: "DoT (با tls://) و DoH (با https://) پرسش DNS را رمزگذاری می‌کنند. nw هر دو را پشتیبانی می‌کند.",
-                    en: "DoT (with tls://) and DoH (with https://) encrypt the DNS question. nw supports both.",
+                    en: "DoT (tls://) and DoH (https://) lock the DNS question so others cannot read it. nw supports both.",
                 },
             },
         ],

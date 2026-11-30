@@ -21,7 +21,7 @@ export const strings = {
     profile: { fa: "حالت بررسی", en: "Profile" },
     quick: { fa: "سریع", en: "Quick" },
     standard: { fa: "معمولی", en: "Standard" },
-    deep: { fa: "ژرف", en: "Deep" },
+    deep: { fa: "عمیق", en: "Deep" },
     region: { fa: "منطقه", en: "Region" },
     regionDefault: { fa: "پیش‌فرض", en: "Default" },
     control: {
@@ -45,24 +45,24 @@ export const strings = {
         en: "The command appears here when the form is complete.",
     },
     needsRoot: {
-        fa: "برای دیدن همه روترها، این فرمان را با sudo اجرا کنید. بدون دسترسی ریشه، nw از روش TCP استفاده می‌کند و فقط تعداد گام‌ها را نشان می‌دهد. روی ویندوز پشتیبانی نمی‌شود.",
-        en: "To see every router, run this command with sudo. Without root access, nw uses TCP and shows only the hop count. It is not supported on Windows.",
+        fa: "برای دیدن همه روترها، فرمان را با sudo اجرا کنید. بدون sudo، nw از TCP استفاده می‌کند و فقط تعداد گام‌ها را نشان می‌دهد. روی ویندوز کار نمی‌کند.",
+        en: "Run this command with sudo to see every router. Without sudo, nw uses TCP and shows only the hop count. It does not work on Windows.",
     },
     issues: { fa: "این موارد را درست کنید", en: "Fix these first" },
     howToRead: { fa: "خروجی را چگونه بخوانیم", en: "How to read the result" },
     exitCodes: { fa: "کد خروج", en: "Exit codes" },
     installTitle: { fa: "نصب nw", en: "Install nw" },
     installGo: {
-        fa: "اگر Go نصب دارید، این فرمان کافی است. فایل در پوشه ‎$(go env GOPATH)/bin‎ (معمولا ‎~/go/bin‎) قرار می‌گیرد.",
-        en: "If you have Go, this one command is enough. The file goes to $(go env GOPATH)/bin, usually ~/go/bin.",
+        fa: "اگر Go دارید، همین یک فرمان کافی است. فایل در ‎$(go env GOPATH)/bin‎ (معمولا ‎~/go/bin‎) قرار می‌گیرد.",
+        en: "If you have Go, this one command is enough. It puts the file in $(go env GOPATH)/bin, usually ~/go/bin.",
     },
     installOther: {
-        fa: "روش‌های دیگر (بسته‌های آماده برای لینوکس، macOS و ویندوز، و نصب‌کننده‌ها) در صفحه نصب nwrk.ir هستند.",
-        en: "Other ways (ready-made builds for Linux, macOS, and Windows, and the installers) are on the nwrk.ir install page.",
+        fa: "روش‌های دیگر نصب در صفحه نصب nwrk.ir هستند: نسخه آماده برای لینوکس، macOS و ویندوز، و اسکریپت نصب.",
+        en: "Other ways to install are on the nwrk.ir install page: ready-made builds for Linux, macOS, and Windows, and install scripts.",
     },
     installWarning: {
-        fa: "نصب‌کننده‌ها یک اسکریپت را از اینترنت می‌گیرند و اجرا می‌کنند. پیش از اجرا، اسکریپت را باز کنید و بخوانید.",
-        en: "The installers download a script and run it. Open and read the script before you run it.",
+        fa: "اسکریپت‌های نصب یک اسکریپت را دانلود و اجرا می‌کنند. پیش از اجرا، آن را بخوانید.",
+        en: "The install scripts download a script and run it. Read the script before you run it.",
     },
     installLink: { fa: "صفحه نصب nwrk.ir", en: "nwrk.ir install page" },
     note: {
@@ -74,8 +74,8 @@ export const strings = {
 export const issueMessages: Record<IssueCode, LocalizedText> = {
     "target-missing": { fa: "مقصد را بنویسید.", en: "Enter a target." },
     "target-bad": {
-        fa: "مقصد نادرست است. دامنه یا نشانی IP بنویسید، بدون فاصله و نشانه‌های ویژه.",
-        en: "The target is not valid. Enter a domain or an IP address, with no spaces or special characters.",
+        fa: "مقصد درست نیست. دامنه یا نشانی IP بنویسید، بدون فاصله و علامت‌های خاص.",
+        en: "This target is not valid. Use a domain or an IP address, with no spaces or special characters.",
     },
     "target-port-missing": {
         fa: "برای این بررسی، درگاه لازم است. برای نمونه example.com:443",
@@ -106,120 +106,120 @@ export const checkInfo: Record<
     { name: LocalizedText; what: LocalizedText; read: LocalizedText[]; exit: LocalizedText }
 > = {
     diagnose: {
-        name: { fa: "تشخیص اتصال (diagnose)", en: "Diagnose a connection (diagnose)" },
+        name: { fa: "عیب‌یابی اتصال (diagnose)", en: "Diagnose a connection (diagnose)" },
         what: {
-            fa: "یک مقصد را لایه به لایه می‌آزماید: DNS، سپس TCP، سپس TLS، سپس HTTP. نخستین لایه‌ای را که خراب است نشان می‌دهد.",
-            en: "Tests a destination layer by layer: DNS, then TCP, then TLS, then HTTP. It names the first layer that fails.",
+            fa: "یک مقصد را مرحله به مرحله تست می‌کند: DNS، بعد TCP، بعد TLS، بعد HTTP. اولین مرحله خراب را نشان می‌دهد.",
+            en: "Tests a destination one step at a time: DNS, then TCP, then TLS, then HTTP. It shows the first step that fails.",
         },
         read: [
             {
-                fa: "در بخش خلاصه، هر لایه ok، FAIL، partial، skipped یا not run است.",
-                en: "In the summary, each layer is ok, FAIL, partial, skipped, or not run.",
+                fa: "در خلاصه، هر مرحله یکی از این‌هاست: ok، FAIL، partial، skipped یا not run.",
+                en: "In the summary, each step is ok, FAIL, partial, skipped, or not run.",
             },
             {
-                fa: "نخستین لایه‌ای که ok نیست را پیدا کنید. لایه‌های پس از آن skipped هستند و دلیلش کنارشان آمده.",
-                en: "Find the first layer that is not ok. The layers after it are skipped, and the reason is next to each one.",
+                fa: "اولین مرحله‌ای را که ok نیست پیدا کنید. مرحله‌های بعد از آن skipped هستند و دلیلش کنارشان نوشته شده.",
+                en: "Find the first step that is not ok. The steps after it are skipped, and the reason is next to each one.",
             },
             {
-                fa: "بخش فرضیه‌ها علت‌های ممکن را با اطمینان کم، متوسط یا زیاد می‌گوید. حکم قطعی نیستند.",
-                en: "The hypotheses section lists possible causes with low, medium, or high confidence. They are not verdicts.",
+                fa: "بخش فرضیه‌ها علت‌های ممکن را می‌گوید. اطمینان آن کم، متوسط یا زیاد است. این بخش حکم قطعی نیست.",
+                en: "The hypotheses section lists possible causes. Confidence is low, medium, or high. These are guesses, not final answers.",
             },
         ],
         exit: {
-            fa: "۰: مشکلی نبود. ۱: خطا یا هشدار. ۲: فرمان نادرست. ۱۳۰: با Ctrl-C متوقف شد.",
-            en: "0: no problem. 1: an error or a warning. 2: wrong usage. 130: stopped with Ctrl-C.",
+            fa: "۰: مشکلی نبود. ۱: خطا یا هشدار. ۲: فرمان اشتباه است. ۱۳۰: با Ctrl-C متوقف شد.",
+            en: "0: no problem. 1: an error or a warning. 2: wrong command. 130: stopped with Ctrl-C.",
         },
     },
     doctor: {
         name: { fa: "بررسی دستگاه و منطقه (doctor)", en: "Check this device and region (doctor)" },
         what: {
-            fa: "نخست شبکه همین دستگاه را می‌خواند (بدون فرستادن بسته). سپس برای هدف‌های مرجع داخلی و خارجی یک درخواست HTTPS می‌فرستد. با --region ir هدف‌های ایران به کار می‌روند.",
-            en: "First reads the network setup of this device (it sends no packets). Then it sends one HTTPS request to each domestic and international reference target. With --region ir, it uses the Iran targets.",
+            fa: "اول شبکه همین دستگاه را می‌خواند. بعد به چند سایت مرجع داخلی و خارجی یک درخواست HTTPS می‌فرستد. با --region ir سایت‌های مرجع ایران را می‌گیرد.",
+            en: "First it reads the network setup of this device. Then it sends one HTTPS request to each domestic and international test site. With --region ir, it uses the Iran test sites.",
         },
         read: [
             {
-                fa: "حکم local یعنی مشکل از همین دستگاه است.",
-                en: "The verdict local means the problem is on this device.",
+                fa: "نتیجه local یعنی مشکل از همین دستگاه است.",
+                en: "The result local means the problem is on this device.",
             },
             {
-                fa: "حکم domestic یعنی هدف‌های داخلی خراب‌اند.",
-                en: "The verdict domestic means the domestic targets fail.",
+                fa: "نتیجه domestic یعنی سایت‌های داخلی باز نمی‌شوند.",
+                en: "The result domestic means the domestic sites do not open.",
             },
             {
-                fa: "حکم international یعنی هدف‌های خارجی خراب‌اند ولی داخلی‌ها سالم‌اند.",
-                en: "The verdict international means the international targets fail while the domestic ones work.",
+                fa: "نتیجه international یعنی سایت‌های خارجی باز نمی‌شوند ولی داخلی‌ها باز می‌شوند.",
+                en: "The result international means the foreign sites do not open, but the domestic ones do.",
             },
             {
-                fa: "حکم‌های دیگر: healthy، upstream و partial.",
-                en: "The other verdicts are healthy, upstream, and partial.",
+                fa: "نتیجه‌های دیگر: healthy، upstream و partial.",
+                en: "The other results are healthy, upstream, and partial.",
             },
         ],
         exit: {
-            fa: "۰: سالم. ۱: مشکل. ۲: فرمان نادرست. ۱۳۰: با Ctrl-C متوقف شد.",
-            en: "0: healthy. 1: a problem. 2: wrong usage. 130: stopped with Ctrl-C.",
+            fa: "۰: سالم. ۱: مشکل دارد. ۲: فرمان اشتباه است. ۱۳۰: با Ctrl-C متوقف شد.",
+            en: "0: healthy. 1: a problem. 2: wrong command. 130: stopped with Ctrl-C.",
         },
     },
     dns: {
         name: { fa: "تست DNS (test dns)", en: "DNS lookup test (test dns)" },
         what: {
-            fa: "نام دامنه را با یک یا چند سرور DNS می‌پرسد و پاسخ را نشان می‌دهد. سرور می‌تواند UDP/TCP ساده، DoT (tls://) یا DoH (https://) باشد.",
-            en: "Asks one or more DNS resolvers for a domain and shows the answer. A resolver can be plain UDP or TCP, DoT (tls://), or DoH (https://).",
+            fa: "نام دامنه را از یک یا چند سرور DNS می‌پرسد و جواب را نشان می‌دهد. سرور می‌تواند UDP یا TCP ساده، DoT (با tls://) یا DoH (با https://) باشد.",
+            en: "Asks one or more DNS servers about a domain and shows the answer. A server can use plain UDP or TCP, DoT (with tls://), or DoH (with https://).",
         },
         read: [
             {
-                fa: "وضعیت success، failure، skipped یا inconclusive است.",
+                fa: "وضعیت یکی از این‌هاست: success، failure، skipped یا inconclusive.",
                 en: "The status is success, failure, skipped, or inconclusive.",
             },
             {
-                fa: "کد خطا علت را می‌گوید. dns.nxdomain: دامنه وجود ندارد. dns.timeout: پاسخی نیامد. dns.servfail و dns.refused: سرور پاسخ نداد. dns.no_answer: دامنه هست ولی این نوع رکورد را ندارد.",
-                en: "The error code names the cause. dns.nxdomain: the domain does not exist. dns.timeout: no answer came. dns.servfail and dns.refused: the resolver did not answer. dns.no_answer: the domain exists but has no record of this type.",
+                fa: "کد خطا علت را می‌گوید. dns.nxdomain: دامنه وجود ندارد. dns.timeout: جوابی نیامد. dns.servfail و dns.refused: سرور جواب نداد. dns.no_answer: دامنه هست ولی این نوع رکورد را ندارد.",
+                en: "The error code gives the cause. dns.nxdomain: the domain does not exist. dns.timeout: no answer came. dns.servfail and dns.refused: the server did not answer. dns.no_answer: the domain exists but has no record of this type.",
             },
             {
-                fa: "چند سرور را کنار هم بگذارید و پاسخ‌ها را مقایسه کنید.",
-                en: "Add several resolvers and compare their answers.",
+                fa: "چند سرور را کنار هم بگذارید و جواب‌هایشان را مقایسه کنید.",
+                en: "Add several servers and compare their answers.",
             },
         ],
         exit: {
-            fa: "۰: همه موفق. ۱: دست‌کم یکی ناموفق. ۲: فرمان نادرست.",
-            en: "0: all succeeded. 1: at least one failed. 2: wrong usage.",
+            fa: "۰: همه موفق بودند. ۱: دست‌کم یکی ناموفق بود. ۲: فرمان اشتباه است.",
+            en: "0: all worked. 1: at least one failed. 2: wrong command.",
         },
     },
     tcp: {
         name: { fa: "تست TCP (test tcp)", en: "TCP connection test (test tcp)" },
         what: {
-            fa: "تلاش می‌کند به یک دامنه و درگاه وصل شود، بدون فرستادن داده.",
-            en: "Tries to open a connection to a host and port. It sends no data.",
+            fa: "سعی می‌کند به یک دامنه و درگاه وصل شود. داده‌ای نمی‌فرستد.",
+            en: "Tries to connect to a host and port. It sends no data.",
         },
         read: [
             {
-                fa: "tcp.refused: دستگاه مقصد جواب داد ولی درگاه بسته است. tcp.timeout: هیچ جوابی نیامد، شاید فایروال یا قطعی. tcp.reset: اتصال در میانه قطع شد. tcp.unreachable: مسیری به مقصد نیست.",
-                en: "tcp.refused: the host answered, but the port is closed. tcp.timeout: no answer, maybe a firewall or an outage. tcp.reset: the connection was cut. tcp.unreachable: no route to the host.",
+                fa: "tcp.refused: دستگاه جواب داد ولی درگاه بسته است. tcp.timeout: جوابی نیامد، شاید فایروال یا قطعی باشد. tcp.reset: اتصال وسط کار قطع شد. tcp.unreachable: راهی به مقصد نیست.",
+                en: "tcp.refused: the host answered, but the port is closed. tcp.timeout: no answer, maybe a firewall or an outage. tcp.reset: the connection was cut. tcp.unreachable: there is no route to the host.",
             },
         ],
         exit: {
-            fa: "۰: وصل شد. ۱: ناموفق. ۲: فرمان نادرست.",
-            en: "0: connected. 1: failed. 2: wrong usage.",
+            fa: "۰: وصل شد. ۱: وصل نشد. ۲: فرمان اشتباه است.",
+            en: "0: connected. 1: failed. 2: wrong command.",
         },
     },
     tls: {
         name: { fa: "تست TLS (test tls)", en: "TLS handshake test (test tls)" },
         what: {
-            fa: "دست‌دهی TLS را انجام می‌دهد و گواهی را بررسی می‌کند. درگاه پیش‌فرض ۴۴۳ است.",
-            en: "Does the TLS handshake and checks the certificate. The default port is 443.",
+            fa: "اتصال امن TLS را برقرار می‌کند و گواهی را چک می‌کند. درگاه پیش‌فرض ۴۴۳ است.",
+            en: "Opens a secure TLS connection and checks the certificate. The default port is 443.",
         },
         read: [
             {
-                fa: "tls.cert_expired: گواهی منقضی شده. tls.cert_untrusted: گواهی از مرجع معتبر نیست. tls.hostname_mismatch: گواهی برای این دامنه نیست.",
+                fa: "tls.cert_expired: گواهی تمام شده. tls.cert_untrusted: هیچ مرجع معتبری آن را تایید نکرده. tls.hostname_mismatch: گواهی برای نام دیگری است.",
                 en: "tls.cert_expired: the certificate has expired. tls.cert_untrusted: no trusted authority signed it. tls.hostname_mismatch: the certificate is for another name.",
             },
             {
-                fa: "tls.handshake_failure و tls.reset: دست‌دهی شکست خورد یا قطع شد.",
-                en: "tls.handshake_failure and tls.reset: the handshake failed or was cut.",
+                fa: "tls.handshake_failure و tls.reset: اتصال امن برقرار نشد یا قطع شد.",
+                en: "tls.handshake_failure and tls.reset: the secure connection failed or was cut.",
             },
         ],
         exit: {
-            fa: "۰: موفق. ۱: ناموفق. ۲: فرمان نادرست.",
-            en: "0: succeeded. 1: failed. 2: wrong usage.",
+            fa: "۰: موفق. ۱: ناموفق. ۲: فرمان اشتباه است.",
+            en: "0: worked. 1: failed. 2: wrong command.",
         },
     },
     http: {
@@ -230,38 +230,38 @@ export const checkInfo: Record<
         },
         read: [
             {
-                fa: "پاسخ 404 یا 503 هم یک تست کامل‌شده است و کد خروج ۰ می‌دهد. وضعیت HTTP را خودتان بخوانید.",
-                en: "A 404 or 503 answer is still a completed test, with exit code 0. Read the HTTP status yourself.",
+                fa: "جواب 404 یا 503 هم یک تست کامل است و کد خروج ۰ می‌دهد. کد وضعیت HTTP را خودتان بخوانید.",
+                en: "A 404 or 503 answer is still a finished test, with exit code 0. Read the HTTP status yourself.",
             },
             {
-                fa: "http.redirect_loop: تغییر مسیر حلقه شد. http.timeout: پاسخی نیامد. http.reset: اتصال قطع شد.",
-                en: "http.redirect_loop: the redirects go in a circle. http.timeout: no answer. http.reset: the connection was cut.",
+                fa: "http.redirect_loop: تغییر مسیرها دور خودشان می‌چرخند. http.timeout: جوابی نیامد. http.reset: اتصال قطع شد.",
+                en: "http.redirect_loop: the redirects go in a circle. http.timeout: no answer came. http.reset: the connection was cut.",
             },
         ],
         exit: {
-            fa: "۰: تست انجام شد. ۱: تست شکست خورد. ۲: فرمان نادرست.",
-            en: "0: the test completed. 1: the test failed. 2: wrong usage.",
+            fa: "۰: تست انجام شد. ۱: تست شکست خورد. ۲: فرمان اشتباه است.",
+            en: "0: the test finished. 1: the test failed. 2: wrong command.",
         },
     },
     trace: {
         name: { fa: "ردیابی مسیر (path trace)", en: "Trace the path (path trace)" },
         what: {
-            fa: "ping، traceroute و نکته‌های MTU را برای یک مقصد انجام می‌دهد.",
-            en: "Does ping, traceroute, and MTU hints for a destination.",
+            fa: "برای یک مقصد ping، traceroute و نکته‌های MTU را انجام می‌دهد.",
+            en: "Runs ping, traceroute, and MTU hints for a destination.",
         },
         read: [
             {
-                fa: "نبودن پاسخ ICMP از یک روتر ثابت نمی‌کند که آن روتر خراب است. بسیاری از روترها پاسخ نمی‌دهند.",
-                en: "A missing ICMP reply does not prove that a router is broken. Many routers do not answer.",
+                fa: "اگر یک روتر جواب ICMP نداد، یعنی آن روتر خراب نیست. خیلی از روترها جواب نمی‌دهند.",
+                en: "If a router gives no ICMP answer, it does not mean the router is broken. Many routers do not answer.",
             },
             {
-                fa: "برای دیدن روترها، فرمان را با sudo اجرا کنید. بدون آن، روش TCP فقط تعداد گام‌ها را می‌دهد.",
-                en: "To list the routers, run the command with sudo. Without it, the TCP method gives only the hop count.",
+                fa: "برای دیدن روترها، فرمان را با sudo اجرا کنید. بدون sudo، روش TCP فقط تعداد گام‌ها را می‌دهد.",
+                en: "To see the routers, run the command with sudo. Without sudo, the TCP method gives only the hop count.",
             },
         ],
         exit: {
-            fa: "۰: مقصد پاسخ داد. ۱: مقصد پاسخ نداد. ۲: فرمان نادرست یا روش مجاز نیست.",
-            en: "0: the destination answered. 1: it did not. 2: wrong usage, or the method is not allowed.",
+            fa: "۰: مقصد جواب داد. ۱: مقصد جواب نداد. ۲: فرمان اشتباه است یا روش مجاز نیست.",
+            en: "0: the destination answered. 1: it did not. 2: wrong command, or the method is not allowed.",
         },
     },
     interference: {
@@ -270,26 +270,26 @@ export const checkInfo: Record<
             en: "Signs of interference (security interference)",
         },
         what: {
-            fa: "پاسخ چند سرور DNS را مقایسه می‌کند، TLS را با نام‌های مختلف سرور می‌آزماید و HTTP را با HTTPS می‌سنجد، تا نشانه‌های دست‌کاری پیدا شود.",
-            en: "Compares the answers of several DNS resolvers, tests TLS with different server names, and compares HTTP with HTTPS, to find signs of tampering.",
+            fa: "جواب چند سرور DNS را با هم مقایسه می‌کند، TLS را با نام‌های مختلف تست می‌کند و HTTP را با HTTPS می‌سنجد. هدف پیدا کردن نشانه‌های دست‌کاری است.",
+            en: "Compares the answers of several DNS servers, tests TLS with different server names, and compares HTTP with HTTPS. It looks for signs of tampering.",
         },
         read: [
             {
-                fa: "نتیجه یک یافته با کد است، مانند DNS_ANSWER_MISMATCH یا TLS_SNI_DEPENDENT_FAILURE، همراه با درجه اطمینان.",
-                en: "The result is a finding with a code, such as DNS_ANSWER_MISMATCH or TLS_SNI_DEPENDENT_FAILURE, and a confidence level.",
+                fa: "هر یافته یک کد دارد، مثل DNS_ANSWER_MISMATCH یا TLS_SNI_DEPENDENT_FAILURE، و یک درجه اطمینان.",
+                en: "Each finding has a code, such as DNS_ANSWER_MISMATCH or TLS_SNI_DEPENDENT_FAILURE, and a confidence level.",
             },
             {
-                fa: "اطمینان از یک اندازه‌گیری هرگز «زیاد» نمی‌شود. یافته نشانه است، نه اثبات.",
-                en: "One measurement never gives high confidence. A finding is a sign, not proof.",
+                fa: "با یک بار تست، اطمینان هیچ‌وقت «زیاد» نمی‌شود. یافته یک نشانه است، نه اثبات.",
+                en: "After one test, confidence is never high. A finding is a sign, not proof.",
             },
             {
-                fa: "نبودن یافته به معنای «همه‌چیز سالم است» نیست.",
-                en: "No finding does not mean that all is clear.",
+                fa: "اگر یافته‌ای نبود، لزوما همه‌چیز سالم نیست.",
+                en: "No finding does not always mean that all is fine.",
             },
         ],
         exit: {
-            fa: "مانند diagnose: ۰ بدون خطا یا هشدار، ۱ با خطا یا هشدار، ۲ فرمان نادرست.",
-            en: "Same as diagnose: 0 with no error or warning, 1 with one, 2 wrong usage.",
+            fa: "مثل diagnose: ۰ بدون خطا و هشدار، ۱ با خطا یا هشدار، ۲ فرمان اشتباه.",
+            en: "Same as diagnose: 0 with no error or warning, 1 with one, 2 wrong command.",
         },
     },
     network: {
@@ -298,42 +298,42 @@ export const checkInfo: Record<
             en: "Show this device's network (network show)",
         },
         what: {
-            fa: "رابط‌ها، مسیرها، سرورهای DNS و پروکسی همین دستگاه را نشان می‌دهد. فقط می‌خواند و چیزی نمی‌فرستد.",
-            en: "Shows the interfaces, routes, DNS servers, and proxies of this device. It only reads and sends nothing.",
+            fa: "کارت‌های شبکه، مسیرها، سرورهای DNS و پروکسی همین دستگاه را نشان می‌دهد. فقط می‌خواند.",
+            en: "Shows the network interfaces, routes, DNS servers, and proxies of this device. It only reads.",
         },
         read: [
             {
-                fa: "خروجی نشانی‌های دستگاه شما را دارد. پیش از گذاشتن آن در گزارش یا پیام، نشانی‌ها را پاک کنید.",
+                fa: "خروجی نشانی‌های دستگاه شما را دارد. پیش از گذاشتن آن در یک گزارش یا پیام، نشانی‌ها را پاک کنید.",
                 en: "The output has the addresses of your device. Remove them before you paste the output in a report or a message.",
             },
             {
-                fa: "زیرفرمان‌ها: interfaces، routes (نه روی ویندوز)، dns-config و proxy.",
+                fa: "زیرفرمان‌ها: interfaces، routes (روی ویندوز نیست)، dns-config و proxy.",
                 en: "Subcommands: interfaces, routes (not on Windows), dns-config, and proxy.",
             },
         ],
         exit: {
-            fa: "۰: انجام شد. ۲: فرمان نادرست.",
-            en: "0: done. 2: wrong usage.",
+            fa: "۰: انجام شد. ۲: فرمان اشتباه است.",
+            en: "0: done. 2: wrong command.",
         },
     },
     reach: {
         name: { fa: "دسترسی به چند مقصد (reach)", en: "Reach a set of endpoints (reach)" },
         what: {
-            fa: "چند مقصد را درخواست می‌کند و می‌گوید خرابی از سمت سرور است یا از دست‌کاری شبکه.",
-            en: "Requests a set of endpoints and says whether a failure looks like a server-side restriction or network interference.",
+            fa: "چند مقصد را درخواست می‌کند و می‌گوید خرابی از سرور است یا از دست‌کاری شبکه.",
+            en: "Requests a set of endpoints and says if a failure comes from the server or from network interference.",
         },
         read: [
             {
-                fa: "REACH_SERVER_SIDE_RESTRICTION: سرور پاسخ 403 یا 451 داد. محدودیت از سمت سرور است.",
+                fa: "REACH_SERVER_SIDE_RESTRICTION: سرور جواب 403 یا 451 داد. محدودیت از سمت سرور است.",
                 en: "REACH_SERVER_SIDE_RESTRICTION: the server answered 403 or 451. The limit is on the server side.",
             },
             {
-                fa: "REACH_NETWORK_INTERFERENCE: اتصال قطع شد، زمان تمام شد، دست‌دهی شکست خورد یا نشانی خصوصی آمد. اطمینان هرگز «زیاد» نیست.",
-                en: "REACH_NETWORK_INTERFERENCE: the connection was reset, timed out, failed the handshake, or got a private address. Confidence is never high.",
+                fa: "REACH_NETWORK_INTERFERENCE: اتصال قطع شد، زمان تمام شد، اتصال امن برقرار نشد یا نشانی خصوصی آمد. اطمینان هیچ‌وقت «زیاد» نیست.",
+                en: "REACH_NETWORK_INTERFERENCE: the connection was cut, timed out, failed the secure handshake, or got a private address. Confidence is never high.",
             },
         ],
         exit: {
-            fa: "مانند diagnose.",
+            fa: "مثل diagnose.",
             en: "Same as diagnose.",
         },
     },

@@ -15,8 +15,8 @@ export const nwDiagnoseMeta: ToolDefinition = {
         en: "Diagnose Why a Website Won't Load with nw",
     },
     description: {
-        fa: "فرمان nw diagnose را بسازید. این فرمان به ترتیب DNS، TCP، TLS و HTTP را تست می‌کند و نخستین لایه خراب را نشان می‌دهد تا بدانید مشکل کجاست.",
-        en: "Build the nw diagnose command. It tests DNS, TCP, TLS, and HTTP in order and names the first layer that fails, so you know where the problem is.",
+        fa: "فرمان nw diagnose را بسازید. این فرمان DNS، TCP، TLS و HTTP را یکی‌یکی تست می‌کند و اولین مرحله خراب را نشان می‌دهد. پس می‌فهمید مشکل کجاست.",
+        en: "Build the nw diagnose command. It tests DNS, TCP, TLS, and HTTP one by one and shows the first step that fails, so you know where the problem is.",
     },
     keywords: {
         fa: ["چرا سایت باز نمی‌شود", "سایت باز نمی‌شود", "عیب‌یابی اتصال", "تست اتصال به سایت"],
@@ -45,15 +45,15 @@ export const nwDiagnoseMeta: ToolDefinition = {
         steps: [
             {
                 fa: "دامنه، دامنه:درگاه یا نشانی کامل را بنویسید.",
-                en: "Enter a domain, domain:port, or a full URL.",
+                en: "Type a domain, domain:port, or a full URL.",
             },
             {
                 fa: "اگر بررسی ژرف‌تری می‌خواهید، حالت را عوض کنید.",
-                en: "Change the profile if you want a deeper check.",
+                en: "Pick a deeper profile if you want a longer check.",
             },
             {
                 fa: "فرمان را کپی و اجرا کنید و نخستین لایه‌ای را که ok نیست پیدا کنید.",
-                en: "Copy and run the command, and find the first layer that is not ok.",
+                en: "Copy the command and run it. Find the first step that is not ok.",
             },
         ],
         faq: [
@@ -64,14 +64,14 @@ export const nwDiagnoseMeta: ToolDefinition = {
                 },
                 answer: {
                     fa: "نه. FAIL می‌گوید آن لایه از دستگاه شما به مقصد کار نکرد. علت می‌تواند سایت، مسیر شبکه یا دست‌کاری باشد. بخش فرضیه‌ها علت‌های ممکن را می‌گوید.",
-                    en: "No. FAIL says the layer did not work from your device to the target. The cause can be the site, the network path, or interference. The hypotheses section lists the possible causes.",
+                    en: "No. FAIL says that step did not work from your device to the target. The cause can be the site, the network, or interference. The hypotheses section lists the possible causes.",
                 },
             },
             {
                 question: { fa: "پس از diagnose چه کنم؟", en: "What do I do after diagnose?" },
                 answer: {
                     fa: "اگر لایه DNS خراب بود، آزمون DNS را با چند سرور انجام دهید. اگر مشکل در اتصال خارجی بود، nw doctor --region ir را بزنید.",
-                    en: "If the DNS layer failed, run the DNS test with several servers. If the problem is outside access, run nw doctor --region ir.",
+                    en: "If the DNS step failed, run the DNS test with several servers. If foreign sites do not open, run nw doctor --region ir.",
                 },
             },
         ],

@@ -14,8 +14,8 @@ export const nwCommandBuilderMeta: ToolDefinition = {
         en: "nw Command Builder for DNS and TLS Tests",
     },
     description: {
-        fa: "فرمان درست nw را برای تست DNS، TCP، TLS و HTTP، ردیابی مسیر و عیب‌یابی اتصال بسازید و بخوانید خروجی یعنی چه.",
-        en: "Build the exact nw command to test DNS, TCP, TLS, and HTTP, trace a path, or diagnose a connection, and learn how to read the result and its exit code.",
+        fa: "فرمان درست nw را برای تست DNS، TCP، TLS و HTTP، ردیابی مسیر یا پیدا کردن علت قطعی اتصال بسازید. یاد بگیرید خروجی را چطور بخوانید.",
+        en: "Build the exact nw command to test DNS, TCP, TLS, or HTTP, trace a path, or find why a connection fails. Learn how to read the result and the exit code.",
     },
     keywords: {
         fa: [
@@ -117,10 +117,10 @@ export const nwCommandBuilderMeta: ToolDefinition = {
     },
     guide: {
         steps: [
-            { fa: "نوع بررسی را برگزینید.", en: "Choose the check." },
+            { fa: "نوع بررسی را برگزینید.", en: "Pick the check." },
             {
                 fa: "مقصد را بنویسید و در صورت نیاز سرور DNS را اضافه کنید.",
-                en: "Enter the target, and add DNS resolvers if you need them.",
+                en: "Type the target. Add DNS servers if you need them.",
             },
             {
                 fa: "فرمان را کپی کنید و در ترمینال خود اجرا کنید.",
@@ -146,7 +146,7 @@ export const nwCommandBuilderMeta: ToolDefinition = {
                 question: { fa: "nw چیست؟", en: "What is nw?" },
                 answer: {
                     fa: "ابزاری خط فرمان و متن‌باز (MIT) برای اندازه‌گیری شبکه. نصب و مستندات آن در nwrk.ir است.",
-                    en: "An open-source (MIT) command-line tool that measures a network. Its install guide and docs are on nwrk.ir.",
+                    en: "A free, open-source (MIT) command-line tool that tests a network. Its install guide and docs are on nwrk.ir.",
                 },
             },
             {
@@ -156,7 +156,7 @@ export const nwCommandBuilderMeta: ToolDefinition = {
                 },
                 answer: {
                     fa: "با diagnose شروع کنید. نخستین لایه خراب (DNS، TCP، TLS یا HTTP) را نشان می‌دهد. اگر مشکل به اینترنت بین‌الملل برمی‌گردد، doctor با --region ir کمک می‌کند.",
-                    en: "Start with diagnose. It names the first failing layer (DNS, TCP, TLS, or HTTP). If the problem is international access, doctor with --region ir helps.",
+                    en: "Start with diagnose. It shows the first step that fails (DNS, TCP, TLS, or HTTP). If foreign sites do not open, try doctor with --region ir.",
                 },
             },
         ],

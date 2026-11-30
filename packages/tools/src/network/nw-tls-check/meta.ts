@@ -15,8 +15,8 @@ export const nwTlsCheckMeta: ToolDefinition = {
         en: "TLS Certificate Check with nw: Command",
     },
     description: {
-        fa: "فرمان nw را برای بررسی دست‌دهی TLS و گواهی SSL یک سایت بسازید. بخوانید گواهی منقضی، نامعتبر و ناهمخوانی نام دامنه یعنی چه.",
-        en: "Build the nw command to test the TLS handshake and certificate of a site. See what expired, untrusted, and hostname mismatch errors mean.",
+        fa: "فرمان nw را بسازید تا اتصال TLS و گواهی SSL یک سایت را چک کند. معنی خطاهای گواهی تمام‌شده، نامعتبر و نام اشتباه را یاد بگیرید.",
+        en: "Build the nw command that checks the TLS connection and the certificate of a site. Learn what expired, untrusted, and name mismatch errors mean.",
     },
     keywords: {
         fa: ["بررسی گواهی ssl", "تست tls", "گواهی ssl منقضی", "خطای گواهی"],
@@ -46,15 +46,15 @@ export const nwTlsCheckMeta: ToolDefinition = {
         steps: [
             {
                 fa: "دامنه را بنویسید. اگر درگاه ۴۴۳ نیست، آن را هم بنویسید.",
-                en: "Enter the domain. Add the port if it is not 443.",
+                en: "Type the domain. Add the port if it is not 443.",
             },
             {
                 fa: "فرمان را کپی و در ترمینال اجرا کنید.",
-                en: "Copy the command and run it in your terminal.",
+                en: "Copy the command. Run it in your terminal.",
             },
             {
                 fa: "کد خطا را در بخش «خروجی را چگونه بخوانیم» پیدا کنید.",
-                en: "Find the error code in the section on how to read the result.",
+                en: "Look up the error code in the section below.",
             },
         ],
         faq: [
@@ -65,7 +65,7 @@ export const nwTlsCheckMeta: ToolDefinition = {
                 },
                 answer: {
                     fa: "ابزار «رمزگشای گواهی SSL و CSR» در همین سایت، گواهی چسبانده‌شده را می‌خواند. nw گواهی را از خود سرور می‌گیرد.",
-                    en: "The SSL Certificate and CSR Decoder on this site reads a pasted certificate. nw gets the certificate from the server itself.",
+                    en: "The SSL Certificate and CSR Decoder on this site reads a certificate you paste. nw gets the certificate from the server.",
                 },
             },
             {
@@ -75,7 +75,7 @@ export const nwTlsCheckMeta: ToolDefinition = {
                 },
                 answer: {
                     fa: "از nw diagnose استفاده کنید. DNS، TCP، TLS و HTTP را به ترتیب می‌آزماید.",
-                    en: "Use nw diagnose. It tests DNS, TCP, TLS, and HTTP in order.",
+                    en: "Use nw diagnose. It tests DNS, TCP, TLS, and HTTP one after another.",
                 },
             },
         ],

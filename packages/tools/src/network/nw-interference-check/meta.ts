@@ -18,8 +18,8 @@ export const nwInterferenceCheckMeta: ToolDefinition = {
         en: "Check for Network Interference with nw",
     },
     description: {
-        fa: "فرمان nw security interference را بسازید. پاسخ DNS، دست‌دهی TLS و HTTP را مقایسه می‌کند تا نشانه‌های دست‌کاری پیدا شود.",
-        en: "Build the nw security interference command. It compares DNS answers, TLS handshakes, and HTTP responses to find signs of tampering. Read the finding codes.",
+        fa: "فرمان nw security interference را بسازید. جواب DNS، اتصال TLS و جواب HTTP را مقایسه می‌کند تا نشانه‌های دست‌کاری را پیدا کند.",
+        en: "Build the nw security interference command. It compares DNS answers, TLS connections, and HTTP replies to find signs of tampering. Learn to read the finding codes.",
     },
     keywords: {
         fa: ["دست‌کاری dns", "فیلترینگ", "تست فیلترینگ", "دست‌کاری شبکه"],
@@ -46,14 +46,14 @@ export const nwInterferenceCheckMeta: ToolDefinition = {
     },
     guide: {
         steps: [
-            { fa: "دامنه را بنویسید.", en: "Enter the domain." },
+            { fa: "دامنه را بنویسید.", en: "Type the domain." },
             {
                 fa: "دست‌کم دو سرور DNS بنویسید تا پاسخ‌ها مقایسه شوند.",
-                en: "Add at least two DNS servers so the answers can be compared.",
+                en: "Add at least two DNS servers, so nw can compare their answers.",
             },
             {
                 fa: "فرمان را کپی و اجرا کنید و کد یافته‌ها را بخوانید.",
-                en: "Copy and run the command, and read the finding codes.",
+                en: "Copy and run the command. Then read the finding codes.",
             },
         ],
         faq: [
@@ -64,14 +64,14 @@ export const nwInterferenceCheckMeta: ToolDefinition = {
                 },
                 answer: {
                     fa: "نه. یافته نشانه است. اطمینان از یک اندازه‌گیری هرگز «زیاد» نمی‌شود.",
-                    en: "No. A finding is a sign. One measurement never gives high confidence.",
+                    en: "No. A finding is a sign, not proof. One test never gives high confidence.",
                 },
             },
             {
                 question: { fa: "اگر یافته‌ای نبود چه؟", en: "What if there is no finding?" },
                 answer: {
                     fa: "به معنای «همه‌چیز سالم است» نیست. شاید شواهد کافی نبوده. کد INTERFERENCE_INSUFFICIENT_EVIDENCE را ببینید.",
-                    en: "It does not mean that all is clear. The evidence may be too thin. Look for the code INTERFERENCE_INSUFFICIENT_EVIDENCE.",
+                    en: "It does not always mean that all is fine. nw may not have enough evidence. Look for the code INTERFERENCE_INSUFFICIENT_EVIDENCE.",
                 },
             },
         ],

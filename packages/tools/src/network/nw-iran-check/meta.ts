@@ -15,8 +15,8 @@ export const nwIranCheckMeta: ToolDefinition = {
         en: "Check Internet Access in Iran with nw",
     },
     description: {
-        fa: "فرمان nw doctor را برای ایران بسازید. وضع دستگاه، سایت‌های داخلی و اینترنت بین‌الملل را می‌سنجد و یک حکم روشن می‌دهد.",
-        en: "Build the nw doctor command for Iran. It checks your device, domestic sites, and international access, and gives one verdict you can read.",
+        fa: "فرمان nw doctor را برای ایران بسازید. دستگاه شما، سایت‌های داخلی و سایت‌های خارجی را چک می‌کند و یک نتیجه روشن می‌دهد.",
+        en: "Build the nw doctor command for Iran. It checks your device, domestic sites, and foreign sites, and gives one clear result.",
     },
     keywords: {
         fa: ["بررسی اینترنت ایران", "اینترنت بین‌الملل قطع است", "قطعی اینترنت", "تست اینترنت"],
@@ -45,26 +45,26 @@ export const nwIranCheckMeta: ToolDefinition = {
         steps: [
             {
                 fa: "اگر می‌خواهید، یک سرور DNS بنویسید. می‌توانید خالی بگذارید.",
-                en: "If you want, add a DNS server. You can leave it empty.",
+                en: "Add a DNS server if you want. You can leave it empty.",
             },
             {
                 fa: "فرمان را کپی و در ترمینال اجرا کنید.",
-                en: "Copy the command and run it in your terminal.",
+                en: "Copy the command. Run it in your terminal.",
             },
             {
                 fa: "حکم پایانی را بخوانید: local، domestic، international و غیره.",
-                en: "Read the final verdict: local, domestic, international, and so on.",
+                en: "Read the result at the end: local, domestic, international, and so on.",
             },
         ],
         faq: [
             {
                 question: {
                     fa: "حکم international یعنی چه؟",
-                    en: "What does the verdict international mean?",
+                    en: "What does the result international mean?",
                 },
                 answer: {
                     fa: "یعنی سایت‌های خارجی از دستگاه شما باز نشدند ولی سایت‌های داخلی باز شدند. مشکل در مسیر اینترنت جهانی است، نه در دستگاه شما.",
-                    en: "International sites did not answer from your device, but domestic sites did. The problem is on the path to the global internet, not on your device.",
+                    en: "Foreign sites did not open from your device, but domestic sites did. The problem is on the way to the global internet, not on your device.",
                 },
             },
             {

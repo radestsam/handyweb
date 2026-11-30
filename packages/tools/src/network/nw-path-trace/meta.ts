@@ -15,8 +15,8 @@ export const nwPathTraceMeta: ToolDefinition = {
         en: "Traceroute with nw: Command and How to Read It",
     },
     description: {
-        fa: "فرمان nw path trace را برای traceroute، ping و نکته‌های MTU بسازید. بخوانید چرا گاهی یک روتر پاسخ نمی‌دهد.",
-        en: "Build the nw path trace command for traceroute, ping, and MTU hints. Learn why a router sometimes shows a star instead of an answer, and when you need sudo.",
+        fa: "فرمان nw path trace را برای traceroute، ping و نکته‌های MTU بسازید. یاد بگیرید چرا گاهی یک روتر جواب نمی‌دهد و کی به sudo نیاز دارید.",
+        en: "Build the nw path trace command for traceroute, ping, and MTU hints. Learn why a router sometimes shows a star, and when you need sudo.",
     },
     keywords: {
         fa: ["traceroute", "ردیابی مسیر شبکه", "ping", "mtu", "تریس‌روت"],
@@ -38,12 +38,12 @@ export const nwPathTraceMeta: ToolDefinition = {
     },
     guide: {
         steps: [
-            { fa: "نام دامنه یا نشانی IP را بنویسید.", en: "Enter a domain or an IP address." },
+            { fa: "نام دامنه یا نشانی IP را بنویسید.", en: "Type a domain or an IP address." },
             {
                 fa: "روش را برگزینید. ICMP روترها را نشان می‌دهد و به sudo نیاز دارد.",
-                en: "Choose the method. ICMP lists the routers and needs sudo.",
+                en: "Pick a method. ICMP lists the routers and needs sudo.",
             },
-            { fa: "فرمان را کپی و اجرا کنید.", en: "Copy and run the command." },
+            { fa: "فرمان را کپی و اجرا کنید.", en: "Copy the command and run it." },
         ],
         faq: [
             {
@@ -53,7 +53,7 @@ export const nwPathTraceMeta: ToolDefinition = {
                 },
                 answer: {
                     fa: "بسیاری از روترها به ICMP پاسخ نمی‌دهند. نبودن پاسخ ثابت نمی‌کند که آن روتر یا مسیر خراب است.",
-                    en: "Many routers do not answer ICMP. A missing answer does not prove that the router or the path is broken.",
+                    en: "Many routers do not answer ICMP. No answer does not mean the router is broken.",
                 },
             },
             {
