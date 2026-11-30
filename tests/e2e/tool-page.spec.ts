@@ -8,7 +8,8 @@ test.describe("tool pages", () => {
     test("the base64 tool encodes, swaps, and decodes", async ({ page }) => {
         await page.goto("/en/tools/base64/");
         await page.locator("[data-tool-ready]").waitFor();
-        await expect(page.locator("[data-privacy]")).toHaveAttribute("data-privacy", "local");
+        // Local tools show no privacy badge; the sidebar says it for every tool.
+        await expect(page.locator("[data-privacy]")).toHaveCount(0);
         await page.locator("[data-tool-input]").fill("سلام");
         await expect(page.locator("[data-tool-output]")).toHaveValue("2LPZhNin2YU=");
         await page.getByRole("button", { name: "Swap input and output" }).click();

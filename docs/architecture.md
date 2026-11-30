@@ -60,7 +60,7 @@ A tool can name one other product of the same creator in `externalLink` in `meta
 
 ## Privacy Text
 
-The site says once, in the footer, that the tools run on the device and that input is not stored or sent, and the privacy page explains it in full. Tool descriptions, FAQs, tool notes, and other pages do not repeat it. The privacy badge on a tool page says only where the tool runs.
+The site says once, in the footer, that the tools run on the device and that input is not stored or sent, and the privacy page explains it in full. Tool descriptions, FAQs, tool notes, and other pages do not repeat it. Local tools have no privacy badge; only a tool that sends input to another service shows a notice on its page.
 
 ## Search
 
