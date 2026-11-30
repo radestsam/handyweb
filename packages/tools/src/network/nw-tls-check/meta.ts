@@ -9,17 +9,17 @@ export const nwTlsCheckMeta: ToolDefinition = {
     alsoIn: ["developer"],
     related: ["pem-decoder", "nw-diagnose", "nw-command-builder"],
     tags: ["nw", "nwrk", "network"],
-    title: { fa: "بررسی گواهی TLS با nw", en: "TLS Certificate Check with nw" },
+    title: { fa: "بررسی گواهی SSL و TLS با nw", en: "TLS Certificate Check with nw" },
     seoTitle: {
-        fa: "بررسی گواهی TLS با nw: فرمان و خواندن نتیجه",
-        en: "TLS Certificate Check with nw: Command and Result",
+        fa: "بررسی گواهی SSL و TLS با nw: فرمان",
+        en: "TLS Certificate Check with nw: Command",
     },
     description: {
-        fa: "فرمان nw را برای دست‌دهی TLS و بررسی گواهی یک سایت بسازید و بخوانید tls.cert_expired، tls.hostname_mismatch و tls.handshake_failure یعنی چه.",
-        en: "Build the nw command for a TLS handshake and certificate check of a site, and learn what tls.cert_expired, tls.hostname_mismatch, and tls.handshake_failure mean.",
+        fa: "فرمان nw را برای بررسی دست‌دهی TLS و گواهی SSL یک سایت بسازید. بخوانید گواهی منقضی، نامعتبر و ناهمخوانی نام دامنه یعنی چه.",
+        en: "Build the nw command to test the TLS handshake and certificate of a site. See what expired, untrusted, and hostname mismatch errors mean.",
     },
     keywords: {
-        fa: ["بررسی گواهی ssl", "بررسی tls", "گواهی منقضی", "tls handshake"],
+        fa: ["بررسی گواهی ssl", "تست tls", "گواهی ssl منقضی", "خطای گواهی"],
         en: [
             "ssl certificate check",
             "tls handshake test",

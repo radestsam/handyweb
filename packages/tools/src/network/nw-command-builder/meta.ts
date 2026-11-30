@@ -10,17 +10,17 @@ export const nwCommandBuilderMeta: ToolDefinition = {
     tags: ["nw", "nwrk", "dns", "tls", "traceroute", "network", "diagnose"],
     title: { fa: "ساخت فرمان nw", en: "nw Command Builder" },
     seoTitle: {
-        fa: "ساخت فرمان nw برای آزمون DNS، TLS و اتصال",
+        fa: "ساخت فرمان nw برای تست DNS، TLS و اتصال",
         en: "nw Command Builder for DNS and TLS Tests",
     },
     description: {
-        fa: "فرمان درست ابزار nw از nwrk.ir را برای آزمون DNS، TCP، TLS، HTTP، ردیابی مسیر، بررسی دست‌کاری و عیب‌یابی اتصال بسازید و بخوانید خروجی یعنی چه.",
-        en: "Build the exact command for nw from nwrk.ir to test DNS, TCP, TLS, HTTP, trace a path, check for interference, or diagnose a connection, and learn how to read the result.",
+        fa: "فرمان درست nw را برای تست DNS، TCP، TLS و HTTP، ردیابی مسیر و عیب‌یابی اتصال بسازید و بخوانید خروجی یعنی چه.",
+        en: "Build the exact nw command to test DNS, TCP, TLS, and HTTP, trace a path, or diagnose a connection, and learn how to read the result and its exit code.",
     },
     keywords: {
         fa: [
             "عیب‌یابی شبکه",
-            "آزمون dns",
+            "تست dns",
             "بررسی tls",
             "ردیابی مسیر",
             "traceroute",
@@ -61,9 +61,9 @@ export const nwCommandBuilderMeta: ToolDefinition = {
         },
         {
             id: "dns",
-            title: { fa: "آزمون DNS", en: "DNS lookup test" },
+            title: { fa: "تست DNS", en: "DNS lookup test" },
             keywords: {
-                fa: ["آزمون dns", "مقایسه سرور dns"],
+                fa: ["تست dns", "مقایسه سرور dns"],
                 en: ["dns lookup", "compare dns resolvers"],
             },
             options: { check: "dns" },
@@ -112,7 +112,7 @@ export const nwCommandBuilderMeta: ToolDefinition = {
     outputKinds: ["text"],
     limits: { maxInputBytes: 10_000 },
     limitations: {
-        fa: "این صفحه فقط فرمان را می‌سازد. هیچ آزمونی اجرا نمی‌شود. برای اجرا باید nw را روی دستگاه خود نصب کنید. فرمان‌ها از مستندات nwrk.ir برای نسخه 0.5 آمده‌اند.",
+        fa: "این صفحه فقط فرمان را می‌سازد. هیچ تستی اجرا نمی‌شود. برای اجرا باید nw را روی دستگاه خود نصب کنید. فرمان‌ها از مستندات nwrk.ir برای نسخه 0.5 آمده‌اند.",
         en: "This page only builds the command. It runs no test. To run it, install nw on your own device. The commands come from the nwrk.ir docs for version 0.5.",
     },
     guide: {
@@ -134,12 +134,12 @@ export const nwCommandBuilderMeta: ToolDefinition = {
         faq: [
             {
                 question: {
-                    fa: "این صفحه آزمون را اجرا می‌کند؟",
+                    fa: "این صفحه تست را اجرا می‌کند؟",
                     en: "Does this page run the test?",
                 },
                 answer: {
-                    fa: "نه. صفحه فقط متن فرمان را می‌سازد. آزمون روی دستگاه شما و با برنامه nw انجام می‌شود، پس مقصد و نتیجه هرگز به HandyWeb نمی‌رسند.",
-                    en: "No. The page only builds the text of the command. The test runs on your device with the nw program, so the target and the result never reach HandyWeb.",
+                    fa: "نه. صفحه فقط متن فرمان را می‌سازد. تست را خودتان با برنامه nw در ترمینال اجرا می‌کنید.",
+                    en: "No. The page only builds the text of the command. You run the test yourself with the nw program in your terminal.",
                 },
             },
             {

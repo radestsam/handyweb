@@ -9,17 +9,17 @@ export const nwPathTraceMeta: ToolDefinition = {
     alsoIn: ["developer"],
     related: ["nw-diagnose", "ip-calculator", "nw-command-builder"],
     tags: ["nw", "nwrk", "network"],
-    title: { fa: "ردیابی مسیر شبکه با nw", en: "Trace a Network Path with nw" },
+    title: { fa: "ردیابی مسیر (Traceroute) با nw", en: "Traceroute with nw" },
     seoTitle: {
-        fa: "ردیابی مسیر شبکه با nw: فرمان و نتیجه",
-        en: "Trace a Network Path with nw: Command",
+        fa: "ردیابی مسیر (Traceroute) با nw: فرمان",
+        en: "Traceroute with nw: Command and How to Read It",
     },
     description: {
-        fa: "فرمان nw path trace را برای ping، traceroute و نکته‌های MTU بسازید و بخوانید چرا گاهی روتر پاسخ نمی‌دهد.",
-        en: "Build the nw path trace command for ping, traceroute, and MTU hints, and learn why a router sometimes does not answer.",
+        fa: "فرمان nw path trace را برای traceroute، ping و نکته‌های MTU بسازید. بخوانید چرا گاهی یک روتر پاسخ نمی‌دهد.",
+        en: "Build the nw path trace command for traceroute, ping, and MTU hints. Learn why a router sometimes shows a star instead of an answer, and when you need sudo.",
     },
     keywords: {
-        fa: ["traceroute", "ردیابی مسیر شبکه", "ping", "mtu"],
+        fa: ["traceroute", "ردیابی مسیر شبکه", "ping", "mtu", "تریس‌روت"],
         en: ["traceroute command", "trace network path", "ping and mtu", "path trace"],
     },
     presets: [],

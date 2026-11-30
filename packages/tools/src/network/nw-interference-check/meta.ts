@@ -9,17 +9,20 @@ export const nwInterferenceCheckMeta: ToolDefinition = {
     alsoIn: ["developer"],
     related: ["nw-dns-test", "nw-diagnose", "nw-command-builder"],
     tags: ["nw", "nwrk", "network"],
-    title: { fa: "بررسی دست‌کاری شبکه با nw", en: "Check for Network Interference with nw" },
+    title: {
+        fa: "تست دست‌کاری شبکه و فیلترینگ با nw",
+        en: "Check for Network Interference with nw",
+    },
     seoTitle: {
-        fa: "بررسی دست‌کاری شبکه با nw: فرمان و نتیجه",
-        en: "Check for Network Interference with nw: Command",
+        fa: "تست دست‌کاری شبکه و فیلترینگ با nw",
+        en: "Check for Network Interference with nw",
     },
     description: {
-        fa: "فرمان nw security interference را بسازید تا پاسخ DNS، دست‌دهی TLS و HTTP را مقایسه کند و نشانه‌های دست‌کاری را بخوانید.",
-        en: "Build the nw security interference command to compare DNS answers, the TLS handshake, and HTTP, and learn to read the signs of tampering.",
+        fa: "فرمان nw security interference را بسازید. پاسخ DNS، دست‌دهی TLS و HTTP را مقایسه می‌کند تا نشانه‌های دست‌کاری پیدا شود.",
+        en: "Build the nw security interference command. It compares DNS answers, TLS handshakes, and HTTP responses to find signs of tampering. Read the finding codes.",
     },
     keywords: {
-        fa: ["دست‌کاری dns", "فیلترینگ", "بررسی دست‌کاری شبکه"],
+        fa: ["دست‌کاری dns", "فیلترینگ", "تست فیلترینگ", "دست‌کاری شبکه"],
         en: [
             "dns tampering check",
             "network interference",

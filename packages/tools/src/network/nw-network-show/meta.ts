@@ -11,15 +11,15 @@ export const nwNetworkShowMeta: ToolDefinition = {
     tags: ["nw", "nwrk", "network"],
     title: { fa: "نمایش تنظیمات شبکه با nw", en: "Show Network Settings with nw" },
     seoTitle: {
-        fa: "نمایش تنظیمات شبکه با nw: فرمان و نتیجه",
+        fa: "نمایش تنظیمات شبکه با nw: فرمان",
         en: "Show Network Settings with nw: Command",
     },
     description: {
-        fa: "فرمان nw network show را برای دیدن رابط‌ها، مسیرها، سرورهای DNS و پروکسی دستگاه خود بسازید.",
-        en: "Build the nw network show command to see the interfaces, routes, DNS servers, and proxies of your own device.",
+        fa: "فرمان nw network show را بسازید تا رابط‌ها، مسیرها، سرورهای DNS و پروکسی دستگاه خود را ببینید.",
+        en: "Build the nw network show command to list the interfaces, routes, DNS servers, and proxy settings of your own device. Handy before you report a network problem.",
     },
     keywords: {
-        fa: ["تنظیمات شبکه", "سرور dns دستگاه", "مسیرهای شبکه"],
+        fa: ["تنظیمات شبکه", "سرور dns دستگاه", "مسیرهای شبکه", "تنظیمات پروکسی"],
         en: [
             "show network settings",
             "dns servers on this device",
@@ -53,12 +53,12 @@ export const nwNetworkShowMeta: ToolDefinition = {
         faq: [
             {
                 question: {
-                    fa: "این فرمان چیزی می‌فرستد؟",
-                    en: "Does this command send anything?",
+                    fa: "این فرمان چه چیزی نشان می‌دهد؟",
+                    en: "What does this command show?",
                 },
                 answer: {
-                    fa: "نه. فقط تنظیمات خود دستگاه را می‌خواند.",
-                    en: "No. It only reads the settings of your own device.",
+                    fa: "رابط‌های شبکه، مسیرها، سرورهای DNS و پروکسی همین دستگاه. فقط می‌خواند و چیزی تغییر نمی‌دهد.",
+                    en: "The network interfaces, routes, DNS servers, and proxies of this device. It only reads. It changes nothing.",
                 },
             },
             {

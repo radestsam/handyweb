@@ -9,17 +9,17 @@ export const nwDnsTestMeta: ToolDefinition = {
     alsoIn: ["developer"],
     related: ["ip-calculator", "nw-diagnose", "nw-command-builder"],
     tags: ["nw", "nwrk", "network"],
-    title: { fa: "آزمون DNS با nw", en: "DNS Lookup with nw" },
+    title: { fa: "تست DNS با nw", en: "DNS Lookup with nw" },
     seoTitle: {
-        fa: "آزمون DNS با nw: فرمان و خواندن نتیجه",
+        fa: "تست DNS با nw: فرمان و خواندن نتیجه",
         en: "DNS Lookup with nw: Command and How to Read It",
     },
     description: {
-        fa: "فرمان nw را برای پرسیدن یک دامنه از چند سرور DNS بسازید، با UDP، TCP، DoT یا DoH، و بخوانید کد خطای dns.nxdomain یا dns.timeout یعنی چه.",
-        en: "Build the nw command that asks one or more DNS servers about a domain, over UDP, TCP, DoT, or DoH, and learn what dns.nxdomain and dns.timeout mean.",
+        fa: "فرمان nw را برای تست DNS یک دامنه روی چند سرور DNS بسازید، با UDP، TCP، DoT یا DoH. با کدهای خطای NXDOMAIN و timeout آشنا شوید.",
+        en: "Build the nw command to look up a domain on one or more DNS servers over UDP, TCP, DoT, or DoH. Learn what NXDOMAIN and timeout errors mean.",
     },
     keywords: {
-        fa: ["آزمون dns", "بررسی dns", "مقایسه سرور dns", "dns lookup", "dot و doh"],
+        fa: ["تست dns", "چک کردن dns", "مقایسه سرور dns", "dns lookup", "dot و doh", "nxdomain"],
         en: [
             "dns lookup",
             "check dns",

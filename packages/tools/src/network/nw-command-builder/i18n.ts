@@ -66,8 +66,8 @@ export const strings = {
     },
     installLink: { fa: "صفحه نصب nwrk.ir", en: "nwrk.ir install page" },
     note: {
-        fa: "این صفحه فقط فرمان را می‌سازد. هیچ بررسی را اجرا نمی‌کند و هیچ داده‌ای نمی‌فرستد. nw را خودتان روی دستگاه خود اجرا می‌کنید.",
-        en: "This page only builds the command. It runs no check and sends no data. You run nw yourself, on your own device.",
+        fa: "این صفحه فقط فرمان را می‌سازد. nw را خودتان روی دستگاه خود اجرا می‌کنید.",
+        en: "This page only builds the command. You run nw yourself, on your own device.",
     },
 } as const satisfies Record<string, LocalizedText>;
 
@@ -160,7 +160,7 @@ export const checkInfo: Record<
         },
     },
     dns: {
-        name: { fa: "آزمون DNS (test dns)", en: "DNS lookup test (test dns)" },
+        name: { fa: "تست DNS (test dns)", en: "DNS lookup test (test dns)" },
         what: {
             fa: "نام دامنه را با یک یا چند سرور DNS می‌پرسد و پاسخ را نشان می‌دهد. سرور می‌تواند UDP/TCP ساده، DoT (tls://) یا DoH (https://) باشد.",
             en: "Asks one or more DNS resolvers for a domain and shows the answer. A resolver can be plain UDP or TCP, DoT (tls://), or DoH (https://).",
@@ -185,7 +185,7 @@ export const checkInfo: Record<
         },
     },
     tcp: {
-        name: { fa: "آزمون TCP (test tcp)", en: "TCP connection test (test tcp)" },
+        name: { fa: "تست TCP (test tcp)", en: "TCP connection test (test tcp)" },
         what: {
             fa: "تلاش می‌کند به یک دامنه و درگاه وصل شود، بدون فرستادن داده.",
             en: "Tries to open a connection to a host and port. It sends no data.",
@@ -202,7 +202,7 @@ export const checkInfo: Record<
         },
     },
     tls: {
-        name: { fa: "آزمون TLS (test tls)", en: "TLS handshake test (test tls)" },
+        name: { fa: "تست TLS (test tls)", en: "TLS handshake test (test tls)" },
         what: {
             fa: "دست‌دهی TLS را انجام می‌دهد و گواهی را بررسی می‌کند. درگاه پیش‌فرض ۴۴۳ است.",
             en: "Does the TLS handshake and checks the certificate. The default port is 443.",
@@ -223,14 +223,14 @@ export const checkInfo: Record<
         },
     },
     http: {
-        name: { fa: "آزمون HTTP (test http)", en: "HTTP request test (test http)" },
+        name: { fa: "تست HTTP (test http)", en: "HTTP request test (test http)" },
         what: {
             fa: "یک درخواست HTTP می‌فرستد و تغییر مسیرها را دنبال می‌کند. روش پیش‌فرض GET است.",
             en: "Sends one HTTP request and follows redirects. The default method is GET.",
         },
         read: [
             {
-                fa: "پاسخ 404 یا 503 هم یک آزمون کامل‌شده است و کد خروج ۰ می‌دهد. وضعیت HTTP را خودتان بخوانید.",
+                fa: "پاسخ 404 یا 503 هم یک تست کامل‌شده است و کد خروج ۰ می‌دهد. وضعیت HTTP را خودتان بخوانید.",
                 en: "A 404 or 503 answer is still a completed test, with exit code 0. Read the HTTP status yourself.",
             },
             {
@@ -239,7 +239,7 @@ export const checkInfo: Record<
             },
         ],
         exit: {
-            fa: "۰: آزمون انجام شد. ۱: آزمون شکست خورد. ۲: فرمان نادرست.",
+            fa: "۰: تست انجام شد. ۱: تست شکست خورد. ۲: فرمان نادرست.",
             en: "0: the test completed. 1: the test failed. 2: wrong usage.",
         },
     },

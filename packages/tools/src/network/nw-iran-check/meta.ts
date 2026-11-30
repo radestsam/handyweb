@@ -12,19 +12,14 @@ export const nwIranCheckMeta: ToolDefinition = {
     title: { fa: "بررسی اینترنت ایران با nw", en: "Check Internet Access in Iran with nw" },
     seoTitle: {
         fa: "بررسی اینترنت ایران با nw: فرمان و نتیجه",
-        en: "Check Internet Access in Iran with nw: Command",
+        en: "Check Internet Access in Iran with nw",
     },
     description: {
-        fa: "فرمان nw doctor --region ir را بسازید تا ببینید مشکل از دستگاه شماست، از سایت‌های داخلی، یا از اینترنت بین‌الملل، و حکم آن را بخوانید.",
-        en: "Build the nw doctor --region ir command to see if the problem is your device, the domestic sites, or international access, and learn to read the verdict.",
+        fa: "فرمان nw doctor را برای ایران بسازید. وضع دستگاه، سایت‌های داخلی و اینترنت بین‌الملل را می‌سنجد و یک حکم روشن می‌دهد.",
+        en: "Build the nw doctor command for Iran. It checks your device, domestic sites, and international access, and gives one verdict you can read.",
     },
     keywords: {
-        fa: [
-            "بررسی اینترنت ایران",
-            "اینترنت بین‌الملل قطع است",
-            "قطعی اینترنت",
-            "تست اتصال به اینترنت جهانی",
-        ],
+        fa: ["بررسی اینترنت ایران", "اینترنت بین‌الملل قطع است", "قطعی اینترنت", "تست اینترنت"],
         en: [
             "iran internet check",
             "iran connectivity test",
@@ -68,15 +63,18 @@ export const nwIranCheckMeta: ToolDefinition = {
                     en: "What does the verdict international mean?",
                 },
                 answer: {
-                    fa: "یعنی هدف‌های خارجی به دستگاه شما نرسیدند ولی هدف‌های داخلی رسیدند. مشکل در مسیر به اینترنت جهانی است، نه در دستگاه شما.",
-                    en: "International targets did not answer from your device, but domestic ones did. The problem is on the path to the global internet, not on your device.",
+                    fa: "یعنی سایت‌های خارجی از دستگاه شما باز نشدند ولی سایت‌های داخلی باز شدند. مشکل در مسیر اینترنت جهانی است، نه در دستگاه شما.",
+                    en: "International sites did not answer from your device, but domestic sites did. The problem is on the path to the global internet, not on your device.",
                 },
             },
             {
-                question: { fa: "این فرمان داده‌ای می‌فرستد؟", en: "Does this command send data?" },
+                question: {
+                    fa: "این فرمان در شبکه چه می‌کند؟",
+                    en: "What does this command do on the network?",
+                },
                 answer: {
-                    fa: "برای هر هدف مرجع یک درخواست HTTPS می‌فرستد. تنظیمات شبکه خود دستگاه بدون فرستادن بسته خوانده می‌شود. HandyWeb هیچ چیزی نمی‌فرستد.",
-                    en: "It sends one HTTPS request to each reference target. The network setup of the device is read without sending packets. HandyWeb sends nothing.",
+                    fa: "برای هر هدف مرجع یک درخواست HTTPS می‌فرستد. تنظیمات شبکه خود دستگاه را بدون فرستادن بسته می‌خواند.",
+                    en: "It sends one HTTPS request to each reference target. It reads the network setup of your device without sending packets.",
                 },
             },
         ],
