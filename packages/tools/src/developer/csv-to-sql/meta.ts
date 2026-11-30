@@ -10,19 +10,24 @@ export const csvToSqlMeta: ToolDefinition = {
     tags: ["csv", "sql", "insert", "database"],
     title: { fa: "تبدیل CSV به SQL", en: "CSV to SQL Converter" },
     seoTitle: {
-        fa: "تبدیل CSV به SQL با CREATE TABLE و INSERT",
-        en: "CSV to SQL Converter: CREATE TABLE and INSERT",
+        fa: "تبدیل CSV به SQL: دستور INSERT و CREATE TABLE",
+        en: "CSV to SQL Converter: INSERT and CREATE TABLE",
     },
     description: {
-        fa: "یک جدول CSV را به دستورهای CREATE TABLE و INSERT برای PostgreSQL، MySQL، SQLite یا SQL Server تبدیل کنید.",
-        en: "Convert a CSV table into CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite, or SQL Server.",
+        fa: "فایل CSV را به دستورهای INSERT و CREATE TABLE برای MySQL، PostgreSQL، SQLite یا SQL Server تبدیل کنید. نوع ستون‌ها از روی داده حدس زده می‌شود.",
+        en: "Turn a CSV file into INSERT and CREATE TABLE statements for MySQL, PostgreSQL, SQLite, or SQL Server. Column types are guessed from your data.",
     },
     keywords: {
-        fa: ["تبدیل csv به sql", "csv به insert", "وارد کردن csv به mysql"],
+        fa: [
+            "تبدیل csv به sql",
+            "وارد کردن csv به mysql",
+            "csv به insert",
+            "ایمپورت اکسل به دیتابیس",
+        ],
         en: [
             "csv to sql",
-            "csv to insert statements",
-            "csv to mysql",
+            "csv to sql insert",
+            "import csv to mysql",
             "csv to postgresql",
             "csv to sqlite",
         ],
