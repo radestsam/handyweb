@@ -8,18 +8,24 @@ export const csvXmlMeta: ToolDefinition = {
     alsoIn: [],
     related: ["json-csv", "xml-formatter"],
     tags: ["csv", "xml", "convert", "table"],
-    title: { fa: "تبدیل XML به CSV", en: "XML and CSV Converter" },
+    title: { fa: "تبدیل XML به CSV", en: "XML to CSV Converter" },
     seoTitle: {
         fa: "تبدیل XML به CSV و CSV به XML آنلاین",
-        en: "XML and CSV Converter: XML to CSV and Back",
+        en: "XML to CSV Converter (and CSV to XML)",
     },
     description: {
-        fa: "جدول‌های ساده را میان XML و CSV تبدیل کنید. هر عنصر تکراری یک سطر و هر فرزند یا ویژگی یک ستون می‌شود.",
-        en: "Convert flat tables between XML and CSV. Each repeated element becomes a row, and each child or attribute becomes a column.",
+        fa: "فایل XML را به جدول CSV برای اکسل تبدیل کنید یا CSV را به XML. هر عنصر تکراری یک سطر می‌شود و اگر داده‌ای در تبدیل از دست برود، به شما گفته می‌شود.",
+        en: "Turn an XML file into a CSV table for Excel, or CSV into XML. Each repeated element becomes a row, and you are told if any data gets lost.",
     },
     keywords: {
-        fa: ["تبدیل xml به csv", "تبدیل csv به xml", "xml به اکسل"],
-        en: ["xml to csv", "csv to xml", "xml csv converter", "convert xml to csv"],
+        fa: ["تبدیل xml به csv", "تبدیل xml به اکسل", "تبدیل csv به xml"],
+        en: [
+            "xml to csv",
+            "xml to csv converter",
+            "xml to excel",
+            "csv to xml",
+            "convert xml to csv online",
+        ],
     },
     presets: [
         {
