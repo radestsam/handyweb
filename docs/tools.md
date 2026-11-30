@@ -136,6 +136,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | JSON to SQL Converter               | Developer                | `packages/tools/src/developer/json-to-sql`             | None                                                                                                        |
 | SQL to CSV Converter                | Developer                | `packages/tools/src/developer/sql-to-csv`              | None                                                                                                        |
 | JSON to HTML Table                  | Developer                | `packages/tools/src/developer/json-to-html-table`      | None                                                                                                        |
+| Glob Tester                         | Developer                | `packages/tools/src/developer/glob-tester`             | None                                                                                                        |
 
 ## Add a Tool
 
