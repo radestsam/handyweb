@@ -105,6 +105,7 @@ import { macFormatterMeta } from "./network/mac-formatter/meta";
 import { httpStatusMeta } from "./network/http-status/meta";
 import { mimeTypesMeta } from "./network/mime-types/meta";
 import { ipRangesMeta } from "./network/ip-ranges/meta";
+import { jsonToCodeMeta } from "./developer/json-to-code/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -217,4 +218,5 @@ export const catalog: readonly ToolDefinition[] = [
     httpStatusMeta,
     mimeTypesMeta,
     ipRangesMeta,
+    jsonToCodeMeta,
 ];
