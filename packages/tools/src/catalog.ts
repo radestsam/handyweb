@@ -145,6 +145,7 @@ import { iframeGeneratorMeta } from "./developer/iframe-generator/meta";
 import { codeScreenshotMeta } from "./developer/code-screenshot/meta";
 import { markdownTableEditorMeta } from "./developer/markdown-table-editor/meta";
 import { csvToChartMeta } from "./developer/csv-to-chart/meta";
+import { pivotTableMeta } from "./developer/pivot-table/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -297,4 +298,5 @@ export const catalog: readonly ToolDefinition[] = [
     codeScreenshotMeta,
     markdownTableEditorMeta,
     csvToChartMeta,
+    pivotTableMeta,
 ];

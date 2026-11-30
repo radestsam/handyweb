@@ -151,4 +151,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "code-screenshot": () => import("./developer/code-screenshot/ui"),
     "markdown-table-editor": () => import("./developer/markdown-table-editor/ui"),
     "csv-to-chart": () => import("./developer/csv-to-chart/ui"),
+    "pivot-table": () => import("./developer/pivot-table/ui"),
 };
