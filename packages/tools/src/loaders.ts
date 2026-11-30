@@ -152,4 +152,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "markdown-table-editor": () => import("./developer/markdown-table-editor/ui"),
     "csv-to-chart": () => import("./developer/csv-to-chart/ui"),
     "pivot-table": () => import("./developer/pivot-table/ui"),
+    "json-toml": () => import("./developer/json-toml/ui"),
 };
