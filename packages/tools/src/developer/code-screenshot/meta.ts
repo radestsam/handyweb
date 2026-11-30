@@ -10,15 +10,15 @@ export const codeScreenshotMeta: ToolDefinition = {
     tags: ["code", "image", "screenshot", "png"],
     title: { fa: "تصویر از کد", en: "Code Screenshot Generator" },
     seoTitle: {
-        fa: "تصویر از کد: ساخت عکس زیبا از کد برنامه",
-        en: "Code Screenshot Generator: Code to PNG Image",
+        fa: "تصویر از کد: عکس زیبا از کد برنامه",
+        en: "Code Screenshot Generator: Code to Image",
     },
     description: {
-        fa: "کد را بچسبانید و تصویر PNG زیبا با رنگ‌آمیزی ساده، قاب پنجره، شماره خط و پس‌زمینه دلخواه بسازید.",
-        en: "Paste code and make a clean PNG image with simple highlighting, a window frame, line numbers, and a background of your choice.",
+        fa: "کد را بچسبانید و یک عکس PNG زیبا با قاب پنجره، شماره خط و پس‌زمینه دلخواه برای توییت، اسلاید یا پست بگیرید.",
+        en: "Paste your code and get a clean PNG image with a window frame, line numbers, and your choice of background, ready for posts and slides.",
     },
     keywords: {
-        fa: ["تصویر از کد", "عکس کد", "اسکرین‌شات کد"],
+        fa: ["عکس از کد", "تصویر کد برنامه", "اسکرین‌شات کد"],
         en: ["code screenshot", "code to image", "code snippet image", "carbon alternative"],
     },
     presets: [],
