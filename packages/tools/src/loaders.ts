@@ -118,4 +118,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "csv-editor": () => import("./developer/csv-editor/ui"),
     "csv-cleaner": () => import("./developer/csv-cleaner/ui"),
     "csv-transposer": () => import("./developer/csv-transposer/ui"),
+    "csv-column-manager": () => import("./developer/csv-column-manager/ui"),
 };
