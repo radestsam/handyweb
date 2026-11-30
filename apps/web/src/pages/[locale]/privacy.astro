@@ -16,8 +16,8 @@ const locale = Astro.params.locale as Locale;
 const title = locale === "fa" ? "حریم خصوصی" : "Privacy";
 const description =
     locale === "fa"
-        ? "HandyWeb چه چیزی را نگه می‌دارد و چه چیزی را نه: بی‌کوکی، بی‌آمارگیر، و ورودی ابزارها هرگز از دستگاه شما بیرون نمی‌رود."
-        : "What HandyWeb stores and what it does not: no cookies, no analytics, and tool input never leaves your device.";
+        ? "HandyWeb چه چیزی را نگه می‌دارد و چه چیزی را نه: ورودی ابزارها هرگز از دستگاه شما بیرون نمی‌رود و تنها آمار بازدید با Google Analytics گردآوری می‌شود."
+        : "What HandyWeb stores and what it does not: tool input never leaves your device, and only visit statistics are collected with Google Analytics.";
 ---
 
 <Page locale={locale} path="/privacy" title={title} description={description}>
@@ -27,16 +27,30 @@ const description =
                 ابزارهای HandyWeb در مرورگر خودتان کار می‌کنند. متن، فایل و خروجی هر ابزار روی
                 دستگاه شما می‌ماند و به سرور HandyWeb یا هیچ سرویس دیگری فرستاده نمی‌شود.
             </p>
+            <h2>آمار بازدید</h2>
+            <p>
+                برای اینکه بدانیم کدام ابزارها بیشتر به کار می‌آیند، سایت از Google Analytics (از
+                راه Google Tag Manager) استفاده می‌کند. Google نشانی صفحه، عنوان آن، نوع مرورگر و
+                دستگاه، کشور تقریبی و زمان بازدید را دریافت می‌کند و برای شناختن بازدیدهای بعدی،
+                کوکی‌هایی با نام <Ltr as="code">_ga</Ltr> می‌گذارد. هیچ متن، فایل یا خروجی ابزاری به
+                Google فرستاده نمی‌شود.
+            </p>
+            <p>
+                برای جلوگیری از این آمار، کوکی‌های سایت را در مرورگر ببندید یا یک افزونه مسدودکننده
+                ردیاب به کار ببرید. ابزارها بدون آن هم کامل کار می‌کنند. درباره داده‌هایی که Google
+                نگه می‌دارد، سیاست حریم خصوصی Google را بخوانید.
+            </p>
             <h2>آنچه گردآوری نمی‌کنیم</h2>
             <ul>
-                <li>سایت هیچ داده‌ای از کاربرها نگهداری نمی‌کند.</li>
-                <li>سایت از هیچ کوکی‌ای استفاده نمی‌کند.</li>
+                <li>سایت هیچ داده‌ای از کاربرها روی سرور خودش نگهداری نمی‌کند.</li>
+                <li>سایت جز کوکی‌های Google Analytics هیچ کوکی‌ای نمی‌گذارد.</li>
                 <li>
                     ورودی‌ها و خروجی‌های ابزارها نگه داشته نمی‌شوند. با بستن صفحه مرورگر از بین
                     می‌روند.
                 </li>
                 <li>
-                    فونت‌ها و همه فایل‌های سایت از خود HandyWeb بارگیری می‌شوند، نه از سرویس دیگری.
+                    فونت‌ها و همه فایل‌های سایت از خود HandyWeb بارگیری می‌شوند. تنها اسکریپت Google
+                    Analytics از Google بارگیری می‌شود.
                 </li>
             </ul>
             <h2>آنچه مرورگر شما نگه می‌دارد</h2>
@@ -75,17 +89,29 @@ const description =
                 a tool stay on your device. They are not sent to a HandyWeb server or to any other
                 service.
             </p>
+            <h2>Visit Statistics</h2>
+            <p>
+                To learn which tools people find useful, the site uses Google Analytics (through
+                Google Tag Manager). Google receives the page address and title, your browser and
+                device type, your approximate country, and the time of the visit, and it sets
+                cookies named <Ltr as="code">_ga</Ltr> to recognize later visits. No text, file, or
+                tool result is ever sent to Google.
+            </p>
+            <p>
+                To opt out, block cookies for this site in your browser or use a tracker-blocking
+                extension. The tools work fully without analytics. To learn what Google keeps, read
+                Google's privacy policy.
+            </p>
             <h2>What We Do Not Collect</h2>
             <ul>
-                <li>
-                    The site has no analytics, no advertising trackers, and no session recording.
-                </li>
-                <li>The site sets no cookies.</li>
+                <li>The site has no advertising trackers and no session recording.</li>
+                <li>The only cookies are the Google Analytics cookies.</li>
                 <li>
                     Tool inputs and results are not stored. They are gone when you close the page.
                 </li>
                 <li>
-                    Fonts and every other file load from HandyWeb itself, not from another service.
+                    Fonts and every other file load from HandyWeb itself. Only the Google Analytics
+                    script loads from Google.
                 </li>
             </ul>
             <h2>What Your Browser Stores</h2>
