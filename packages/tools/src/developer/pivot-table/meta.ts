@@ -10,16 +10,21 @@ export const pivotTableMeta: ToolDefinition = {
     tags: ["csv", "pivot", "group", "sum", "report"],
     title: { fa: "جدول محوری (Pivot)", en: "Pivot Table Generator" },
     seoTitle: {
-        fa: "جدول محوری (Pivot) از CSV: جمع و میانگین",
-        en: "Pivot Table Generator for CSV: Sum and Count",
+        fa: "جدول محوری (Pivot) آنلاین از CSV",
+        en: "Pivot Table Generator for CSV Online",
     },
     description: {
-        fa: "داده CSV را بر پایه یک یا دو ستون گروه کنید و جمع، شمار، میانگین، کمینه یا بیشینه هر گروه را با جمع کل ببینید.",
-        en: "Group CSV data by one or two columns, and see the sum, count, average, minimum, or maximum of each group with totals.",
+        fa: "داده CSV را بر اساس یک یا دو ستون گروه‌بندی کنید و جمع، تعداد، میانگین، کمینه یا بیشینه هر گروه را با جمع کل ببینید؛ مثل Pivot Table اکسل.",
+        en: "Group CSV data by one or two columns and see the sum, count, average, minimum, or maximum of each group with totals, like an Excel pivot table.",
     },
     keywords: {
-        fa: ["جدول محوری", "pivot table", "گروه‌بندی csv", "جمع گروهی"],
-        en: ["pivot table generator", "csv pivot table", "group by csv", "sum by category"],
+        fa: ["جدول محوری", "pivot table", "گروه‌بندی داده csv", "جمع گروهی"],
+        en: [
+            "pivot table generator",
+            "csv pivot table",
+            "pivot table online",
+            "group by and sum csv",
+        ],
     },
     presets: [],
     execution: "worker",
