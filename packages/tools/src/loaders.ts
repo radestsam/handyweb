@@ -130,4 +130,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "json-xml": () => import("./developer/json-xml/ui"),
     "csv-xml": () => import("./developer/csv-xml/ui"),
     "csv-tsv": () => import("./developer/csv-tsv/ui"),
+    "csv-to-sql": () => import("./developer/csv-to-sql/ui"),
 };
