@@ -113,6 +113,7 @@ import { csvEditorMeta } from "./developer/csv-editor/meta";
 import { csvCleanerMeta } from "./developer/csv-cleaner/meta";
 import { csvTransposerMeta } from "./developer/csv-transposer/meta";
 import { csvColumnManagerMeta } from "./developer/csv-column-manager/meta";
+import { curlToFetchMeta } from "./developer/curl-to-fetch/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -233,4 +234,5 @@ export const catalog: readonly ToolDefinition[] = [
     csvCleanerMeta,
     csvTransposerMeta,
     csvColumnManagerMeta,
+    curlToFetchMeta,
 ];
