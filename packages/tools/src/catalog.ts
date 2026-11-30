@@ -117,6 +117,7 @@ import { curlToFetchMeta } from "./developer/curl-to-fetch/meta";
 import { curlBuilderMeta } from "./developer/curl-builder/meta";
 import { mockDataGeneratorMeta } from "./developer/mock-data-generator/meta";
 import { envEditorMeta } from "./developer/env-editor/meta";
+import { gitignoreGeneratorMeta } from "./developer/gitignore-generator/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -241,4 +242,5 @@ export const catalog: readonly ToolDefinition[] = [
     curlBuilderMeta,
     mockDataGeneratorMeta,
     envEditorMeta,
+    gitignoreGeneratorMeta,
 ];

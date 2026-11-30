@@ -124,6 +124,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | cURL Command Builder                | Developer                | `packages/tools/src/developer/curl-builder`            | None                                                                                                        |
 | Mock Data Generator                 | Developer                | `packages/tools/src/developer/mock-data-generator`     | None                                                                                                        |
 | .env File Editor                    | Developer                | `packages/tools/src/developer/env-editor`              | None                                                                                                        |
+| .gitignore Generator                | Developer                | `packages/tools/src/developer/gitignore-generator`     | None                                                                                                        |
 
 ## Add a Tool
 
