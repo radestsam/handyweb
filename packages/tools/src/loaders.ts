@@ -122,4 +122,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "curl-to-fetch": () => import("./developer/curl-to-fetch/ui"),
     "curl-builder": () => import("./developer/curl-builder/ui"),
     "mock-data-generator": () => import("./developer/mock-data-generator/ui"),
+    "env-editor": () => import("./developer/env-editor/ui"),
 };

@@ -116,6 +116,7 @@ import { csvColumnManagerMeta } from "./developer/csv-column-manager/meta";
 import { curlToFetchMeta } from "./developer/curl-to-fetch/meta";
 import { curlBuilderMeta } from "./developer/curl-builder/meta";
 import { mockDataGeneratorMeta } from "./developer/mock-data-generator/meta";
+import { envEditorMeta } from "./developer/env-editor/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -239,4 +240,5 @@ export const catalog: readonly ToolDefinition[] = [
     curlToFetchMeta,
     curlBuilderMeta,
     mockDataGeneratorMeta,
+    envEditorMeta,
 ];

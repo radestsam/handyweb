@@ -123,6 +123,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | cURL to Fetch Converter             | Developer                | `packages/tools/src/developer/curl-to-fetch`           | None                                                                                                        |
 | cURL Command Builder                | Developer                | `packages/tools/src/developer/curl-builder`            | None                                                                                                        |
 | Mock Data Generator                 | Developer                | `packages/tools/src/developer/mock-data-generator`     | None                                                                                                        |
+| .env File Editor                    | Developer                | `packages/tools/src/developer/env-editor`              | None                                                                                                        |
 
 ## Add a Tool
 
