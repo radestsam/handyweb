@@ -20,8 +20,8 @@ export const regexTesterMeta: ToolDefinition = {
         en: "Regex Tester for JavaScript Regular Expressions",
     },
     description: {
-        fa: "یک الگوی regex جاوااسکریپت را روی نوشته بیازمایید، یافته‌ها و گروه‌ها را ببینید، از الگوهای کند آگاه شوید و توضیح ساده هر بخش الگو را بخوانید. با نوشته فارسی و \\p{…} هم کار می‌کند.",
-        en: "Test a JavaScript regular expression on text, see the matches and groups, and get a warning for slow patterns and a plain explanation of each part. It works with Persian text and \\p{…} too.",
+        fa: "الگوی regex جاوااسکریپت را روی متن امتحان کنید، تطابق‌ها و گروه‌ها را ببینید و توضیح ساده هر بخش الگو را بخوانید. با متن فارسی و \\p{…} هم کار می‌کند.",
+        en: "Test a JavaScript regex on your text, see the matches and groups, and read a plain explanation of each part of the pattern. Works with Persian text and \\p{…} too.",
     },
     keywords: {
         fa: ["regex", "عبارت باقاعده", "الگوی جستجو", "تست regex", "ریجکس", "توضیح regex"],
