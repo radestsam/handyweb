@@ -10,20 +10,26 @@ export const jsonSchemaGeneratorMeta: ToolDefinition = {
     tags: ["json", "schema", "generate"],
     title: { fa: "ساخت JSON Schema", en: "JSON Schema Generator" },
     seoTitle: {
-        fa: "ساخت JSON Schema از نمونه JSON",
-        en: "JSON Schema Generator from a JSON Sample",
+        fa: "ساخت JSON Schema از JSON به‌صورت آنلاین",
+        en: "JSON Schema Generator: Create a Schema from JSON",
     },
     description: {
-        fa: "از یک نمونه JSON یک JSON Schema (نسخه 2020-12 یا 7) بسازید، با فیلدهای الزامی و فرمت رشته‌ها.",
-        en: "Make a JSON Schema (draft 2020-12 or 7) from a JSON sample, with required fields and string formats.",
+        fa: "یک نمونه JSON بدهید و JSON Schema آماده (نسخه 2020-12 یا draft 7) بگیرید، با فیلدهای الزامی و فرمت ایمیل و تاریخ. رایگان و در مرورگر خودتان.",
+        en: "Paste a JSON sample and get a ready JSON Schema (draft 2020-12 or draft 7), with required fields and email and date formats. Free and private.",
     },
     keywords: {
-        fa: ["ساخت json schema", "تبدیل json به schema", "json schema"],
+        fa: [
+            "ساخت json schema",
+            "تبدیل json به json schema",
+            "تولید اسکیما از json",
+            "json schema آنلاین",
+        ],
         en: [
             "json schema generator",
             "json to json schema",
-            "generate json schema",
-            "infer schema",
+            "generate json schema from json",
+            "json schema from example",
+            "infer json schema",
         ],
     },
     presets: [],
