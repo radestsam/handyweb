@@ -106,6 +106,13 @@ import { httpStatusMeta } from "./network/http-status/meta";
 import { mimeTypesMeta } from "./network/mime-types/meta";
 import { ipRangesMeta } from "./network/ip-ranges/meta";
 import { nwCommandBuilderMeta } from "./network/nw-command-builder/meta";
+import { nwDnsTestMeta } from "./network/nw-dns-test/meta";
+import { nwTlsCheckMeta } from "./network/nw-tls-check/meta";
+import { nwDiagnoseMeta } from "./network/nw-diagnose/meta";
+import { nwIranCheckMeta } from "./network/nw-iran-check/meta";
+import { nwPathTraceMeta } from "./network/nw-path-trace/meta";
+import { nwInterferenceCheckMeta } from "./network/nw-interference-check/meta";
+import { nwNetworkShowMeta } from "./network/nw-network-show/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -216,6 +223,13 @@ export const catalog: readonly ToolDefinition[] = [
     ipCalculatorMeta,
     macFormatterMeta,
     nwCommandBuilderMeta,
+    nwDnsTestMeta,
+    nwTlsCheckMeta,
+    nwDiagnoseMeta,
+    nwIranCheckMeta,
+    nwPathTraceMeta,
+    nwInterferenceCheckMeta,
+    nwNetworkShowMeta,
     httpStatusMeta,
     mimeTypesMeta,
     ipRangesMeta,

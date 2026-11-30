@@ -1,0 +1,85 @@
+import type { ToolDefinition } from "@handyweb/core";
+
+/** A guide page for `nw interference`. It builds the command and sends nothing. */
+export const nwInterferenceCheckMeta: ToolDefinition = {
+    id: "nw-interference-check",
+    slug: "nw-interference-check",
+    aliases: [],
+    category: "network",
+    alsoIn: ["developer"],
+    related: ["nw-dns-test", "nw-diagnose", "nw-command-builder"],
+    tags: ["nw", "nwrk", "network"],
+    title: { fa: "بررسی دست‌کاری شبکه با nw", en: "Check for Network Interference with nw" },
+    seoTitle: {
+        fa: "بررسی دست‌کاری شبکه با nw: فرمان و نتیجه",
+        en: "Check for Network Interference with nw: Command",
+    },
+    description: {
+        fa: "فرمان nw security interference را بسازید تا پاسخ DNS، دست‌دهی TLS و HTTP را مقایسه کند و نشانه‌های دست‌کاری را بخوانید.",
+        en: "Build the nw security interference command to compare DNS answers, the TLS handshake, and HTTP, and learn to read the signs of tampering.",
+    },
+    keywords: {
+        fa: ["دست‌کاری dns", "فیلترینگ", "بررسی دست‌کاری شبکه"],
+        en: [
+            "dns tampering check",
+            "network interference",
+            "sni blocking test",
+            "censorship measurement",
+        ],
+    },
+    presets: [],
+    execution: "main-thread",
+    privacy: "local",
+    networkUse: "none",
+    maturity: "stable",
+    status: "published",
+    featured: false,
+    inputKinds: ["text"],
+    outputKinds: ["text"],
+    limits: { maxInputBytes: 10_000 },
+    limitations: {
+        fa: "این صفحه فقط فرمان را می‌سازد و هیچ آزمونی اجرا نمی‌کند. برای اجرا باید nw را روی دستگاه خود نصب کنید. فرمان‌ها از مستندات nwrk.ir برای نسخه 0.5 آمده‌اند.",
+        en: "This page only builds the command. It runs no test. To run it, install nw on your own device. The commands come from the nwrk.ir docs for version 0.5.",
+    },
+    guide: {
+        steps: [
+            { fa: "دامنه را بنویسید.", en: "Enter the domain." },
+            {
+                fa: "دست‌کم دو سرور DNS بنویسید تا پاسخ‌ها مقایسه شوند.",
+                en: "Add at least two DNS servers so the answers can be compared.",
+            },
+            {
+                fa: "فرمان را کپی و اجرا کنید و کد یافته‌ها را بخوانید.",
+                en: "Copy and run the command, and read the finding codes.",
+            },
+        ],
+        faq: [
+            {
+                question: {
+                    fa: "یافته به معنای اثبات دست‌کاری است؟",
+                    en: "Does a finding prove tampering?",
+                },
+                answer: {
+                    fa: "نه. یافته نشانه است. اطمینان از یک اندازه‌گیری هرگز «زیاد» نمی‌شود.",
+                    en: "No. A finding is a sign. One measurement never gives high confidence.",
+                },
+            },
+            {
+                question: { fa: "اگر یافته‌ای نبود چه؟", en: "What if there is no finding?" },
+                answer: {
+                    fa: "به معنای «همه‌چیز سالم است» نیست. شاید شواهد کافی نبوده. کد INTERFERENCE_INSUFFICIENT_EVIDENCE را ببینید.",
+                    en: "It does not mean that all is clear. The evidence may be too thin. Look for the code INTERFERENCE_INSUFFICIENT_EVIDENCE.",
+                },
+            },
+        ],
+    },
+    externalLink: {
+        href: "https://nwrk.ir",
+        label: "nwrk.ir",
+        text: {
+            fa: "ابزار nw و مستندات آن از همان سازنده HandyWeb است:",
+            en: "The nw tool and its docs are by the creator of HandyWeb:",
+        },
+    },
+    example: "example.com",
+};
