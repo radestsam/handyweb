@@ -115,4 +115,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "json-schema-generator": () => import("./developer/json-schema-generator/ui"),
     "json-tree-viewer": () => import("./developer/json-tree-viewer/ui"),
     "jsonpath-tester": () => import("./developer/jsonpath-tester/ui"),
+    "csv-editor": () => import("./developer/csv-editor/ui"),
 };
