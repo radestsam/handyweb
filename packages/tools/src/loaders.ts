@@ -111,4 +111,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "http-status": () => import("./network/http-status/ui"),
     "mime-types": () => import("./network/mime-types/ui"),
     "ip-ranges": () => import("./network/ip-ranges/ui"),
+    "code-screenshot": () => import("./developer/code-screenshot/ui"),
 };
