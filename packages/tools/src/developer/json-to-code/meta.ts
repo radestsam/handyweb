@@ -10,26 +10,27 @@ export const jsonToCodeMeta: ToolDefinition = {
     tags: ["json", "typescript", "go", "python", "types", "code"],
     title: { fa: "تبدیل JSON به کد", en: "JSON to Code" },
     seoTitle: {
-        fa: "تبدیل JSON به کد TypeScript، Go و Python",
+        fa: "تبدیل JSON به کد TypeScript، Go و پایتون",
         en: "JSON to Code: TypeScript, Go, and Python Types",
     },
     description: {
-        fa: "از یک نمونه JSON نوع‌های TypeScript، ساختارهای Go با تگ json، یا TypedDict پایتون بسازید.",
-        en: "Make TypeScript interfaces, Go structs with JSON tags, or Python TypedDict classes from a JSON sample.",
+        fa: "JSON خود را بچسبانید و همان لحظه interface تایپ‌اسکریپت، struct گو با تگ json یا کلاس TypedDict پایتون بگیرید. رایگان و بی‌بارگذاری.",
+        en: "Paste JSON and get TypeScript interfaces, Go structs with json tags, or Python TypedDict classes right away. Free, and your data never leaves the browser.",
     },
     keywords: {
         fa: [
             "تبدیل json به typescript",
-            "تبدیل json به go",
-            "تبدیل json به پایتون",
-            "ساخت interface از json",
+            "تبدیل json به interface",
+            "تبدیل json به struct گو",
+            "تبدیل json به کلاس پایتون",
+            "ساخت تایپ از json",
         ],
         en: [
             "json to typescript",
+            "json to typescript interface",
             "json to go struct",
-            "json to python",
-            "json to interface",
-            "json to types",
+            "json to python class",
+            "json to types online",
         ],
     },
     presets: [
