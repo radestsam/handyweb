@@ -117,6 +117,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | JSON Tree Viewer                    | Developer                | `packages/tools/src/developer/json-tree-viewer`        | None                                                                                                        |
 | JSONPath Tester                     | Developer                | `packages/tools/src/developer/jsonpath-tester`         | None                                                                                                        |
 | CSV Editor                          | Developer                | `packages/tools/src/developer/csv-editor`              | None                                                                                                        |
+| CSV Cleaner                         | Developer                | `packages/tools/src/developer/csv-cleaner`             | None                                                                                                        |
 
 ## Add a Tool
 

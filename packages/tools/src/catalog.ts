@@ -110,6 +110,7 @@ import { jsonSchemaGeneratorMeta } from "./developer/json-schema-generator/meta"
 import { jsonTreeViewerMeta } from "./developer/json-tree-viewer/meta";
 import { jsonPathTesterMeta } from "./developer/jsonpath-tester/meta";
 import { csvEditorMeta } from "./developer/csv-editor/meta";
+import { csvCleanerMeta } from "./developer/csv-cleaner/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -227,4 +228,5 @@ export const catalog: readonly ToolDefinition[] = [
     jsonTreeViewerMeta,
     jsonPathTesterMeta,
     csvEditorMeta,
+    csvCleanerMeta,
 ];
