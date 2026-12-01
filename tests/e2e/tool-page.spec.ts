@@ -2241,3 +2241,79 @@ test("the QR tools link to pvnd.io", async ({ page }) => {
     await page.goto("/en/tools/base64/");
     await expect(page.locator("[data-external-link]")).toHaveCount(0);
 });
+
+test.describe("pdf annotate", () => {
+    test("highlights, writes a Persian note, and moves between pages", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/fa/tools/pdf-annotate/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "notes.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(2),
+        });
+        const surface = page.locator("[data-tool-surface]");
+        await surface.waitFor();
+        await surface.evaluate((element) => element.scrollIntoView({ block: "start" }));
+        const box = (await surface.boundingBox()) as {
+            x: number;
+            y: number;
+            width: number;
+            height: number;
+        };
+        await page.mouse.move(box.x + box.width * 0.2, box.y + 200);
+        await page.mouse.down();
+        await page.mouse.move(box.x + box.width * 0.8, box.y + 260, { steps: 4 });
+        await page.mouse.up();
+        await expect(surface.locator("rect")).toHaveCount(1);
+        await page.locator("[data-tool-next]").click();
+        await expect(surface.locator("rect")).toHaveCount(0);
+        await page.getByText("یادداشت", { exact: true }).click();
+        await page.locator("[data-tool-text]").fill("بازبینی شود");
+        await surface.click({ position: { x: box.width * 0.3, y: 400 } });
+        await expect(surface.locator("text")).toHaveCount(1);
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "دانلود" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("notes-annotated.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const bytes = await readFile((await file.path()) as string);
+        expect((await PDFDocument.load(bytes)).getPageCount()).toBe(2);
+        const raw = bytes.toString("latin1");
+        expect(raw).toContain("/ca 0.35");
+        // The note is one picture and its alpha mask.
+        expect(raw.match(/\/Subtype\s*\/Image/g)?.length).toBe(2);
+    });
+
+    test("undoes the last mark and asks for a mark first", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        await page.goto("/en/tools/pdf-annotate/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "a.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(1),
+        });
+        const surface = page.locator("[data-tool-surface]");
+        await surface.waitFor();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("Mark something on a page first.");
+        await surface.evaluate((element) => element.scrollIntoView({ block: "start" }));
+        const box = (await surface.boundingBox()) as {
+            x: number;
+            y: number;
+            width: number;
+            height: number;
+        };
+        await page.mouse.move(box.x + 20, box.y + 200);
+        await page.mouse.down();
+        await page.mouse.move(box.x + 120, box.y + 260, { steps: 3 });
+        await page.mouse.up();
+        await expect(surface.locator("rect")).toHaveCount(1);
+        await page.locator("[data-tool-undo]").click();
+        await expect(surface.locator("rect")).toHaveCount(0);
+    });
+});
