@@ -83,6 +83,7 @@ import { imagesToPdfMeta } from "./pdf/images-to-pdf/meta";
 import { pdfToImagesMeta } from "./pdf/pdf-to-images/meta";
 import { pdfMetadataMeta } from "./pdf/pdf-metadata/meta";
 import { pdfTextMeta } from "./pdf/pdf-text/meta";
+import { pdfImagesMeta } from "./pdf/pdf-images/meta";
 import { pdfWatermarkMeta } from "./pdf/pdf-watermark/meta";
 import { pdfPagesMeta } from "./pdf/pdf-pages/meta";
 import { pdfCompressMeta } from "./pdf/pdf-compress/meta";
@@ -195,6 +196,7 @@ export const catalog: readonly ToolDefinition[] = [
     pdfToImagesMeta,
     pdfMetadataMeta,
     pdfTextMeta,
+    pdfImagesMeta,
     pdfWatermarkMeta,
     pdfPagesMeta,
     pdfCompressMeta,
