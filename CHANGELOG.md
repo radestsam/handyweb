@@ -4,6 +4,8 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+## 1.2.1 - 2026-12-01
+
 ### Added
 
 - A call to action card under the QR tools and the `nw` network tools. Each tool has its own text, and the card links to [pvnd.io](https://pvnd.io) or [nwrk.ir](https://nwrk.ir).
