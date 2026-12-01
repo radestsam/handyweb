@@ -6,14 +6,24 @@ import {
     todayGregorian,
 } from "../../persian/jalali-converter/logic";
 import { integerToWords } from "../../persian/number-to-words/logic";
-import { pdfLib } from "../shared/pdflib";
+import {
+    isRtl,
+    PAGE,
+    pagesToPdf,
+    PIXELS_PER_POINT,
+    toPersianDigits,
+    wrap,
+    type Measure,
+    type Op,
+} from "../shared/canvas-pages";
+
+export { isRtl, PAGE, pagesToPdf, PIXELS_PER_POINT, wrap };
+export type { Measure, Op };
 
 export const MAX_ITEMS = 100;
 export const MAX_FIELD = 200;
 export const MAX_DESCRIPTION = 300;
 export const MAX_NOTES = 1000;
-/** Canvas pixels for each PDF point. */
-export const PIXELS_PER_POINT = 2.5;
 
 /** The rules and wording of a country. Iran uses Persian, Toman, and the Jalali calendar. */
 export type Jurisdiction = "iran" | "other";
@@ -207,9 +217,7 @@ export function formatNumber(value: number, jurisdiction: Jurisdiction, fixed = 
 
 /** Writes the digits of a short text, such as a date or a phone number, in the digits of the jurisdiction. */
 export function localDigits(text: string, jurisdiction: Jurisdiction): string {
-    return jurisdiction === "iran"
-        ? text.replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)] as string)
-        : text;
+    return jurisdiction === "iran" ? toPersianDigits(text) : text;
 }
 
 /** The total in Persian words, with the currency. Only for a whole number in the Persian preset. */
@@ -220,12 +228,6 @@ export function totalInWords(total: number, invoice: Invoice): string | null {
     } catch {
         return null;
     }
-}
-
-/** True when the first letter with a direction is right-to-left (Persian, Arabic, Hebrew). */
-export function isRtl(text: string): boolean {
-    const match = /[\p{Script=Arabic}\p{Script=Hebrew}]|[A-Za-z\p{Script=Latin}]/u.exec(text);
-    return match !== null && /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(match[0]);
 }
 
 export const LABELS = {
@@ -277,22 +279,6 @@ export const LABELS = {
     },
 } as const;
 
-/** A drawing step. Positions are in PDF points from the top-left corner, as for a left-to-right page. A right-to-left page is mirrored when it is drawn. */
-export type Op =
-    | {
-          kind: "text";
-          x: number;
-          y: number;
-          text: string;
-          size: number;
-          bold: boolean;
-          align: "start" | "end" | "center";
-          color: string;
-      }
-    | { kind: "line"; x1: number; y1: number; x2: number; y2: number; color: string; width: number }
-    | { kind: "rect"; x: number; y: number; width: number; height: number; fill: string };
-
-export const PAGE = { width: 595.28, height: 841.89, margin: 40 };
 const COLORS = {
     text: "#111827",
     muted: "#6b7280",
@@ -300,42 +286,6 @@ const COLORS = {
     head: "#f3f4f6",
     accent: "#1f2937",
 };
-
-export type Measure = (text: string, size: number, bold: boolean) => number;
-
-/** Breaks text into lines that fit `maxWidth`. A word wider than a line is cut by characters. */
-export function wrap(
-    text: string,
-    maxWidth: number,
-    size: number,
-    bold: boolean,
-    measure: Measure,
-): string[] {
-    const out: string[] = [];
-    for (const paragraph of text.split(/\r?\n/)) {
-        let current = "";
-        for (const word of paragraph.split(/ +/).filter((part) => part !== "")) {
-            const next = current === "" ? word : `${current} ${word}`;
-            if (measure(next, size, bold) <= maxWidth) {
-                current = next;
-                continue;
-            }
-            if (current !== "") out.push(current);
-            current = "";
-            let piece = "";
-            for (const char of word) {
-                if (measure(piece + char, size, bold) > maxWidth && piece !== "") {
-                    out.push(piece);
-                    piece = "";
-                }
-                piece += char;
-            }
-            current = piece;
-        }
-        out.push(current);
-    }
-    return out;
-}
 
 /**
  * Lays the invoice out on pages. The table header repeats on each page, and
@@ -528,18 +478,6 @@ export function layoutInvoice(invoice: Invoice, totals: Totals, measure: Measure
             color: COLORS.muted,
         });
     return pages;
-}
-
-/** Puts one PNG on each A4 page of a PDF. The PDF has no metadata. */
-export async function pagesToPdf(pngs: Uint8Array[]): Promise<Uint8Array> {
-    const { PDFDocument } = await pdfLib();
-    const pdf = await PDFDocument.create({ updateMetadata: false });
-    for (const png of pngs) {
-        const image = await pdf.embedPng(png);
-        const page = pdf.addPage([PAGE.width, PAGE.height]);
-        page.drawImage(image, { x: 0, y: 0, width: PAGE.width, height: PAGE.height });
-    }
-    return pdf.save();
 }
 
 /** The name of the PDF, from the invoice number. */
