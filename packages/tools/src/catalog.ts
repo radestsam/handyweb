@@ -148,6 +148,7 @@ import { csvToChartMeta } from "./developer/csv-to-chart/meta";
 import { pivotTableMeta } from "./developer/pivot-table/meta";
 import { jsonTomlMeta } from "./developer/json-toml/meta";
 import { imageCollageMeta } from "./image/image-collage/meta";
+import { nwCommandBuilderMeta } from "./network/nw-command-builder/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -257,6 +258,7 @@ export const catalog: readonly ToolDefinition[] = [
     codeReaderMeta,
     ipCalculatorMeta,
     macFormatterMeta,
+    nwCommandBuilderMeta,
     httpStatusMeta,
     mimeTypesMeta,
     ipRangesMeta,
