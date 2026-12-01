@@ -32,6 +32,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ### Added
 
+- PDF Form Filler: text fields, check boxes, drop-down lists, radio buttons, and option lists, with an optional flatten step.
 - Each tool page links to the GitHub bug form, with the tool, the page, and the release filled in.
 - Security headers from one source (`apps/web/security-headers.json`): an enforced Content-Security-Policy with script and style hashes, HSTS, `Permissions-Policy`, `Referrer-Policy: no-referrer`, and cache rules. The build writes a Cloudflare `_headers` file, nginx snippets, and a CSP meta tag in each page.
 - Tool pages contain the tool UI in their HTML, so the page does not move when the tool starts.

@@ -2293,3 +2293,45 @@ test.describe("pdf page numbers", () => {
         await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
     });
 });
+
+test.describe("pdf form filler", () => {
+    test("fills a form and keeps Persian text", async ({ page }) => {
+        const { makeFormPdf } = await import("../support/pdf");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/en/tools/pdf-form-filler/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "application.pdf",
+            mimeType: "application/pdf",
+            buffer: await makeFormPdf(),
+        });
+        await page.getByLabel("fullName").fill("سارا رضایی");
+        await page.getByLabel("agree").check();
+        await page.getByLabel("color").selectOption("green");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("application-filled.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const form = (
+            await PDFDocument.load(await readFile((await file.path()) as string))
+        ).getForm();
+        expect(form.getTextField("fullName").getText()).toBe("سارا رضایی");
+        expect(form.getCheckBox("agree").isChecked()).toBe(true);
+        expect(form.getDropdown("color").getSelected()).toEqual(["green"]);
+    });
+
+    test("says when the PDF has no fields", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        await page.goto("/fa/tools/pdf-form-filler/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "plain.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(1),
+        });
+        await expect(page.locator("[data-tool-no-fields]")).toBeVisible();
+    });
+});
