@@ -27,6 +27,9 @@ const BUDGET = {
     // The password strength worker (zxcvbn.worker-*.js): zxcvbn-ts with all
     // of its common and English dictionaries. Owner decision of 2026-11-28.
     zxcvbnWorker: 870 * KB,
+    // The DOCX reader (mammoth.*.js) with its ZIP, XML, and stream packages.
+    // Only DOCX to Markdown loads it, on demand. See docs/ci.md.
+    mammoth: 100 * KB,
 };
 
 /** The budget of an on-demand chunk, by its file name. */
@@ -34,6 +37,7 @@ function chunkBudget(path) {
     if (/[\/]pdf-lib\.[\w-]+\.js$/.test(path)) return BUDGET.pdfLib;
     if (/[\/]pdfjs\.[\w-]+\.js$/.test(path)) return BUDGET.pdfjs;
     if (/[\/]pdf\.worker-[\w-]+\.js$/.test(path)) return BUDGET.pdfjsWorker;
+    if (/[\/]mammoth\.[\w-]+\.js$/.test(path)) return BUDGET.mammoth;
     if (/[\/]zxcvbn\.worker-[\w-]+\.js$/.test(path)) return BUDGET.zxcvbnWorker;
     return BUDGET.chunk;
 }
