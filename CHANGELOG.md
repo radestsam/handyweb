@@ -12,6 +12,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 - JSON tools: JSON Tree Viewer, JSONPath Tester, JSON Schema Generator, JSON to Code, JSON to TOML, JSON to XML, JSON to SQL, and JSON to HTML Table.
 - CSV tools: CSV Editor, CSV Cleaner, CSV Column Manager, CSV Transposer, CSV to TSV, CSV to XML, CSV to SQL, CSV to Markdown, CSV to Chart, SQL to CSV, and Pivot Table.
 - Developer tools: OpenAPI Viewer, OpenAPI Generator, cURL Builder, cURL to Fetch, Mock API Generator, Mock Data Generator, .env Editor, .gitignore Generator, Dockerfile Generator, Nginx Config Generator, PWA Manifest Generator, README Generator, Changelog Generator, Commit Message Generator, and License Picker.
+- nw tools: nw Command Builder and seven guide pages (DNS Lookup, TLS Certificate Check, Diagnose, Iran Internet Check, Path Trace, Interference Check, and Network Settings). They build the command for the [`nw`](https://nwrk.ir) CLI. They do not run a check.
 - Testers: CSS Selector Tester, XPath Tester, and Glob Tester.
 - Web and content tools: Markdown Table Editor, HTML Table Generator, iframe Generator, Code Screenshot, ZIP Tool, and Image Collage.
 - The JWT tool can build and sign tokens. The Base64 tool has a Basic Auth mode. The Regex Tester explains the pattern.
