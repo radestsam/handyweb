@@ -40,23 +40,19 @@ const fail = (code: "invalid-input" | "too-large" | "unsupported", fa: string, e
     new ToolFailure(code, { fa, en });
 
 /**
- * Reads a CBZ (a ZIP file of pictures) and returns the pages in order. The
- * type of each file comes from its first bytes, not from its name. A CBR (a
- * RAR file) is not supported.
+ * Reads a CBZ (a ZIP file of pictures) or a CBR (a RAR file of pictures) and
+ * returns the pages in order. The kind of archive and the type of each file
+ * come from their first bytes, not from their names.
  */
 export async function readComic(bytes: Uint8Array): Promise<ComicPage[]> {
     const head = bytes.subarray(0, 8);
     if (head[0] === 0x52 && head[1] === 0x61 && head[2] === 0x72 && head[3] === 0x21)
-        throw fail(
-            "unsupported",
-            "این فایل CBR (RAR) است و پشتیبانی نمی‌شود. فقط CBZ پشتیبانی می‌شود.",
-            "This is a CBR (RAR) file, which is not supported. Only CBZ is supported.",
-        );
+        return keepPictures(await (await import("./rar")).readRar(bytes));
     if (!(head[0] === 0x50 && head[1] === 0x4b))
         throw fail(
             "invalid-input",
-            "این فایل CBZ (ZIP) نیست یا آسیب دیده است.",
-            "This is not a CBZ (ZIP) file, or it is damaged.",
+            "این فایل CBZ (ZIP) یا CBR (RAR) نیست یا آسیب دیده است.",
+            "This is not a CBZ (ZIP) or CBR (RAR) file, or it is damaged.",
         );
     const { unzipSync } = await import("fflate");
     let total = 0;
@@ -97,16 +93,21 @@ export async function readComic(bytes: Uint8Array): Promise<ComicPage[]> {
             "This is not a CBZ (ZIP) file, or it is damaged.",
         );
     }
-    const pages = sortPages(
-        Object.entries(files).map(([name, data]) => ({ name, bytes: data })),
-    ).filter((page) => sniffBytes(page.bytes.subarray(0, 16)) !== "unknown");
-    if (pages.length === 0)
+    return keepPictures(
+        sortPages(Object.entries(files).map(([name, data]) => ({ name, bytes: data }))),
+    );
+}
+
+/** Drops a file that is not a picture, whatever its name says, and checks that a page is left. */
+function keepPictures(pages: ComicPage[]): ComicPage[] {
+    const kept = pages.filter((page) => sniffBytes(page.bytes.subarray(0, 16)) !== "unknown");
+    if (kept.length === 0)
         throw fail(
             "invalid-input",
-            "تصویری در این CBZ پیدا نشد.",
-            "No pictures were found in this CBZ.",
+            "تصویری در این آرشیو پیدا نشد.",
+            "No pictures were found in this archive.",
         );
-    return pages;
+    return kept;
 }
 
 /** Makes a PDF with one picture on each page, in the order of the list. */
@@ -153,6 +154,6 @@ export async function comicToPdf(
 
 /** The name of the PDF. */
 export function comicPdfName(source: string): string {
-    const base = source.replace(/\.(cbz|zip)$/i, "") || "comic";
+    const base = source.replace(/\.(cbz|cbr|zip|rar)$/i, "") || "comic";
     return safeFileName(`${base}.pdf`);
 }

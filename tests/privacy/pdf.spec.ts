@@ -175,3 +175,19 @@ test("cbz-to-pdf runs locally and stores nothing", async ({ page, requests, base
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-comic", "secret-page"]);
     await expectCleanStorage(page, ["secret-comic", "secret-page"]);
 });
+
+test("cbz-to-pdf reads a CBR locally and stores nothing", async ({ page, requests, baseURL }) => {
+    const { makeCbr } = await import("../support/pdf");
+    await page.goto("/en/tools/cbz-to-pdf/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-comic.cbr",
+        mimeType: "application/vnd.comicbook-rar",
+        buffer: await makeCbr(["secret-page-1.png", "secret-page-2.png"]),
+    });
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-comic", "secret-page"]);
+    await expectCleanStorage(page, ["secret-comic", "secret-page"]);
+});

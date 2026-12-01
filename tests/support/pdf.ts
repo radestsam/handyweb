@@ -82,3 +82,9 @@ export async function makeCbz(names: string[]): Promise<Buffer> {
     const { makeZip } = await import("../../packages/core/src/files/zip");
     return Buffer.from(makeZip(names.map((name) => ({ name, data: CBZ_PNG }))));
 }
+
+/** A CBR (a RAR file of pictures) with the given picture names, each one the tiny PNG. */
+export async function makeCbr(names: string[]): Promise<Buffer> {
+    const { makeRar } = await import("./rar");
+    return makeRar(names.map((name) => ({ name, data: CBZ_PNG })));
+}

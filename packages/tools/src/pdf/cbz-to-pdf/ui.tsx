@@ -105,7 +105,7 @@ export default function CbzToPdf({ locale }: ToolUiProps) {
                 ) : (
                     <FileDrop
                         locale={locale}
-                        accept=".cbz,.zip,application/vnd.comicbook+zip,application/zip"
+                        accept=".cbz,.cbr,.zip,.rar,application/vnd.comicbook+zip,application/vnd.comicbook-rar,application/zip,application/vnd.rar,application/x-rar-compressed"
                         onFile={(picked) => void open(picked)}
                     />
                 )}
