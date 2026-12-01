@@ -324,3 +324,20 @@ test("pdf-flatten runs locally and stores nothing", async ({ page, requests, bas
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-form"]);
     await expectCleanStorage(page, ["secret-form"]);
 });
+
+test("pdf-images runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    const { makeImagePdf } = await import("../support/pdf");
+    await page.goto("/en/tools/pdf-images/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-album.pdf",
+        mimeType: "application/pdf",
+        buffer: await makeImagePdf(),
+    });
+    await page.getByLabel("Skip small images (under 32 pixels)").uncheck();
+    await page.locator("[data-tool-run]").click();
+    await expect(page.getByRole("status")).toContainText("1 images found");
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-album"]);
+    await expectCleanStorage(page, ["secret-album"]);
+});

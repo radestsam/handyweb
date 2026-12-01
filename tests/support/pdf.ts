@@ -127,3 +127,17 @@ export async function makeFlattenPdf(): Promise<Buffer> {
     page.node.addAnnot(document.context.register(annotation));
     return Buffer.from(await document.save());
 }
+
+/** A PNG of 4 x 2 pixels. */
+const TINY_PNG = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/qH1jAAAAH0lEQVR4nA3IsQEAAAiDMGof93NlyBJgLxpVEEOj6gG+gAwJKx3JVgAAAABJRU5ErkJggg==",
+    "base64",
+);
+
+/** A one-page PDF with one small picture (4 x 2 pixels). */
+export async function makeImagePdf(): Promise<Buffer> {
+    const document = await PDFDocument.create();
+    const image = await document.embedPng(TINY_PNG);
+    document.addPage([200, 200]).drawImage(image, { x: 10, y: 10, width: 40, height: 20 });
+    return Buffer.from(await document.save());
+}

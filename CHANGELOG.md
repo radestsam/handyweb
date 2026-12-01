@@ -39,6 +39,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 - PDF Crop: trim the margins of one page or all pages by dragging on a preview or typing percentages. The cut part stays in the file, and the page says so.
 - PDF Signature: draw a signature or upload a picture, place it on a page preview, and put it on one page or all pages. It is a picture, not a digital signature.
 - PDF Flatten: turn form fields and annotations into fixed page content.
+- PDF Image Extractor: the pictures of a PDF as JPEG (unchanged) or PNG, one by one or in a ZIP file.
 - Each tool page links to the GitHub bug form, with the tool, the page, and the release filled in.
 - Security headers from one source (`apps/web/security-headers.json`): an enforced Content-Security-Policy with script and style hashes, HSTS, `Permissions-Policy`, `Referrer-Policy: no-referrer`, and cache rules. The build writes a Cloudflare `_headers` file, nginx snippets, and a CSP meta tag in each page.
 - Tool pages contain the tool UI in their HTML, so the page does not move when the tool starts.

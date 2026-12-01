@@ -2687,3 +2687,49 @@ test.describe("pdf flatten", () => {
         await expect(page.getByRole("alert")).toContainText("دست‌کم یک گزینه");
     });
 });
+
+test.describe("pdf images", () => {
+    test("extracts a picture and downloads it", async ({ page }) => {
+        const { makeImagePdf, makePdf } = await import("../support/pdf");
+        await page.goto("/en/tools/pdf-images/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "book.pdf",
+            mimeType: "application/pdf",
+            buffer: await makeImagePdf(),
+        });
+        // The picture is 4 x 2 pixels, so the default filter skips it.
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("status")).toContainText("0 images found");
+        await page.getByLabel("Skip small images (under 32 pixels)").uncheck();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("status")).toContainText("1 images found");
+        const single = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download", exact: true }).click();
+        expect((await single).suggestedFilename()).toBe("page-1-image-001.png");
+        const zip = page.waitForEvent("download");
+        await page.locator("[data-tool-zip]").click();
+        expect((await zip).suggestedFilename()).toBe("book-images.zip");
+        // A PDF without a picture says so.
+        await page.getByRole("button", { name: "Another PDF" }).click();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "plain.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(1),
+        });
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-result]")).toContainText("No images were found");
+    });
+
+    test("shows an error for a file that is not a PDF", async ({ page }) => {
+        await page.goto("/fa/tools/pdf-images/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "fake.pdf",
+            mimeType: "application/pdf",
+            buffer: Buffer.from("not a pdf at all"),
+        });
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("PDF نیست");
+    });
+});
