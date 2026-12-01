@@ -2250,3 +2250,50 @@ test("the QR tools link to pvnd.io", async ({ page }) => {
     await page.goto("/en/tools/base64/");
     await expect(page.locator("[data-external-link]")).toHaveCount(0);
 });
+
+test.describe("invoice generator", () => {
+    test("makes a Persian invoice PDF with a preview", async ({ page }) => {
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/fa/tools/invoice-generator/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await expect(page.locator("[data-tool-jurisdiction-note]")).toContainText("مودیان");
+        await page.locator('[data-tool-field="seller-name"]').fill("شرکت نمونه");
+        await page.locator('[data-tool-field="item-0-description"]').fill("طراحی سایت");
+        await page.locator('[data-tool-field="item-0-quantity"]').fill("۲");
+        await page.locator('[data-tool-field="item-0-price"]').fill("۱٬۵۰۰٬۰۰۰");
+        await page.locator('[data-tool-field="number"]').fill("۱۲۰");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue("1");
+        await expect(page.getByRole("img", { name: "پیش‌نمایش برگهٔ نخست" })).toBeVisible();
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "دانلود PDF" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("invoice-۱۲۰.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const document = await PDFDocument.load(await readFile((await file.path()) as string));
+        expect(document.getPageCount()).toBe(1);
+        expect(document.getPage(0).getSize().width).toBeCloseTo(595.28);
+    });
+
+    test("switches to the English template and asks for an item", async ({ page }) => {
+        await page.goto("/en/tools/invoice-generator/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await expect(page.locator("[data-tool-jurisdiction-note]")).toContainText(
+            "English template",
+        );
+        await expect(page.locator('[data-tool-field="tax"]')).toHaveValue("0");
+        await page.getByText("Iran (Persian, Toman)", { exact: true }).click();
+        await expect(page.locator('[data-tool-field="tax"]')).toHaveValue("10");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("at least one item row");
+    });
+
+    test("adds and removes rows", async ({ page }) => {
+        await page.goto("/en/tools/invoice-generator/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-add-item]").click();
+        await expect(page.getByRole("group", { name: /^Row/ })).toHaveCount(2);
+        await page.getByRole("button", { name: "Remove row 1" }).click();
+        await expect(page.getByRole("group", { name: /^Row/ })).toHaveCount(1);
+    });
+});

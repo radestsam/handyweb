@@ -159,3 +159,19 @@ test("pdf-compress runs locally and stores nothing", async ({ page, requests, ba
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-medical-scan"]);
     await expectCleanStorage(page, ["secret-medical-scan"]);
 });
+
+test("invoice-generator runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    await page.goto("/en/tools/invoice-generator/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('[data-tool-field="seller-name"]').fill("Secret Customer Co");
+    await page.locator('[data-tool-field="item-0-description"]').fill("Confidential audit");
+    await page.locator('[data-tool-field="item-0-price"]').fill("9999");
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue("1");
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, [
+        "Secret Customer",
+        "Confidential audit",
+    ]);
+    await expectCleanStorage(page, ["Secret Customer", "Confidential audit", "9999"]);
+});

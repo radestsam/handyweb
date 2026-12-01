@@ -4,6 +4,10 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+### Added
+
+- Invoice Generator: a PDF invoice with a Persian template (Jalali date, Toman, VAT, total in words) or an English one.
+
 ## 1.1.0 - 2026-11-30
 
 ### Added

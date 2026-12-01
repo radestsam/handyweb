@@ -82,6 +82,7 @@ import { pdfMergeMeta } from "./pdf/pdf-merge/meta";
 import { imagesToPdfMeta } from "./pdf/images-to-pdf/meta";
 import { pdfToImagesMeta } from "./pdf/pdf-to-images/meta";
 import { pdfMetadataMeta } from "./pdf/pdf-metadata/meta";
+import { invoiceGeneratorMeta } from "./pdf/invoice-generator/meta";
 import { pdfTextMeta } from "./pdf/pdf-text/meta";
 import { pdfWatermarkMeta } from "./pdf/pdf-watermark/meta";
 import { pdfPagesMeta } from "./pdf/pdf-pages/meta";
@@ -245,6 +246,7 @@ export const catalog: readonly ToolDefinition[] = [
     imagesToPdfMeta,
     pdfToImagesMeta,
     pdfMetadataMeta,
+    invoiceGeneratorMeta,
     pdfTextMeta,
     pdfWatermarkMeta,
     pdfPagesMeta,
