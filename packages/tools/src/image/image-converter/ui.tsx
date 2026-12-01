@@ -7,14 +7,7 @@ import {
     type OutputType,
 } from "@handyweb/core/image";
 import { toToolError, type ToolError } from "@handyweb/core/runtime";
-import {
-    Button,
-    ErrorMessage,
-    FileDrop,
-    Segmented,
-    UI_STRINGS,
-    type ToolUiProps,
-} from "@handyweb/core/ui";
+import { ErrorMessage, FileDrop, Segmented, UI_STRINGS, type ToolUiProps } from "@handyweb/core/ui";
 import { ResultCard, SourceCard } from "../shared/cards";
 import { shared } from "../shared/i18n";
 import { strings } from "./i18n";
@@ -99,6 +92,14 @@ export default function ImageConverter({ locale, presetOptions }: ToolUiProps) {
             setBusy(false);
         }
     };
+    // The result is made again shortly after each change, so it stays live.
+    useEffect(() => {
+        if (!image) return;
+        const timer = setTimeout(() => void convert(), 400);
+        return () => clearTimeout(timer);
+        // convert reads these settings; they are the dependencies.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [image, type, quality, background]);
 
     const fallback = result && !wroteType(result.blob, type);
 
@@ -109,7 +110,6 @@ export default function ImageConverter({ locale, presetOptions }: ToolUiProps) {
                 value={type}
                 onChange={(next) => {
                     setType(next);
-                    clearResult();
                 }}
                 options={(Object.keys(LABELS) as OutputType[]).map((value) => ({
                     value,
@@ -152,7 +152,6 @@ export default function ImageConverter({ locale, presetOptions }: ToolUiProps) {
                                 value={quality}
                                 onChange={(event) => {
                                     setQuality(Number(event.target.value));
-                                    clearResult();
                                 }}
                                 className="min-h-11 accent-primary"
                             />
@@ -171,7 +170,6 @@ export default function ImageConverter({ locale, presetOptions }: ToolUiProps) {
                                     value={background}
                                     onChange={(event) => {
                                         setBackground(event.target.value);
-                                        clearResult();
                                     }}
                                     className="h-11 w-14 rounded-lg border border-border"
                                 />
@@ -179,15 +177,7 @@ export default function ImageConverter({ locale, presetOptions }: ToolUiProps) {
                             <p className="text-xs text-muted">{t("jpegAlpha")}</p>
                         </div>
                     )}
-                    <Button
-                        variant="primary"
-                        className="w-fit"
-                        onClick={() => void convert()}
-                        disabled={busy}
-                        data-tool-run=""
-                    >
-                        {busy ? UI_STRINGS.working[locale] : `${t("convert")} → ${LABELS[type]}`}
-                    </Button>
+                    {busy && <p className="text-sm text-muted">{UI_STRINGS.working[locale]}</p>}
                     {error && <ErrorMessage error={error} locale={locale} />}
                     {fallback && <p className="text-sm text-error">{shared.noWebp[locale]}</p>}
                     {result && (

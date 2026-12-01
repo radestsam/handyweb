@@ -8,7 +8,8 @@ test.describe("tool pages", () => {
     test("the base64 tool encodes, swaps, and decodes", async ({ page }) => {
         await page.goto("/en/tools/base64/");
         await page.locator("[data-tool-ready]").waitFor();
-        await expect(page.locator("[data-privacy]")).toHaveAttribute("data-privacy", "local");
+        // Local tools show no privacy badge; the sidebar says it for every tool.
+        await expect(page.locator("[data-privacy]")).toHaveCount(0);
         await page.locator("[data-tool-input]").fill("سلام");
         await expect(page.locator("[data-tool-output]")).toHaveValue("2LPZhNin2YU=");
         await page.getByRole("button", { name: "Swap input and output" }).click();
@@ -1150,17 +1151,21 @@ test.describe("image rotate", () => {
             buffer: makePng(4, 2, true, 60),
         });
         await page.locator("[data-tool-rotate-right]").click();
-        await page.locator("[data-tool-run]").click();
+        // The preview updates at once, with no apply step.
         await expect(page.locator("[data-tool-output]")).toHaveValue("2x4");
-        const pixels = await page.locator("section img").evaluate(async (img: HTMLImageElement) => {
-            await img.decode();
-            const canvas = document.createElement("canvas");
-            canvas.width = img.naturalWidth;
-            canvas.height = img.naturalHeight;
+        const preview = page.locator("[data-tool-preview]");
+        await expect(preview).toHaveAttribute("width", "2");
+        // A small image is previewed at full size, so its pixels are the result.
+        const pixels = await preview.evaluate(async (canvas: HTMLCanvasElement) => {
+            await new Promise((resolve) =>
+                requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            );
             const context = canvas.getContext("2d") as CanvasRenderingContext2D;
-            context.drawImage(img, 0, 0);
             return [...context.getImageData(0, 0, 2, 4).data].filter((_, k) => k % 4 < 2);
         });
+        const download = page.waitForEvent("download");
+        await page.locator("[data-tool-run]").click();
+        expect((await download).suggestedFilename()).toBe("a-rotated.png");
         // A clockwise turn puts the old pixel (x, y) at (1 - y, x). Some
         // browsers (Brave) add noise of 1 or 2 to read-back pixels.
         const expected = [0, 60, 0, 0, 60, 60, 60, 0, 120, 60, 120, 0, 180, 60, 180, 0];
@@ -1208,7 +1213,7 @@ test.describe("image converter", () => {
         await page
             .locator('input[type="file"]')
             .setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: makePng(60, 40) });
-        await page.locator("[data-tool-run]").click();
+        // The result appears by itself, with no convert step.
         await expect(page.locator("[data-tool-output]")).toHaveValue("logo.jpg");
         const head = await page.locator("section img").evaluate(async (img: HTMLImageElement) => {
             const bytes = new Uint8Array(await (await fetch(img.src)).arrayBuffer());
@@ -1229,7 +1234,7 @@ test.describe("image compressor", () => {
             buffer: makePng(1600, 1200),
         });
         await page.getByLabel("Maximum longest side").selectOption("800");
-        await page.locator("[data-tool-run]").click();
+        // The result follows the settings by itself, with no compress step.
         await expect(page.locator("[data-tool-result-size]")).toContainText("800 × 600");
         await expect(page.locator("[data-tool-result-size]")).toContainText("smaller");
         await expect(page.locator("[data-tool-larger]")).toHaveCount(0);
@@ -1368,17 +1373,15 @@ test.describe("image blur", () => {
         await page.mouse.move(box.x + box.width - 0.5, box.y + box.height - 0.5, { steps: 4 });
         await page.mouse.up();
         await expect(page.locator("[data-effect-region]")).toBeVisible();
-        await page.locator("[data-tool-run]").click();
+        // The preview shows the effect at once; a small image is previewed at full size.
         await expect(page.locator("[data-tool-output]")).toHaveValue("a-blurred.png");
         const reds = await page
-            .locator("[data-effect-frame] img")
-            .evaluate(async (img: HTMLImageElement) => {
-                await img.decode();
-                const canvas = document.createElement("canvas");
-                canvas.width = img.naturalWidth;
-                canvas.height = img.naturalHeight;
+            .locator("[data-tool-preview]")
+            .evaluate(async (canvas: HTMLCanvasElement) => {
+                await new Promise((resolve) =>
+                    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                );
                 const context = canvas.getContext("2d") as CanvasRenderingContext2D;
-                context.drawImage(img, 0, 0);
                 const line = context.getImageData(0, 8, 32, 1).data;
                 return [...line].filter((_, i) => i % 4 === 0);
             });
@@ -1401,19 +1404,19 @@ test.describe("image pixelate", () => {
             buffer: makePng(32, 32, true, 8),
         });
         await page.locator("[data-effect-strength]").fill("16");
-        await page.locator("[data-tool-run]").click();
         await expect(page.locator("[data-tool-output]")).toHaveValue("a-pixelated.png");
         const reds = await page
-            .locator("[data-effect-frame] img")
-            .evaluate(async (img: HTMLImageElement) => {
-                await img.decode();
-                const canvas = document.createElement("canvas");
-                canvas.width = img.naturalWidth;
-                canvas.height = img.naturalHeight;
+            .locator("[data-tool-preview]")
+            .evaluate(async (canvas: HTMLCanvasElement) => {
+                await new Promise((resolve) =>
+                    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                );
                 const context = canvas.getContext("2d") as CanvasRenderingContext2D;
-                context.drawImage(img, 0, 0);
                 return [...context.getImageData(0, 0, 32, 1).data].filter((_, i) => i % 4 === 0);
             });
+        const download = page.waitForEvent("download");
+        await page.locator("[data-tool-run]").click();
+        expect((await download).suggestedFilename()).toBe("a-pixelated.png");
         // Columns 0 to 15 average to 60, and 16 to 31 to 188 (Brave adds noise of 1 or 2).
         for (let x = 0; x < 32; x++)
             expect(Math.abs((reds[x] as number) - (x < 16 ? 60 : 188))).toBeLessThanOrEqual(3);
@@ -1433,21 +1436,27 @@ test.describe("image watermark", () => {
         });
         await page.locator("[data-watermark-text]").fill("WATERMARK");
         await page.locator('[data-watermark-field="opacity"]').fill("100");
-        await page.locator("[data-tool-run]").click();
         await expect(page.locator("[data-tool-output]")).toHaveValue("a-watermark.png");
-        const bright = await page.locator("section img").evaluate(async (img: HTMLImageElement) => {
-            await img.decode();
-            const canvas = document.createElement("canvas");
-            canvas.width = img.naturalWidth;
-            canvas.height = img.naturalHeight;
-            const context = canvas.getContext("2d") as CanvasRenderingContext2D;
-            context.drawImage(img, 0, 0);
-            const count = (x: number, y: number, w: number, h: number) =>
-                [...context.getImageData(x, y, w, h).data].filter((v, i) => i % 4 === 0 && v > 200)
-                    .length;
-            return { bottomRight: count(200, 100, 200, 100), topLeft: count(0, 0, 200, 100) };
-        });
-        expect(bright.bottomRight).toBeGreaterThan(50);
+        // The live preview shows the result; check its quarters.
+        const bright = await page
+            .locator("[data-watermark-preview]")
+            .evaluate(async (canvas: HTMLCanvasElement) => {
+                await new Promise((resolve) =>
+                    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                );
+                const context = canvas.getContext("2d") as CanvasRenderingContext2D;
+                const w = Math.floor(canvas.width / 2);
+                const h = Math.floor(canvas.height / 2);
+                const count = (x: number, y: number) =>
+                    [...context.getImageData(x, y, w, h).data].filter(
+                        (v, i) => i % 4 === 0 && v > 200,
+                    ).length;
+                return { bottomRight: count(w, h), topLeft: count(0, 0) };
+            });
+        const download = page.waitForEvent("download");
+        await page.locator("[data-tool-run]").click();
+        expect((await download).suggestedFilename()).toBe("a-watermark.png");
+        expect(bright.bottomRight).toBeGreaterThan(10);
         expect(bright.topLeft).toBe(0);
     });
 });

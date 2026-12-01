@@ -29,6 +29,11 @@ export const strings = {
         fa: "نوشته برای رنگ‌آمیزی یافته‌ها بزرگ است. فهرست یافته‌ها در پایین است.",
         en: "The text is too large to highlight. The list of matches is below.",
     },
+    explain: { fa: "توضیح الگو", en: "Explain the pattern" },
+    explainNote: {
+        fa: "توضیح با قاعده‌های ساده ساخته می‌شود و هر جزئیات RegExp را پوشش نمی‌دهد.",
+        en: "The explanation comes from simple rules, and it does not cover every detail of RegExp.",
+    },
 } as const satisfies Record<string, LocalizedText>;
 
 export const flagLabels: Record<Flag, LocalizedText> = {

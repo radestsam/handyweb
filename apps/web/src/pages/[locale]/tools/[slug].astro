@@ -131,9 +131,11 @@ const jsonLd: unknown[] = [
             <p class="mt-2 max-w-[60ch] text-sm text-muted sm:mt-3 sm:text-base">
                 {tool.description[locale]}
             </p>
-            <div class="mt-4">
-                <PrivacyBadge tool={tool} locale={locale} />
-            </div>
+            {tool.privacy === "external-consent-required" && (
+                <div class="mt-4">
+                    <PrivacyBadge tool={tool} locale={locale} />
+                </div>
+            )}
 
             <section
                 class="panel mt-6 -mx-5 rounded-none border-x-0 px-4 py-5 sm:mx-0 sm:mt-10 sm:rounded-[1.25rem] sm:border-x sm:p-8"

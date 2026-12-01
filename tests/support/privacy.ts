@@ -29,26 +29,50 @@ export const test = base.extend<{ requests: RecordedRequest[] }>({
 
 export { expect };
 
+/** The analytics hosts (apps/web/src/analytics.ts). */
+export const ANALYTICS_HOST =
+    /(^|\.)(googletagmanager\.com|google-analytics\.com|analytics\.google\.com)$/;
+
 /**
  * Fails when a request went to another origin, used a method other than GET,
- * carried a body, or named any of the given secrets in its URL.
+ * carried a body, or named any of the given secrets in its URL. With
+ * `allowAnalytics`, requests to the analytics hosts may do all of that, but
+ * their URL and body must still hold none of the secrets.
  */
-export function expectNoLeak(requests: RecordedRequest[], origin: string, secrets: string[]): void {
+export function expectNoLeak(
+    requests: RecordedRequest[],
+    origin: string,
+    secrets: string[],
+    { allowAnalytics = false }: { allowAnalytics?: boolean } = {},
+): void {
     const problems: string[] = [];
     for (const request of requests) {
         const url = new URL(request.url);
         if (url.protocol === "data:" || url.protocol === "blob:") continue;
-        if (url.origin !== origin) problems.push(`request to another origin: ${request.url}`);
-        if (request.method !== "GET") problems.push(`${request.method} request: ${request.url}`);
-        if (request.body) problems.push(`request with a body: ${request.url}`);
+        const analytics = allowAnalytics && ANALYTICS_HOST.test(url.hostname);
+        if (!analytics) {
+            if (url.origin !== origin) problems.push(`request to another origin: ${request.url}`);
+            if (request.method !== "GET")
+                problems.push(`${request.method} request: ${request.url}`);
+            if (request.body) problems.push(`request with a body: ${request.url}`);
+        }
+        const text = `${safeDecode(request.url)}\n${request.body ?? ""}`;
         for (const secret of secrets) {
             const needle = secret.slice(0, 64);
-            if (needle.length >= 4 && decodeURIComponent(request.url).includes(needle)) {
-                problems.push(`request URL contains tool data: ${request.url}`);
+            if (needle.length >= 4 && text.includes(needle)) {
+                problems.push(`request contains tool data: ${request.url}`);
             }
         }
     }
     expect(problems).toEqual([]);
+}
+
+function safeDecode(value: string): string {
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return value;
+    }
 }
 
 /**

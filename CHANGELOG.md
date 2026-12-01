@@ -4,6 +4,25 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+## 1.1.0 - 2026-11-30
+
+### Added
+
+- Live previews in the image tools. Rotate, flip, blur, pixelate, crop, resize, watermark, and collage redraw the result while you change a setting. The compressor, the converter, and the favicon generator make the real file a short time after the last change.
+- JSON tools: JSON Tree Viewer, JSONPath Tester, JSON Schema Generator, JSON to Code, JSON to TOML, JSON to XML, JSON to SQL, and JSON to HTML Table.
+- CSV tools: CSV Editor, CSV Cleaner, CSV Column Manager, CSV Transposer, CSV to TSV, CSV to XML, CSV to SQL, CSV to Markdown, CSV to Chart, SQL to CSV, and Pivot Table.
+- Developer tools: OpenAPI Viewer, OpenAPI Generator, cURL Builder, cURL to Fetch, Mock API Generator, Mock Data Generator, .env Editor, .gitignore Generator, Dockerfile Generator, Nginx Config Generator, PWA Manifest Generator, README Generator, Changelog Generator, Commit Message Generator, and License Picker.
+- Testers: CSS Selector Tester, XPath Tester, and Glob Tester.
+- Web and content tools: Markdown Table Editor, HTML Table Generator, iframe Generator, Code Screenshot, ZIP Tool, and Image Collage.
+- The JWT tool can build and sign tokens. The Base64 tool has a Basic Auth mode. The Regex Tester explains the pattern.
+- Google Analytics through Google Tag Manager.
+
+### Changed
+
+- The image tools download the result directly. The separate apply step is gone.
+- Tool pages no longer show the "works on your device" badge. The sidebar already says it.
+- Page copy of the new tools is written for the phrases people search for.
+
 ## 1.0.0 - 2026-11-28
 
 ### Added

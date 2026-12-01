@@ -14,6 +14,8 @@ import {
     FileDrop,
     Ltr,
     UI_STRINGS,
+    LivePreview,
+    usePreviewSource,
     type ToolUiProps,
 } from "@handyweb/core/ui";
 import { strings } from "./i18n";
@@ -41,7 +43,6 @@ export default function ImageCrop({ locale, presetOptions }: ToolUiProps) {
     const [ratioId, setRatioId] = useState(presetRatio);
     const [rect, setRect] = useState<Rect>({ x: 0, y: 0, width: 1, height: 1 });
     const [format, setFormat] = useState<Format>("same");
-    const [result, setResult] = useState<{ url: string; blob: Blob; name: string } | null>(null);
     const [error, setError] = useState<ToolError | null>(null);
     const [busy, setBusy] = useState(false);
     const ids = {
@@ -59,13 +60,13 @@ export default function ImageCrop({ locale, presetOptions }: ToolUiProps) {
         return () => store.revokeAll();
     }, []);
     useEffect(() => () => image?.bitmap.close(), [image]);
+    const source = usePreviewSource(image?.bitmap);
 
     const reset = () => {
         urls.current.revokeAll();
         setFile(null);
         setImage(null);
         setPreview(null);
-        setResult(null);
         setError(null);
     };
 
@@ -91,14 +92,9 @@ export default function ImageCrop({ locale, presetOptions }: ToolUiProps) {
         }
     };
 
-    const changeResult = () => {
-        if (result) urls.current.revoke(result.url);
-        setResult(null);
-    };
     const update = (next: Rect) => {
         if (!image) return;
         setRect(clampRect(next, image.width, image.height));
-        changeResult();
     };
 
     const changeRatio = (id: string) => {
@@ -142,7 +138,6 @@ export default function ImageCrop({ locale, presetOptions }: ToolUiProps) {
                     image.height,
                 ),
             );
-            changeResult();
         }
     };
     const endDrag = () => {
@@ -155,7 +150,21 @@ export default function ImageCrop({ locale, presetOptions }: ToolUiProps) {
             : format
         : "image/png";
 
-    const crop = async () => {
+    /** Draws the crop from a source at a scale: the small copy for the preview, the full image for the file. */
+    const draw = (context: CanvasRenderingContext2D, from: ImageBitmap, scale: number) =>
+        context.drawImage(
+            from,
+            rect.x * scale,
+            rect.y * scale,
+            rect.width * scale,
+            rect.height * scale,
+            0,
+            0,
+            context.canvas.width,
+            context.canvas.height,
+        );
+
+    const download = async () => {
         if (!image || !file) return;
         setBusy(true);
         setError(null);
@@ -163,27 +172,11 @@ export default function ImageCrop({ locale, presetOptions }: ToolUiProps) {
             const blob = await renderToBlob(
                 rect.width,
                 rect.height,
-                (context) =>
-                    context.drawImage(
-                        image.bitmap,
-                        rect.x,
-                        rect.y,
-                        rect.width,
-                        rect.height,
-                        0,
-                        0,
-                        rect.width,
-                        rect.height,
-                    ),
+                (context) => draw(context, image.bitmap, 1),
                 type,
                 0.92,
             );
-            changeResult();
-            setResult({
-                url: urls.current.create(blob),
-                blob,
-                name: cropName(file.name, rect, type),
-            });
+            downloadBlob(blob, cropName(file.name, rect, type));
         } catch (caught) {
             setError(toToolError(caught));
         } finally {
@@ -340,44 +333,35 @@ export default function ImageCrop({ locale, presetOptions }: ToolUiProps) {
                 </label>
                 <Button
                     variant="primary"
-                    onClick={() => void crop()}
+                    onClick={() => void download()}
                     disabled={busy}
                     data-tool-run=""
                 >
-                    {busy ? UI_STRINGS.working[locale] : t("crop")}
+                    {busy ? UI_STRINGS.working[locale] : UI_STRINGS.download[locale]}
                 </Button>
             </div>
 
             {error && <ErrorMessage error={error} locale={locale} />}
 
-            {result && (
-                <section
-                    className="flex flex-col gap-3 rounded-2xl border border-border bg-bg p-4"
-                    aria-label={t("result")}
-                >
-                    <img
-                        src={result.url}
-                        alt={t("result")}
-                        className="max-h-96 self-center rounded-lg object-contain"
-                    />
-                    <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                        <span className="tabular-nums">
-                            <Ltr>{`${rect.width} × ${rect.height}`}</Ltr> ·{" "}
-                            {formatBytes(result.blob.size, locale)}
-                        </span>
-                        <Button
-                            variant="primary"
-                            onClick={() => downloadBlob(result.blob, result.name)}
-                        >
-                            {UI_STRINGS.download[locale]}
-                        </Button>
-                    </div>
-                </section>
-            )}
+            <section
+                className="flex flex-col gap-3 rounded-2xl border border-border bg-bg p-4"
+                aria-label={t("result")}
+            >
+                <LivePreview
+                    source={source}
+                    width={rect.width}
+                    height={rect.height}
+                    draw={draw}
+                    label={t("result")}
+                />
+                <span className="text-center text-sm tabular-nums">
+                    <Ltr>{`${rect.width} × ${rect.height}`}</Ltr>
+                </span>
+            </section>
             <p className="text-xs text-muted">{t("metadata")}</p>
             <input
                 type="hidden"
-                value={result ? `${rect.x},${rect.y},${rect.width}x${rect.height}` : ""}
+                value={`${rect.x},${rect.y},${rect.width}x${rect.height}`}
                 readOnly
                 data-tool-output=""
             />

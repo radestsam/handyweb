@@ -157,9 +157,10 @@ The `Deploy` workflow (`.github/workflows/deploy.yml`) runs the checks, builds t
 ## Privacy Promise
 
 - A tool marked `local` never sends its input, its output, or a file name over the network.
-- No analytics, trackers, remote fonts, or third-party scripts.
-- The only browser storage keys are `handyweb:theme` and `handyweb:locale`. The site stores no user content.
-- A strict Content-Security-Policy blocks everything that does not come from the site.
+- The only third-party script is Google Analytics, loaded through Google Tag Manager (`apps/web/src/analytics.ts`). It sends page views only, never tool content. It does not load in automated browsers, so tests and CI send no visits. Tags added in Tag Manager must not read page content.
+- No advertising trackers, session recording, or remote fonts.
+- The only browser storage keys are `handyweb:theme` and `handyweb:locale`, plus the `_ga` cookies of Google Analytics. The site stores no user content.
+- A strict Content-Security-Policy blocks everything that does not come from the site or from the Google Analytics hosts.
 
 Tests enforce these rules on every published tool. See [Privacy Checks](docs/architecture.md#privacy-checks).
 

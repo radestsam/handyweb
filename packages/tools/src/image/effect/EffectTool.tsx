@@ -1,17 +1,26 @@
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { ObjectUrls, safeFileName } from "@handyweb/core/files";
+import { downloadBlob, safeFileName } from "@handyweb/core/files";
 import {
     checkCanvasSize,
     decodeImage,
     defaultOutputType,
     EXTENSIONS,
+    renderToBlob,
     type DecodedImage,
     type OutputType,
 } from "@handyweb/core/image";
 import { toToolError, type ToolError } from "@handyweb/core/runtime";
 import type { Locale } from "@handyweb/core";
-import { Button, ErrorMessage, FileDrop, Segmented, UI_STRINGS } from "@handyweb/core/ui";
-import { ResultCard, SourceCard } from "../shared/cards";
+import {
+    Button,
+    ErrorMessage,
+    FileDrop,
+    LivePreview,
+    Segmented,
+    UI_STRINGS,
+    usePreviewSource,
+} from "@handyweb/core/ui";
+import { SourceCard } from "../shared/cards";
 import { strings } from "./i18n";
 import { boxBlur, pixelate, regionFrom, type Region } from "./logic";
 
@@ -33,40 +42,26 @@ export function EffectTool({
     presetTarget?: unknown;
 }) {
     const t = (key: keyof typeof strings) => strings[key][locale];
-    const urls = useRef(new ObjectUrls());
     const frame = useRef<HTMLDivElement>(null);
     const start = useRef<{ x: number; y: number } | null>(null);
     const [file, setFile] = useState<File | null>(null);
     const [image, setImage] = useState<DecodedImage | null>(null);
-    const [preview, setPreview] = useState<string | null>(null);
     const [target, setTarget] = useState<Target>(presetTarget === "area" ? "area" : "whole");
     const [region, setRegion] = useState<Region | null>(null);
     const [strength, setStrength] = useState(effect === "blur" ? 12 : 16);
     const [format, setFormat] = useState<Format>("same");
-    const [result, setResult] = useState<{ url: string; blob: Blob; name: string } | null>(null);
     const [error, setError] = useState<ToolError | null>(null);
     const [busy, setBusy] = useState(false);
     const ids = { strength: useId(), format: useId() };
 
-    useEffect(() => {
-        const store = urls.current;
-        return () => store.revokeAll();
-    }, []);
     useEffect(() => () => image?.bitmap.close(), [image]);
+    const preview = usePreviewSource(image?.bitmap);
 
     const reset = () => {
-        urls.current.revokeAll();
         setFile(null);
         setImage(null);
-        setPreview(null);
         setRegion(null);
-        setResult(null);
         setError(null);
-    };
-
-    const clearResult = () => {
-        if (result) urls.current.revoke(result.url);
-        setResult(null);
     };
 
     const open = async (picked: File) => {
@@ -75,17 +70,7 @@ export function EffectTool({
         try {
             const decoded = await decodeImage(picked);
             checkCanvasSize(decoded.width, decoded.height);
-            // The preview shows the image as decoded, turned by its EXIF orientation.
-            const canvas = document.createElement("canvas");
-            canvas.width = decoded.width;
-            canvas.height = decoded.height;
-            canvas.getContext("2d")?.drawImage(decoded.bitmap, 0, 0);
-            const blob = await new Promise<Blob | null>((resolve) =>
-                canvas.toBlob(resolve, "image/png"),
-            );
-            canvas.width = canvas.height = 0;
             setImage(decoded);
-            setPreview(urls.current.create(blob ?? picked));
         } catch (caught) {
             setError(toToolError(caught));
         }
@@ -104,7 +89,6 @@ export function EffectTool({
         event.preventDefault();
         event.currentTarget.setPointerCapture(event.pointerId);
         start.current = toImage(event);
-        clearResult();
     };
     const move = (event: ReactPointerEvent<HTMLDivElement>) => {
         if (!start.current || !image) return;
@@ -131,47 +115,56 @@ export function EffectTool({
         : "image/png";
     const canApply = image && (target === "whole" || region);
 
-    const apply = async () => {
+    /**
+     * Draws the image and the effect from a source at a scale: the small copy
+     * for the preview, the full image (scale 1) for the file. The region and
+     * the strength are in full-image pixels, so they are scaled with the copy.
+     */
+    const draw = (context: CanvasRenderingContext2D, source: ImageBitmap, scale: number) => {
+        const width = source.width;
+        const height = source.height;
+        if (type === "image/jpeg") {
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, width, height);
+        }
+        context.drawImage(source, 0, 0);
+        if (target === "area" && !region) return;
+        const area =
+            target === "whole" || !region
+                ? { x: 0, y: 0, width, height }
+                : {
+                      x: Math.floor(region.x * scale),
+                      y: Math.floor(region.y * scale),
+                      width: Math.max(1, Math.round(region.width * scale)),
+                      height: Math.max(1, Math.round(region.height * scale)),
+                  };
+        const pixels = context.getImageData(area.x, area.y, area.width, area.height);
+        const amount = Math.max(1, strength * scale);
+        if (effect === "blur") boxBlur(pixels.data, area.width, area.height, amount);
+        else pixelate(pixels.data, area.width, area.height, Math.max(2, amount));
+        context.putImageData(pixels, area.x, area.y);
+    };
+
+    const name = (original: string, written: OutputType) =>
+        safeFileName(
+            `${original.replace(/\.[^.]+$/, "") || "image"}-${effect === "blur" ? "blurred" : "pixelated"}.${EXTENSIONS[written]}`,
+        );
+
+    const download = async () => {
         if (!image || !file) return;
         setBusy(true);
         setError(null);
         try {
-            const canvas = document.createElement("canvas");
-            canvas.width = image.width;
-            canvas.height = image.height;
-            const context = canvas.getContext("2d", {
-                willReadFrequently: true,
-            }) as CanvasRenderingContext2D;
-            if (type === "image/jpeg") {
-                context.fillStyle = "#ffffff";
-                context.fillRect(0, 0, image.width, image.height);
-            }
-            context.drawImage(image.bitmap, 0, 0);
-            const area =
-                target === "whole" || !region
-                    ? { x: 0, y: 0, width: image.width, height: image.height }
-                    : region;
             // Let the button show "working" before the pixels are changed.
             await new Promise((resolve) => setTimeout(resolve, 0));
-            const pixels = context.getImageData(area.x, area.y, area.width, area.height);
-            if (effect === "blur") boxBlur(pixels.data, area.width, area.height, strength);
-            else pixelate(pixels.data, area.width, area.height, strength);
-            context.putImageData(pixels, area.x, area.y);
-            const blob = await new Promise<Blob | null>((resolve) =>
-                canvas.toBlob(resolve, type, 0.92),
+            const blob = await renderToBlob(
+                image.width,
+                image.height,
+                (context) => draw(context, image.bitmap, 1),
+                type,
+                0.92,
             );
-            canvas.width = canvas.height = 0;
-            if (!blob) throw new Error("encode");
-            clearResult();
-            const base = file.name.replace(/\.[^.]+$/, "") || "image";
-            const written = blob.type === type ? type : "image/png";
-            setResult({
-                url: urls.current.create(blob),
-                blob,
-                name: safeFileName(
-                    `${base}-${effect === "blur" ? "blurred" : "pixelated"}.${EXTENSIONS[written]}`,
-                ),
-            });
+            downloadBlob(blob, name(file.name, blob.type === type ? type : "image/png"));
         } catch (caught) {
             setError(toToolError(caught));
         } finally {
@@ -179,7 +172,7 @@ export function EffectTool({
         }
     };
 
-    if (!image || !file || !preview) {
+    if (!image || !file) {
         return (
             <div className="flex flex-col gap-4">
                 <FileDrop
@@ -210,7 +203,6 @@ export function EffectTool({
                 value={target}
                 onChange={(next) => {
                     setTarget(next);
-                    clearResult();
                 }}
                 options={[
                     { value: "whole", label: t("whole") },
@@ -238,13 +230,16 @@ export function EffectTool({
                     }}
                     data-effect-frame=""
                 >
-                    <img
-                        src={result?.url ?? preview}
-                        alt=""
-                        draggable={false}
-                        className="block size-full"
+                    <LivePreview
+                        source={preview}
+                        width={image.width}
+                        height={image.height}
+                        draw={draw}
+                        label={t("preview")}
+                        fill
+                        readPixels
                     />
-                    {target === "area" && region && !result && (
+                    {target === "area" && region && (
                         <span
                             aria-hidden="true"
                             className="absolute border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.6)]"
@@ -278,7 +273,6 @@ export function EffectTool({
                         value={strength}
                         onChange={(event) => {
                             setStrength(Number(event.target.value));
-                            clearResult();
                         }}
                         className="min-h-11 accent-primary"
                         data-effect-strength=""
@@ -294,7 +288,6 @@ export function EffectTool({
                         value={format}
                         onChange={(event) => {
                             setFormat(event.target.value as Format);
-                            clearResult();
                         }}
                         className={FIELD}
                     >
@@ -312,23 +305,19 @@ export function EffectTool({
             <Button
                 variant="primary"
                 className="w-fit"
-                onClick={() => void apply()}
+                onClick={() => void download()}
                 disabled={!canApply || busy}
                 data-tool-run=""
             >
-                {busy ? UI_STRINGS.working[locale] : t("apply")}
+                {busy ? UI_STRINGS.working[locale] : UI_STRINGS.download[locale]}
             </Button>
             {error && <ErrorMessage error={error} locale={locale} />}
-            {result && (
-                <ResultCard
-                    locale={locale}
-                    {...result}
-                    width={image.width}
-                    height={image.height}
-                    sourceBytes={file.size}
-                />
-            )}
-            <input type="hidden" value={result ? result.name : ""} readOnly data-tool-output="" />
+            <input
+                type="hidden"
+                value={canApply ? name(file.name, type) : ""}
+                readOnly
+                data-tool-output=""
+            />
         </div>
     );
 }

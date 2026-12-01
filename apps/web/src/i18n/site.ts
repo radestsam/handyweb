@@ -28,7 +28,7 @@ const fa = {
     "nav.main": "منوی اصلی",
     "nav.footer": "پیوندهای پایین برگه",
     "nav.source": "گیت‌هاب",
-    "footer.local": "ابزارها روی دستگاه خودتان کار می‌کنند و هیچ اطلاعاتی به بیرون ارسال نمی‌شود.",
+    "footer.local": "ابزارها روی دستگاه خودتان کار می‌کنند و ورودی آن‌ها به بیرون فرستاده نمی‌شود.",
     "theme.button": "گزینش پوسته",
     "footer.creditBefore": "طراحی، توسعه و نگهداری با ",
     "footer.creditName": "حسام راد",
@@ -74,7 +74,8 @@ const en: Messages = {
     "nav.main": "Main menu",
     "nav.footer": "Footer links",
     "nav.source": "GitHub",
-    "footer.local": "The tools run on your device and nothing is sent to the outside world.",
+    "footer.local":
+        "The tools run on your device, and what you put in them is never sent anywhere.",
     "theme.button": "Change the theme",
     "footer.creditBefore": "Designed, built, and maintained by ",
     "footer.creditName": "Hesam Rad",
