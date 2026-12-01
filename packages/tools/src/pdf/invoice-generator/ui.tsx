@@ -14,7 +14,6 @@ import {
     emptyItem,
     invoiceName,
     MAX_DESCRIPTION,
-    MAX_FIELD,
     MAX_ITEMS,
     MAX_NOTES,
     newInvoice,
@@ -25,48 +24,8 @@ import {
     type Jurisdiction,
     type Party,
 } from "./logic";
+import { FIELD_CLASS, TextInput } from "../shared/TextInput";
 import { renderInvoice } from "./render";
-
-const FIELD =
-    "min-h-11 w-full rounded-xl border border-border bg-surface-2/60 px-3 text-base text-text outline-none focus-visible:border-focus focus-visible:shadow-[0_0_0_4px_var(--hw-glow)]";
-
-function Input({
-    label,
-    value,
-    onChange,
-    max = MAX_FIELD,
-    inputMode,
-    ...rest
-}: {
-    label: string;
-    value: string;
-    onChange: (value: string) => void;
-    max?: number;
-    inputMode?: "decimal" | "text";
-    "data-tool-field"?: string;
-}) {
-    const id = useId();
-    return (
-        <label
-            htmlFor={id}
-            className="flex min-w-0 flex-col gap-1.5 text-xs font-semibold text-muted"
-        >
-            {label}
-            <input
-                id={id}
-                type="text"
-                dir="auto"
-                autoComplete="off"
-                maxLength={max}
-                inputMode={inputMode}
-                value={value}
-                onChange={(event) => onChange(event.target.value)}
-                className={FIELD}
-                {...rest}
-            />
-        </label>
-    );
-}
 
 export default function InvoiceGenerator({ locale }: ToolUiProps) {
     const t = (key: keyof typeof strings) => strings[key][locale];
@@ -137,24 +96,24 @@ export default function InvoiceGenerator({ locale }: ToolUiProps) {
     const partyFields = (key: "seller" | "buyer", title: string) => (
         <fieldset className="flex flex-col gap-3 rounded-2xl border border-border p-4">
             <legend className="px-1 text-sm font-semibold">{title}</legend>
-            <Input
+            <TextInput
                 label={t("name")}
                 value={invoice[key].name}
                 onChange={(name) => party(key, { name })}
                 data-tool-field={`${key}-name`}
             />
-            <Input
+            <TextInput
                 label={t("address")}
                 value={invoice[key].address}
                 onChange={(address) => party(key, { address })}
             />
             <div className="grid gap-3 sm:grid-cols-2">
-                <Input
+                <TextInput
                     label={t("phone")}
                     value={invoice[key].phone}
                     onChange={(phone) => party(key, { phone })}
                 />
-                <Input
+                <TextInput
                     label={t("taxId")}
                     value={invoice[key].taxId}
                     onChange={(taxId) => party(key, { taxId })}
@@ -182,18 +141,18 @@ export default function InvoiceGenerator({ locale }: ToolUiProps) {
 
             <fieldset className="grid gap-3 rounded-2xl border border-border p-4 sm:grid-cols-3">
                 <legend className="px-1 text-sm font-semibold">{t("details")}</legend>
-                <Input
+                <TextInput
                     label={t("number")}
                     value={invoice.number}
                     onChange={(value) => change({ ...invoice, number: value })}
                     data-tool-field="number"
                 />
-                <Input
+                <TextInput
                     label={t("date")}
                     value={invoice.date}
                     onChange={(value) => change({ ...invoice, date: value })}
                 />
-                <Input
+                <TextInput
                     label={t("dueDate")}
                     value={invoice.dueDate}
                     onChange={(value) => change({ ...invoice, dueDate: value })}
@@ -214,7 +173,7 @@ export default function InvoiceGenerator({ locale }: ToolUiProps) {
                         role="group"
                         aria-label={`${t("row")} ${number.format(index + 1)}`}
                     >
-                        <Input
+                        <TextInput
                             label={t("description")}
                             value={item.description}
                             max={MAX_DESCRIPTION}
@@ -228,7 +187,7 @@ export default function InvoiceGenerator({ locale }: ToolUiProps) {
                             }
                             data-tool-field={`item-${index}-description`}
                         />
-                        <Input
+                        <TextInput
                             label={t("quantity")}
                             value={item.quantity}
                             inputMode="decimal"
@@ -242,7 +201,7 @@ export default function InvoiceGenerator({ locale }: ToolUiProps) {
                             }
                             data-tool-field={`item-${index}-quantity`}
                         />
-                        <Input
+                        <TextInput
                             label={t("price")}
                             value={item.price}
                             inputMode="decimal"
@@ -284,20 +243,20 @@ export default function InvoiceGenerator({ locale }: ToolUiProps) {
 
             <fieldset className="grid gap-3 rounded-2xl border border-border p-4 sm:grid-cols-3">
                 <legend className="px-1 text-sm font-semibold">{t("totals")}</legend>
-                <Input
+                <TextInput
                     label={t("discount")}
                     value={invoice.discount}
                     inputMode="decimal"
                     onChange={(value) => change({ ...invoice, discount: value })}
                 />
-                <Input
+                <TextInput
                     label={t("taxPercent")}
                     value={invoice.taxPercent}
                     inputMode="decimal"
                     onChange={(value) => change({ ...invoice, taxPercent: value })}
                     data-tool-field="tax"
                 />
-                <Input
+                <TextInput
                     label={t("currency")}
                     value={invoice.currency}
                     max={20}
@@ -317,7 +276,7 @@ export default function InvoiceGenerator({ locale }: ToolUiProps) {
                     maxLength={MAX_NOTES}
                     value={invoice.notes}
                     onChange={(event) => change({ ...invoice, notes: event.target.value })}
-                    className={`${FIELD} py-2`}
+                    className={`${FIELD_CLASS} py-2`}
                 />
             </label>
 

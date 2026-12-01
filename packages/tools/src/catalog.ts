@@ -83,6 +83,7 @@ import { imagesToPdfMeta } from "./pdf/images-to-pdf/meta";
 import { pdfToImagesMeta } from "./pdf/pdf-to-images/meta";
 import { pdfMetadataMeta } from "./pdf/pdf-metadata/meta";
 import { invoiceGeneratorMeta } from "./pdf/invoice-generator/meta";
+import { resumeBuilderMeta } from "./pdf/resume-builder/meta";
 import { pdfTextMeta } from "./pdf/pdf-text/meta";
 import { pdfWatermarkMeta } from "./pdf/pdf-watermark/meta";
 import { pdfPagesMeta } from "./pdf/pdf-pages/meta";
@@ -247,6 +248,7 @@ export const catalog: readonly ToolDefinition[] = [
     pdfToImagesMeta,
     pdfMetadataMeta,
     invoiceGeneratorMeta,
+    resumeBuilderMeta,
     pdfTextMeta,
     pdfWatermarkMeta,
     pdfPagesMeta,
