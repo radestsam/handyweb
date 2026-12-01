@@ -99,6 +99,7 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "pdf-flatten": () => import("./pdf/pdf-flatten/ui"),
     "pdf-images": () => import("./pdf/pdf-images/ui"),
     "text-to-pdf": () => import("./pdf/text-to-pdf/ui"),
+    "cbz-to-pdf": () => import("./pdf/cbz-to-pdf/ui"),
     "pdf-watermark": () => import("./pdf/pdf-watermark/ui"),
     "pdf-pages": () => import("./pdf/pdf-pages/ui"),
     "pdf-compress": () => import("./pdf/pdf-compress/ui"),

@@ -153,3 +153,15 @@ export async function makeHeadingPdf(): Promise<Buffer> {
     page.drawText("- second point", { x: 20, y: 175, size: 12, font });
     return Buffer.from(await document.save());
 }
+
+/** A PNG of 4 x 2 pixels. */
+const CBZ_PNG = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/qH1jAAAAH0lEQVR4nA3IsQEAAAiDMGof93NlyBJgLxpVEEOj6gG+gAwJKx3JVgAAAABJRU5ErkJggg==",
+    "base64",
+);
+
+/** A CBZ (a ZIP file of pictures) with the given picture names, each one the tiny PNG. */
+export async function makeCbz(names: string[]): Promise<Buffer> {
+    const { makeZip } = await import("../../packages/core/src/files/zip");
+    return Buffer.from(makeZip(names.map((name) => ({ name, data: CBZ_PNG }))));
+}

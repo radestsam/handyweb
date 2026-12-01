@@ -28,6 +28,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 - Tool pages no longer show the "works on your device" badge. The sidebar already says it.
 - Page copy of the new tools is written for the phrases people search for.
 - PDF Text Extractor: a Markdown output with headings (from the text size), lists, and joined paragraphs.
+- CBZ to PDF: the pictures of a comic archive, in number order, one for each page (CBR is not supported).
 
 ## 1.0.0 - 2026-11-28
 
