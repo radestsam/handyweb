@@ -40,6 +40,7 @@
         "build": "yarn workspace @handyweb/web build"
     },
     "resolutions": {
+        "**/cross-spawn": "^7.1.0",
         "**/js-beautify/glob": "14.0.6",
         "**/js-beautify/glob/minimatch": "11.0.9",
         "**/js-beautify/editorconfig/minimatch": "11.0.9"
