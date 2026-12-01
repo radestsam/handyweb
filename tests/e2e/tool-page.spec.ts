@@ -2838,14 +2838,36 @@ test.describe("cbz to pdf", () => {
         expect(document.getPage(0).getSize().width).toBeCloseTo(841.89);
     });
 
-    test("explains that a CBR is not supported", async ({ page }) => {
-        await page.goto("/fa/tools/cbz-to-pdf/");
+    test("turns the pictures of a CBR into pages", async ({ page }) => {
+        const { makeCbr } = await import("../support/pdf");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/en/tools/cbz-to-pdf/");
         await page.locator("[data-tool-ready]").waitFor();
         await page.locator('input[type="file"]').setInputFiles({
-            name: "manga.cbr",
-            mimeType: "application/octet-stream",
-            buffer: Buffer.from([0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x00, 0x00]),
+            name: "manga-02.cbr",
+            mimeType: "application/vnd.comicbook-rar",
+            buffer: await makeCbr(["10.png", "2.png", "1.png", "ComicInfo.xml"]),
         });
-        await expect(page.getByRole("alert")).toContainText("CBR");
+        await expect(page.getByText("3 pages", { exact: false }).first()).toBeVisible();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("manga-02.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const document = await PDFDocument.load(await readFile((await file.path()) as string));
+        expect(document.getPageCount()).toBe(3);
+    });
+
+    test("explains a CBR without pictures", async ({ page }) => {
+        await page.goto("/en/tools/cbz-to-pdf/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "broken.cbr",
+            mimeType: "application/octet-stream",
+            buffer: Buffer.from([0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x01, 0x00, 1, 2, 3]),
+        });
+        await expect(page.getByRole("alert")).toContainText("No pictures were found");
     });
 });

@@ -53,10 +53,10 @@ describe("cbz to pdf", () => {
         expect((await readComic(archive)).map((page) => page.name)).toEqual(["1.png"]);
     });
 
-    it("refuses a RAR file, a file that is not a ZIP, and a ZIP without pictures", async () => {
+    it("refuses a damaged RAR file, a file that is not a ZIP, and a ZIP without pictures", async () => {
         await expect(
             readComic(Uint8Array.from([0x52, 0x61, 0x72, 0x21, 0x1a, 0x07])),
-        ).rejects.toThrow(/CBR/);
+        ).rejects.toThrow();
         await expect(readComic(new TextEncoder().encode("hello world"))).rejects.toThrow();
         await expect(readComic(zip(["notes.txt"]))).rejects.toThrow(/No pictures/);
         await expect(readComic(Uint8Array.from([0x50, 0x4b, 1, 2, 3, 4]))).rejects.toThrow();

@@ -24,7 +24,7 @@ export const strings = {
     reading: { fa: "در حال خواندن…", en: "Reading…" },
     preparing: { fa: "در حال آماده‌سازی برگه‌ها…", en: "Preparing the pages…" },
     note: {
-        fa: "فقط CBZ (فایل ZIP تصویرها) پشتیبانی می‌شود. CBR به کتابخانهٔ RAR نیاز دارد و پشتیبانی نمی‌شود. برگه‌ها به ترتیب شمارهٔ نام فایل‌ها چیده می‌شوند. JPEG و PNG بدون تغییر در PDF می‌روند.",
-        en: "Only CBZ (a ZIP file of pictures) is supported. CBR needs a RAR library and is not supported. The pages follow the numbers in the file names. JPEG and PNG go into the PDF unchanged.",
+        fa: "CBZ (فایل ZIP تصویرها) و CBR (فایل RAR تصویرها) پشتیبانی می‌شود. برگه‌ها به ترتیب شمارهٔ نام فایل‌ها چیده می‌شوند. JPEG و PNG بدون تغییر در PDF می‌روند. CBR با گذرواژه خوانده نمی‌شود.",
+        en: "CBZ (a ZIP file of pictures) and CBR (a RAR file of pictures) are supported. The pages follow the numbers in the file names. JPEG and PNG go into the PDF unchanged. A CBR with a password is not read.",
     },
 } as const satisfies Record<string, LocalizedText>;

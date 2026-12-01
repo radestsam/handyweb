@@ -29,6 +29,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 - Page copy of the new tools is written for the phrases people search for.
 - PDF Text Extractor: a Markdown output with headings (from the text size), lists, and joined paragraphs.
 - CBZ to PDF: the pictures of a comic archive, in number order, one for each page (CBR is not supported).
+- CBZ and CBR to PDF: the pictures of a comic archive, in number order, one for each page. A CBR is read with `libarchive.js` in a worker; a CBR with a password is refused.
 
 ## 1.0.0 - 2026-11-28
 
