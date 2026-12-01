@@ -10,6 +10,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 - PDF Watermark and Overlay: a picture or pages of another PDF can go on every page, besides text.
 - Markdown to DOCX: headings, lists, tables, links, and code as Word styles, with right-to-left paragraphs for Persian text.
 - DOCX to Markdown: headings, lists, tables, bold and italic text, links, and pictures from the Word styles.
+- Invoice Generator: a PDF invoice with a Persian template (Jalali date, Toman, VAT, total in words) or an English one.
 
 ## 1.1.0 - 2026-11-30
 
