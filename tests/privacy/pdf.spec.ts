@@ -159,3 +159,18 @@ test("pdf-compress runs locally and stores nothing", async ({ page, requests, ba
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-medical-scan"]);
     await expectCleanStorage(page, ["secret-medical-scan"]);
 });
+
+test("pdf-page-numbers runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    await page.goto("/fa/tools/pdf-page-numbers/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-contract.pdf",
+        mimeType: "application/pdf",
+        buffer: await makePdf(2),
+    });
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-contract"]);
+    await expectCleanStorage(page, ["secret-contract"]);
+});

@@ -2241,3 +2241,46 @@ test("the QR tools link to pvnd.io", async ({ page }) => {
     await page.goto("/en/tools/base64/");
     await expect(page.locator("[data-external-link]")).toHaveCount(0);
 });
+
+test.describe("pdf page numbers", () => {
+    test("numbers every page with Persian digits", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/fa/tools/pdf-page-numbers/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "report.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(3),
+        });
+        await page.locator("[data-tool-first]").fill("2");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "دانلود" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("report-numbered.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const bytes = await readFile((await file.path()) as string);
+        expect((await PDFDocument.load(bytes)).getPageCount()).toBe(3);
+        // Persian digits are pictures: one image and its alpha mask for each of the 2 numbered pages.
+        expect(bytes.toString("latin1").match(/\/Subtype\s*\/Image/g)?.length).toBe(4);
+    });
+
+    test("writes Latin digits as text and rejects a bad first page", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        await page.goto("/en/tools/pdf-page-numbers/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "a.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(2),
+        });
+        await page.locator("[data-tool-first]").fill("5");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("The first page must be a number");
+        await page.locator("[data-tool-first]").fill("1");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    });
+});
