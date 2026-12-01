@@ -39,7 +39,13 @@ const WIDTH: Record<Layout, Record<Size, number>> = {
  * pdf-lib turns an image around its lower-left corner. This finds the corner
  * that puts the center of the turned image on (cx, cy).
  */
-function centered(cx: number, cy: number, width: number, height: number, angle: number): Stamp {
+export function centered(
+    cx: number,
+    cy: number,
+    width: number,
+    height: number,
+    angle: number,
+): Stamp {
     const rad = (angle * Math.PI) / 180;
     const cos = Math.cos(rad);
     const sin = Math.sin(rad);
@@ -91,6 +97,43 @@ export function placeStamps(
     return stamps;
 }
 
+type PdfLib = Awaited<ReturnType<typeof pdfLib>>;
+type Document = Awaited<ReturnType<typeof openPdf>>;
+
+/** Draws one embedded image on every page, as the options say. */
+function stampPages(
+    lib: PdfLib,
+    document: Document,
+    image: { width: number; height: number },
+    options: WatermarkOptions,
+    onProgress?: (done: number, total: number) => void,
+): void {
+    const pages = document.getPages();
+    for (const [index, page] of pages.entries()) {
+        const { width, height } = page.getSize();
+        const stamps = placeStamps(
+            width,
+            height,
+            page.getRotation().angle,
+            image.width,
+            image.height,
+            options,
+        );
+        for (const stamp of stamps)
+            page.drawImage(image as never, {
+                x: stamp.x,
+                y: stamp.y,
+                width: stamp.width,
+                height: stamp.height,
+                rotate: lib.degrees(stamp.rotate),
+                opacity: options.opacity,
+            });
+        onProgress?.(index + 1, pages.length);
+    }
+}
+
+const embedFailed = (fa: string, en: string) => new ToolFailure("internal", { fa, en }, "embed");
+
 /**
  * Puts the watermark image on every page of the PDF. The image is a PNG of
  * the text, made by the browser, so every script (Persian too) is shaped
@@ -108,33 +151,130 @@ export async function addWatermark(
     try {
         image = await document.embedPng(png);
     } catch {
-        throw new ToolFailure(
-            "internal",
-            { fa: "ساخت تصویر واترمارک نشد.", en: "The watermark image could not be made." },
-            "embed",
+        throw embedFailed("ساخت تصویر واترمارک نشد.", "The watermark image could not be made.");
+    }
+    stampPages(lib, document, image, options, onProgress);
+    return document.save();
+}
+
+/**
+ * Puts a picture (JPEG or PNG bytes) on every page of the PDF, with the same
+ * layout, size, angle, and opacity choices as the text watermark.
+ */
+export async function addImageOverlay(
+    bytes: Uint8Array,
+    overlay: { kind: "jpeg" | "png"; bytes: Uint8Array },
+    options: WatermarkOptions,
+    onProgress?: (done: number, total: number) => void,
+): Promise<Uint8Array> {
+    const lib = await pdfLib();
+    const document = await openPdf(bytes);
+    let image;
+    try {
+        image =
+            overlay.kind === "jpeg"
+                ? await document.embedJpg(overlay.bytes)
+                : await document.embedPng(overlay.bytes);
+    } catch {
+        throw embedFailed(
+            "تصویر روکش خوانده نشد. شاید فایل آسیب دیده است.",
+            "The overlay picture could not be read. The file may be damaged.",
         );
     }
-    const pages = document.getPages();
-    for (const [index, page] of pages.entries()) {
-        const { width, height } = page.getSize();
-        const stamps = placeStamps(
-            width,
-            height,
-            page.getRotation().angle,
-            image.width,
-            image.height,
-            options,
+    stampPages(lib, document, image, options, onProgress);
+    return document.save();
+}
+
+/** Which page of the overlay PDF goes on a page: the first for every page, or the page with the same number. */
+export type OverlayPages = "first" | "match";
+
+/** The largest size of the overlay PDF, in bytes. */
+export const MAX_OVERLAY_BYTES = 50_000_000;
+
+/**
+ * Where a page of an overlay PDF goes on a page of the main PDF. The overlay
+ * page is scaled to fit inside the shown page and is centered. `pageRotation`
+ * and `overlayRotation` are the /Rotate values: the overlay looks upright, as
+ * it does in a viewer, even when one of the pages is turned.
+ */
+export function placeOverlayPage(
+    pageWidth: number,
+    pageHeight: number,
+    pageRotation: number,
+    overlayWidth: number,
+    overlayHeight: number,
+    overlayRotation: number,
+): Stamp {
+    const quarter = (turn: number) => ((((turn % 360) + 360) % 360) / 90) % 2 === 1;
+    const shownWidth = quarter(pageRotation) ? pageHeight : pageWidth;
+    const shownHeight = quarter(pageRotation) ? pageWidth : pageHeight;
+    const viewedWidth = quarter(overlayRotation) ? overlayHeight : overlayWidth;
+    const viewedHeight = quarter(overlayRotation) ? overlayWidth : overlayHeight;
+    const scale = Math.min(shownWidth / viewedWidth, shownHeight / viewedHeight);
+    return centered(
+        pageWidth / 2,
+        pageHeight / 2,
+        overlayWidth * scale,
+        overlayHeight * scale,
+        pageRotation - overlayRotation,
+    );
+}
+
+/**
+ * Puts pages of another PDF on the pages of the PDF. The overlay page keeps
+ * its vector content, so text stays sharp and can be selected. It goes on top
+ * of the page content.
+ */
+export async function addPdfOverlay(
+    bytes: Uint8Array,
+    overlayBytes: Uint8Array,
+    pages: OverlayPages,
+    opacity: number,
+    onProgress?: (done: number, total: number) => void,
+): Promise<Uint8Array> {
+    const lib = await pdfLib();
+    const document = await openPdf(bytes);
+    const source = await openPdf(overlayBytes);
+    const targets = document.getPages();
+    const sources = source.getPages();
+    const count = pages === "first" ? 1 : Math.min(sources.length, targets.length);
+    // An overlay page with no content has nothing to draw, so it is left out.
+    const embedded = [];
+    try {
+        for (const sourcePage of sources.slice(0, count))
+            embedded.push(
+                sourcePage.node.Contents() ? await document.embedPage(sourcePage) : undefined,
+            );
+    } catch {
+        throw embedFailed(
+            "برگهٔ روکش خوانده نشد. شاید فایل آسیب دیده است.",
+            "The overlay page could not be read. The file may be damaged.",
         );
-        for (const stamp of stamps)
-            page.drawImage(image, {
-                x: stamp.x,
-                y: stamp.y,
-                width: stamp.width,
-                height: stamp.height,
-                rotate: lib.degrees(stamp.rotate),
-                opacity: options.opacity,
+    }
+    for (const [index, page] of targets.entries()) {
+        const which = pages === "first" ? 0 : index;
+        const overlay = embedded[which];
+        const sourcePage = sources[which];
+        if (overlay && sourcePage) {
+            const { width, height } = page.getSize();
+            const place = placeOverlayPage(
+                width,
+                height,
+                page.getRotation().angle,
+                overlay.width,
+                overlay.height,
+                sourcePage.getRotation().angle,
+            );
+            page.drawPage(overlay, {
+                x: place.x,
+                y: place.y,
+                width: place.width,
+                height: place.height,
+                rotate: lib.degrees(place.rotate),
+                opacity,
             });
-        onProgress?.(index + 1, pages.length);
+        }
+        onProgress?.(index + 1, targets.length);
     }
     return document.save();
 }

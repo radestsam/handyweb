@@ -7,6 +7,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 ### Added
 
 - PDF Page Numbers: position, format, start number, first page, size, and Persian or Latin digits.
+- PDF Watermark and Overlay: a picture or pages of another PDF can go on every page, besides text.
 
 ## 1.1.0 - 2026-11-30
 

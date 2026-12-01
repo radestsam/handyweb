@@ -2094,6 +2094,80 @@ test.describe("pdf watermark", () => {
         expect(raw).toContain("/ca 0.25");
     });
 
+    test("puts a picture on every page", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        const { makePng } = await import("../support/png");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/en/tools/pdf-watermark/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "report.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(2),
+        });
+        await page.getByText("Picture", { exact: true }).click();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "logo.png",
+            mimeType: "image/png",
+            buffer: makePng(40, 20),
+        });
+        await expect(page.getByText("logo.png")).toBeVisible();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download" }).click();
+        const file = await download;
+        const { readFile } = await import("node:fs/promises");
+        const bytes = await readFile((await file.path()) as string);
+        expect((await PDFDocument.load(bytes)).getPageCount()).toBe(2);
+        expect(bytes.toString("latin1")).toContain("/ca 0.5");
+    });
+
+    test("puts a page of another PDF on every page", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/en/tools/pdf-watermark/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "report.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(3),
+        });
+        await page.getByText("Pages of another PDF", { exact: true }).click();
+        const overlay = await PDFDocument.create();
+        overlay.addPage([100, 100]).drawRectangle({ x: 10, y: 10, width: 60, height: 60 });
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "stamp.pdf",
+            mimeType: "application/pdf",
+            buffer: Buffer.from(await overlay.save()),
+        });
+        await expect(page.getByText("stamp.pdf")).toBeVisible();
+        await page.getByRole("button", { name: "Add overlay" }).click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download" }).click();
+        const file = await download;
+        const { readFile } = await import("node:fs/promises");
+        const bytes = await readFile((await file.path()) as string);
+        const document = await PDFDocument.load(bytes);
+        expect(document.getPageCount()).toBe(3);
+        expect(bytes.toString("latin1").match(/\/Subtype\s*\/Form/g)?.length).toBe(1);
+    });
+
+    test("asks for an overlay file", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        await page.goto("/en/tools/pdf-watermark/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "report.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(1),
+        });
+        await page.getByText("Picture", { exact: true }).click();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("Choose a picture or a PDF");
+    });
+
     test("asks for a text", async ({ page }) => {
         const { makePdf } = await import("../support/pdf");
         await page.goto("/en/tools/pdf-watermark/");

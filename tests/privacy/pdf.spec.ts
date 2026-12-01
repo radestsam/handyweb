@@ -384,3 +384,29 @@ test("cbz-to-pdf reads a CBR locally and stores nothing", async ({ page, request
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-comic", "secret-page"]);
     await expectCleanStorage(page, ["secret-comic", "secret-page"]);
 });
+
+test("pdf-watermark overlay runs locally and stores nothing", async ({
+    page,
+    requests,
+    baseURL,
+}) => {
+    const { makePng } = await import("../support/png");
+    await page.goto("/en/tools/pdf-watermark/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-contract.pdf",
+        mimeType: "application/pdf",
+        buffer: await makePdf(2),
+    });
+    await page.getByText("Picture", { exact: true }).click();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-logo.png",
+        mimeType: "image/png",
+        buffer: makePng(40, 20),
+    });
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-contract", "secret-logo"]);
+    await expectCleanStorage(page, ["secret-contract", "secret-logo"]);
+});

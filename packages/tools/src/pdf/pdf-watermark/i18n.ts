@@ -20,8 +20,22 @@ export const strings = {
     medium: { fa: "میانه", en: "Medium" },
     large: { fa: "بزرگ", en: "Large" },
     opacity: { fa: "پررنگی", en: "Opacity" },
+    source: { fa: "چه چیزی روی برگه‌ها برود", en: "What goes on the pages" },
+    sourceText: { fa: "متن", en: "Text" },
+    sourceImage: { fa: "تصویر", en: "Picture" },
+    sourcePdf: { fa: "برگه‌ای از PDF دیگر", en: "Pages of another PDF" },
+    changeOverlay: { fa: "فایل دیگر", en: "Another file" },
+    overlayPages: { fa: "کدام برگه", en: "Which page" },
+    firstOnAll: { fa: "برگهٔ اول روی همهٔ برگه‌ها", en: "First page on every page" },
+    samePage: { fa: "برگه به برگه (۱ روی ۱، ۲ روی ۲)", en: "Page by page (1 on 1, 2 on 2)" },
+    applyOverlay: { fa: "افزودن روکش", en: "Add overlay" },
+    needOverlay: { fa: "یک تصویر یا PDF برگزینید.", en: "Choose a picture or a PDF." },
+    overlayTooLarge: {
+        fa: "این فایل از اندازه مجاز (۵۰ مگابایت) بزرگ‌تر است.",
+        en: "This file is larger than the limit (50 MB).",
+    },
     apply: { fa: "افزودن واترمارک", en: "Add watermark" },
-    result: { fa: "PDF با واترمارک", en: "Watermarked PDF" },
+    result: { fa: "PDF با واترمارک یا روکش", en: "PDF with the watermark or overlay" },
     needText: { fa: "متن واترمارک را بنویسید.", en: "Write the watermark text." },
     tooLarge: {
         fa: "این فایل از اندازه مجاز (۱۰۰ مگابایت) بزرگ‌تر است.",
@@ -29,7 +43,7 @@ export const strings = {
     },
     reading: { fa: "در حال خواندن…", en: "Reading…" },
     note: {
-        fa: "واترمارک روی برگه‌ها گذاشته می‌شود و با یک ویرایشگر PDF پاک‌شدنی است. آن را برای نشان دادن مالکیت یا وضعیت سند به کار ببرید، نه برای ایمنی.",
-        en: "The watermark goes on top of the pages, and a PDF editor can remove it. Use it to mark ownership or status, not for security.",
+        fa: "واترمارک یا روکش روی برگه‌ها گذاشته می‌شود و با یک ویرایشگر PDF پاک‌شدنی است. آن را برای نشان دادن مالکیت یا وضعیت سند به کار ببرید، نه برای ایمنی. برگهٔ PDF روکش روی محتوای برگه می‌نشیند و زیر آن نمی‌رود.",
+        en: "The watermark or overlay goes on top of the pages, and a PDF editor can remove it. Use it to mark ownership or status, not for security. An overlay page sits on top of the page content, not under it.",
     },
 } as const satisfies Record<string, LocalizedText>;
