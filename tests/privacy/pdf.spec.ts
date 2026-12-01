@@ -266,3 +266,29 @@ test("pdf-compare runs locally and stores nothing", async ({ page, requests, bas
     ]);
     await expectCleanStorage(page, ["secret-old", "secret-new", "Patient record"]);
 });
+
+test("pdf-signature runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    await page.goto("/en/tools/pdf-signature/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-contract.pdf",
+        mimeType: "application/pdf",
+        buffer: await makePdf(1),
+    });
+    const pad = page.locator("[data-tool-pad]");
+    await pad.scrollIntoViewIfNeeded();
+    const padBox = (await pad.boundingBox()) as { x: number; y: number; height: number };
+    await page.mouse.move(padBox.x + 40, padBox.y + padBox.height * 0.6);
+    await page.mouse.down();
+    await page.mouse.move(padBox.x + 160, padBox.y + padBox.height * 0.3, { steps: 6 });
+    await page.mouse.up();
+    await page.locator("[data-tool-use]").click();
+    const surface = page.locator("[data-tool-surface]");
+    await surface.scrollIntoViewIfNeeded();
+    await surface.click({ position: { x: 100, y: 300 } });
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-contract"]);
+    await expectCleanStorage(page, ["secret-contract"]);
+});
