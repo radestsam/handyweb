@@ -4,6 +4,10 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+### Added
+
+- DOCX to Markdown: headings, lists, tables, bold and italic text, links, and pictures from the Word styles.
+
 ## 1.1.0 - 2026-11-30
 
 ### Added

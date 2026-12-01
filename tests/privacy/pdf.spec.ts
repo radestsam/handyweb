@@ -159,3 +159,21 @@ test("pdf-compress runs locally and stores nothing", async ({ page, requests, ba
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-medical-scan"]);
     await expectCleanStorage(page, ["secret-medical-scan"]);
 });
+
+test("docx-to-markdown runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    const { makeDocx } = await import("../../packages/tools/src/text/docx-to-markdown/test-docx");
+    await page.goto("/en/tools/docx-to-markdown/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-salary-review.docx",
+        mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        buffer: Buffer.from(makeDocx()),
+    });
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/Quarterly Report/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, [
+        "secret-salary-review",
+        "Quarterly Report",
+    ]);
+    await expectCleanStorage(page, ["secret-salary-review", "Quarterly Report"]);
+});
