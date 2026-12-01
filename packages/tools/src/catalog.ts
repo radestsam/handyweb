@@ -105,6 +105,49 @@ import { macFormatterMeta } from "./network/mac-formatter/meta";
 import { httpStatusMeta } from "./network/http-status/meta";
 import { mimeTypesMeta } from "./network/mime-types/meta";
 import { ipRangesMeta } from "./network/ip-ranges/meta";
+import { jsonToCodeMeta } from "./developer/json-to-code/meta";
+import { jsonSchemaGeneratorMeta } from "./developer/json-schema-generator/meta";
+import { jsonTreeViewerMeta } from "./developer/json-tree-viewer/meta";
+import { jsonPathTesterMeta } from "./developer/jsonpath-tester/meta";
+import { csvEditorMeta } from "./developer/csv-editor/meta";
+import { csvCleanerMeta } from "./developer/csv-cleaner/meta";
+import { csvTransposerMeta } from "./developer/csv-transposer/meta";
+import { csvColumnManagerMeta } from "./developer/csv-column-manager/meta";
+import { curlToFetchMeta } from "./developer/curl-to-fetch/meta";
+import { curlBuilderMeta } from "./developer/curl-builder/meta";
+import { mockDataGeneratorMeta } from "./developer/mock-data-generator/meta";
+import { envEditorMeta } from "./developer/env-editor/meta";
+import { gitignoreGeneratorMeta } from "./developer/gitignore-generator/meta";
+import { zipToolMeta } from "./encoding/zip-tool/meta";
+import { openApiGeneratorMeta } from "./developer/openapi-generator/meta";
+import { openApiViewerMeta } from "./developer/openapi-viewer/meta";
+import { jsonXmlMeta } from "./developer/json-xml/meta";
+import { csvXmlMeta } from "./developer/csv-xml/meta";
+import { csvTsvMeta } from "./developer/csv-tsv/meta";
+import { csvToSqlMeta } from "./developer/csv-to-sql/meta";
+import { csvToMarkdownMeta } from "./developer/csv-to-markdown/meta";
+import { jsonToSqlMeta } from "./developer/json-to-sql/meta";
+import { sqlToCsvMeta } from "./developer/sql-to-csv/meta";
+import { jsonToHtmlTableMeta } from "./developer/json-to-html-table/meta";
+import { globTesterMeta } from "./developer/glob-tester/meta";
+import { xpathTesterMeta } from "./developer/xpath-tester/meta";
+import { cssSelectorTesterMeta } from "./developer/css-selector-tester/meta";
+import { mockApiGeneratorMeta } from "./developer/mock-api-generator/meta";
+import { commitMessageGeneratorMeta } from "./developer/commit-message-generator/meta";
+import { readmeGeneratorMeta } from "./developer/readme-generator/meta";
+import { changelogGeneratorMeta } from "./developer/changelog-generator/meta";
+import { licensePickerMeta } from "./developer/license-picker/meta";
+import { dockerfileGeneratorMeta } from "./developer/dockerfile-generator/meta";
+import { nginxConfigGeneratorMeta } from "./developer/nginx-config-generator/meta";
+import { pwaManifestGeneratorMeta } from "./developer/pwa-manifest-generator/meta";
+import { htmlTableGeneratorMeta } from "./developer/html-table-generator/meta";
+import { iframeGeneratorMeta } from "./developer/iframe-generator/meta";
+import { codeScreenshotMeta } from "./developer/code-screenshot/meta";
+import { markdownTableEditorMeta } from "./developer/markdown-table-editor/meta";
+import { csvToChartMeta } from "./developer/csv-to-chart/meta";
+import { pivotTableMeta } from "./developer/pivot-table/meta";
+import { jsonTomlMeta } from "./developer/json-toml/meta";
+import { imageCollageMeta } from "./image/image-collage/meta";
 import { nwCommandBuilderMeta } from "./network/nw-command-builder/meta";
 
 /*
@@ -219,4 +262,47 @@ export const catalog: readonly ToolDefinition[] = [
     httpStatusMeta,
     mimeTypesMeta,
     ipRangesMeta,
+    jsonToCodeMeta,
+    jsonSchemaGeneratorMeta,
+    jsonTreeViewerMeta,
+    jsonPathTesterMeta,
+    csvEditorMeta,
+    csvCleanerMeta,
+    csvTransposerMeta,
+    csvColumnManagerMeta,
+    curlToFetchMeta,
+    curlBuilderMeta,
+    mockDataGeneratorMeta,
+    envEditorMeta,
+    gitignoreGeneratorMeta,
+    zipToolMeta,
+    openApiGeneratorMeta,
+    openApiViewerMeta,
+    jsonXmlMeta,
+    csvXmlMeta,
+    csvTsvMeta,
+    csvToSqlMeta,
+    csvToMarkdownMeta,
+    jsonToSqlMeta,
+    sqlToCsvMeta,
+    jsonToHtmlTableMeta,
+    globTesterMeta,
+    xpathTesterMeta,
+    cssSelectorTesterMeta,
+    mockApiGeneratorMeta,
+    commitMessageGeneratorMeta,
+    readmeGeneratorMeta,
+    changelogGeneratorMeta,
+    licensePickerMeta,
+    dockerfileGeneratorMeta,
+    nginxConfigGeneratorMeta,
+    pwaManifestGeneratorMeta,
+    htmlTableGeneratorMeta,
+    iframeGeneratorMeta,
+    codeScreenshotMeta,
+    markdownTableEditorMeta,
+    csvToChartMeta,
+    pivotTableMeta,
+    jsonTomlMeta,
+    imageCollageMeta,
 ];

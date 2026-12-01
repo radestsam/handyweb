@@ -3,7 +3,6 @@ import type { LocalizedText } from "@handyweb/core";
 export const strings = {
     maxSide: { fa: "بیشینه ضلع بلندتر", en: "Maximum longest side" },
     original: { fa: "بدون تغییر", en: "Keep the size" },
-    compress: { fa: "فشرده‌سازی", en: "Compress" },
     larger: {
         fa: "فایل فشرده‌شده از فایل اصلی بزرگ‌تر است. کیفیت را کم کنید، WebP را برگزینید، یا فایل اصلی را نگه دارید.",
         en: "The compressed file is larger than the original. Lower the quality, choose WebP, or keep the original file.",

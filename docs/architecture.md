@@ -46,6 +46,8 @@ Every page has a Persian and an English URL: `/fa/...` and `/en/...`. `/` goes t
 
 Each published tool gets a page per language at `/<locale>/tools/<slug>/`. An alias slug is a redirect page to the canonical one, and the sitemap leaves it out. `?preset=<id>` opens a tool with the options of one of its presets. The tool code loads on demand, so a page never loads the code of another tool.
 
+Image tools show their result live. `usePreviewSource` makes a small copy of the image (at most 1,200 px on the long side), and `LivePreview` redraws it on a canvas, at most once per frame, each time a setting changes (`@handyweb/core/image` and `@handyweb/core/ui`). The tool draws with one function, and the download runs the same function on the full image, so the file matches the preview. The compressor, the converter, and the favicon generator make their real result a short time after the last change, so they show the true file size.
+
 ## Source Links
 
 Each tool page links to the source folder of the tool at the release tag `v<version>`. `<version>` is the `version` field of the root `package.json`. The link is set in `apps/web/src/release.ts`. Tag each release `v<version>` on the commit that is deployed, so every link opens the code that the site runs.
@@ -60,7 +62,7 @@ A tool can name one other product of the same creator in `externalLink` in `meta
 
 ## Privacy Text
 
-The site says once, in the footer, that the tools run on the device and that input is not stored or sent, and the privacy page explains it in full. Tool descriptions, FAQs, tool notes, and other pages do not repeat it. The privacy badge on a tool page says only where the tool runs.
+The site says once, in the footer, that the tools run on the device and that input is not stored or sent, and the privacy page explains it in full. Tool descriptions, FAQs, tool notes, and other pages do not repeat it. Local tools have no privacy badge; only a tool that sends input to another service shows a notice on its page.
 
 ## Search
 
@@ -69,11 +71,13 @@ The filter field at the top of the tool sidebar is the site search. Press `/` or
 ## Privacy Checks
 
 - A tool marked `local` never sends its input, its output, or a file name over the network.
-- The site has no analytics, trackers, remote fonts, or third-party scripts.
-- The only browser storage keys are `handyweb:theme` and `handyweb:locale`. The site stores no user content.
-- A Content-Security-Policy blocks every script, style, font, and request that does not come from the site. The build writes it as headers for the host and as a meta tag in each page, from `apps/web/security-headers.json`. See [security-headers.md](security-headers.md).
+- The only third-party script is Google Analytics through Google Tag Manager (`apps/web/src/analytics.ts`). It does not load in automated browsers (`navigator.webdriver`), so tests and CI send no visits.
+- The only browser storage keys are `handyweb:theme` and `handyweb:locale`, plus the `_ga` cookies of Google Analytics. The site stores no user content.
+- A Content-Security-Policy blocks every script, style, font, and request that does not come from the site or from the Google Analytics hosts. The build writes it as headers for the host and as a meta tag in each page, from `apps/web/security-headers.json`. See [security-headers.md](security-headers.md).
 
 `tests/privacy/tools.spec.ts` opens every published tool in both languages and runs it with its example input. It fails on a request to another origin, on a request that contains the input or the result, and on any other stored data. The one exception is the static file cache of the service worker (see "Offline Use"): it may hold only files of the site, with no query string and no tool input or output in the URL.
+
+`tests/privacy/analytics.spec.ts` turns the analytics tag on, answers the Google hosts locally, runs three tools, and fails if any request URL or body to Google holds the tool input or result.
 
 ## Offline Use
 

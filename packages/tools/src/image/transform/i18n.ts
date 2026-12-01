@@ -11,10 +11,9 @@ export const strings = {
     transparent: { fa: "شفاف", en: "Transparent" },
     format: { fa: "قالب خروجی", en: "Output format" },
     same: { fa: "مانند ورودی", en: "Same as input" },
-    apply: { fa: "ساخت تصویر", en: "Make the image" },
     reset: { fa: "بازگشت به حالت اول", en: "Reset" },
     another: { fa: "تصویر دیگر", en: "Another image" },
-    result: { fa: "نتیجه", en: "Result" },
+    result: { fa: "پیش‌نمایش نتیجه", en: "Result preview" },
     lossy: {
         fa: "زاویه‌ای جز مضرب ۹۰ تصویر را کمی نرم می‌کند و آن را بزرگ‌تر می‌کند تا گوشه‌ها بریده نشوند.",
         en: "An angle that is not a multiple of 90 softens the image a little and makes it larger, so no corner is cut.",

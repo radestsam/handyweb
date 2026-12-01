@@ -10,7 +10,7 @@ export const strings = {
     },
     blurStrength: { fa: "شدت محو کردن (پیکسل)", en: "Blur strength (pixels)" },
     blockSize: { fa: "اندازه خانه‌ها (پیکسل)", en: "Block size (pixels)" },
-    apply: { fa: "اعمال", en: "Apply" },
+    preview: { fa: "پیش‌نمایش نتیجه", en: "Result preview" },
     format: { fa: "قالب خروجی", en: "Output format" },
     same: { fa: "مانند ورودی", en: "Same as input" },
     blurWarning: {

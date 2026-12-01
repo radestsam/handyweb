@@ -14,8 +14,10 @@ import {
     Checkbox,
     ErrorMessage,
     FileDrop,
+    LivePreview,
     Ltr,
     UI_STRINGS,
+    usePreviewSource,
     type ToolUiProps,
 } from "@handyweb/core/ui";
 import { strings } from "./i18n";
@@ -39,12 +41,6 @@ export function TransformTool({ locale, focus }: ToolUiProps & { focus: "rotate"
     const [transparent, setTransparent] = useState(true);
     const [background, setBackground] = useState("#ffffff");
     const [format, setFormat] = useState<Format>("same");
-    const [result, setResult] = useState<{
-        url: string;
-        blob: Blob;
-        width: number;
-        height: number;
-    } | null>(null);
     const [error, setError] = useState<ToolError | null>(null);
     const [busy, setBusy] = useState(false);
     const ids = { angle: useId(), format: useId(), background: useId() };
@@ -54,12 +50,12 @@ export function TransformTool({ locale, focus }: ToolUiProps & { focus: "rotate"
         return () => store.revokeAll();
     }, []);
     useEffect(() => () => image?.bitmap.close(), [image]);
+    const preview = usePreviewSource(image?.bitmap);
 
     const reset = () => {
         urls.current.revokeAll();
         setFile(null);
         setImage(null);
-        setResult(null);
         setError(null);
         setTransform({ angle: 0, flipX: false, flipY: false });
     };
@@ -76,8 +72,6 @@ export function TransformTool({ locale, focus }: ToolUiProps & { focus: "rotate"
 
     const update = (next: Partial<Transform>) => {
         setTransform((current) => ({ ...current, ...next }));
-        if (result) urls.current.revoke(result.url);
-        setResult(null);
     };
 
     const angle = normalizeAngle(transform.angle);
@@ -89,8 +83,24 @@ export function TransformTool({ locale, focus }: ToolUiProps & { focus: "rotate"
         : "image/png";
     const corners = !isLossless(angle);
 
-    const make = async () => {
-        if (!image) return;
+    /** Draws the result from a source: the small copy for the preview, the full image for the file. */
+    const draw = (context: CanvasRenderingContext2D, source: ImageBitmap) => {
+        const out = rotatedSize(source.width, source.height, angle);
+        if (corners && (!transparent || type === "image/jpeg")) {
+            context.fillStyle = transparent ? "#ffffff" : background;
+            context.fillRect(0, 0, out.width, out.height);
+        }
+        context.setTransform(...matrix(transform, out.width, out.height));
+        context.drawImage(source, -source.width / 2, -source.height / 2);
+    };
+
+    const name = (original: string) =>
+        safeFileName(
+            `${original.replace(/\.[^.]+$/, "") || "image"}-${focus === "flip" ? "flipped" : "rotated"}.${EXTENSIONS[type]}`,
+        );
+
+    const download = async () => {
+        if (!image || !file) return;
         setBusy(true);
         setError(null);
         try {
@@ -98,18 +108,11 @@ export function TransformTool({ locale, focus }: ToolUiProps & { focus: "rotate"
             const blob = await renderToBlob(
                 size.width,
                 size.height,
-                (context) => {
-                    if (corners && (!transparent || type === "image/jpeg")) {
-                        context.fillStyle = transparent ? "#ffffff" : background;
-                        context.fillRect(0, 0, size.width, size.height);
-                    }
-                    context.setTransform(...matrix(transform, size.width, size.height));
-                    context.drawImage(image.bitmap, -image.width / 2, -image.height / 2);
-                },
+                (context) => draw(context, image.bitmap),
                 type,
                 0.92,
             );
-            setResult({ url: urls.current.create(blob), blob, ...size });
+            downloadBlob(blob, name(file.name));
         } catch (caught) {
             setError(toToolError(caught));
         } finally {
@@ -131,9 +134,6 @@ export function TransformTool({ locale, focus }: ToolUiProps & { focus: "rotate"
         );
     }
 
-    const name = safeFileName(
-        `${file.name.replace(/\.[^.]+$/, "") || "image"}-${focus === "flip" ? "flipped" : "rotated"}.${EXTENSIONS[type]}`,
-    );
     const rotate = (
         <div className="flex flex-wrap items-end gap-2">
             <Button onClick={() => update({ angle: angle - 90 })}>↺ {t("rotateLeft")}</Button>
@@ -247,47 +247,38 @@ export function TransformTool({ locale, focus }: ToolUiProps & { focus: "rotate"
                 </select>
             </label>
 
-            <div className="flex flex-wrap items-center gap-3">
-                <Button
-                    variant="primary"
-                    onClick={() => void make()}
-                    disabled={busy}
-                    data-tool-run=""
-                >
-                    {busy ? UI_STRINGS.working[locale] : t("apply")}
-                </Button>
-                <span className="text-sm text-muted tabular-nums">
-                    <Ltr>{`${size.width} × ${size.height}`}</Ltr>
-                </span>
-            </div>
+            <section
+                className="flex flex-col gap-3 rounded-2xl border border-border bg-bg p-4"
+                aria-label={t("result")}
+            >
+                <LivePreview
+                    source={preview}
+                    width={size.width}
+                    height={size.height}
+                    draw={draw}
+                    label={t("result")}
+                />
+                <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                    <span className="tabular-nums">
+                        <Ltr>{`${size.width} × ${size.height}`}</Ltr>
+                    </span>
+                    <Button
+                        variant="primary"
+                        onClick={() => void download()}
+                        disabled={busy}
+                        data-tool-run=""
+                    >
+                        {busy ? UI_STRINGS.working[locale] : UI_STRINGS.download[locale]}
+                    </Button>
+                </div>
+            </section>
 
             {error && <ErrorMessage error={error} locale={locale} />}
 
-            {result && (
-                <section
-                    className="flex flex-col gap-3 rounded-2xl border border-border bg-bg p-4"
-                    aria-label={t("result")}
-                >
-                    <img
-                        src={result.url}
-                        alt={t("result")}
-                        className="max-h-96 self-center rounded-lg object-contain"
-                    />
-                    <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                        <span className="tabular-nums">
-                            <Ltr>{`${result.width} × ${result.height}`}</Ltr> ·{" "}
-                            {formatBytes(result.blob.size, locale)}
-                        </span>
-                        <Button variant="primary" onClick={() => downloadBlob(result.blob, name)}>
-                            {UI_STRINGS.download[locale]}
-                        </Button>
-                    </div>
-                </section>
-            )}
             <p className="text-xs text-muted">{t("metadata")}</p>
             <input
                 type="hidden"
-                value={result ? `${result.width}x${result.height}` : ""}
+                value={`${size.width}x${size.height}`}
                 readOnly
                 data-tool-output=""
             />

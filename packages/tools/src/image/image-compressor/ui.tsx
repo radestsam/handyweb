@@ -2,14 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ObjectUrls } from "@handyweb/core/files";
 import { decodeImage, drawScaled, renderToBlob, type DecodedImage } from "@handyweb/core/image";
 import { toToolError, type ToolError } from "@handyweb/core/runtime";
-import {
-    Button,
-    ErrorMessage,
-    FileDrop,
-    Segmented,
-    UI_STRINGS,
-    type ToolUiProps,
-} from "@handyweb/core/ui";
+import { ErrorMessage, FileDrop, Segmented, UI_STRINGS, type ToolUiProps } from "@handyweb/core/ui";
 import { ResultCard, SourceCard } from "../shared/cards";
 import { shared } from "../shared/i18n";
 import { strings } from "./i18n";
@@ -92,6 +85,14 @@ export default function ImageCompressor({ locale }: ToolUiProps) {
             setBusy(false);
         }
     };
+    // The result is made again shortly after each change, so it stays live.
+    useEffect(() => {
+        if (!image) return;
+        const timer = setTimeout(() => void compress(), 400);
+        return () => clearTimeout(timer);
+        // compress reads these settings; they are the dependencies.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [image, type, quality, maxSide]);
 
     return (
         <div className="flex flex-col gap-5">
@@ -119,7 +120,6 @@ export default function ImageCompressor({ locale }: ToolUiProps) {
                         value={type}
                         onChange={(next) => {
                             setType(next);
-                            clearResult();
                         }}
                         options={[
                             { value: "image/webp", label: "WebP" },
@@ -143,7 +143,6 @@ export default function ImageCompressor({ locale }: ToolUiProps) {
                                 value={quality}
                                 onChange={(event) => {
                                     setQuality(Number(event.target.value));
-                                    clearResult();
                                 }}
                                 className="min-h-11 accent-primary"
                                 data-tool-quality=""
@@ -163,7 +162,6 @@ export default function ImageCompressor({ locale }: ToolUiProps) {
                                             ? null
                                             : Number(event.target.value),
                                     );
-                                    clearResult();
                                 }}
                                 className="min-h-11 rounded-xl border border-border bg-surface-2/60 px-3 text-base text-text outline-none focus-visible:border-focus"
                             >
@@ -176,15 +174,7 @@ export default function ImageCompressor({ locale }: ToolUiProps) {
                         </label>
                     </div>
                     {image.format === "png" && <p className="text-xs text-muted">{t("pngNote")}</p>}
-                    <Button
-                        variant="primary"
-                        className="w-fit"
-                        onClick={() => void compress()}
-                        disabled={busy}
-                        data-tool-run=""
-                    >
-                        {busy ? UI_STRINGS.working[locale] : t("compress")}
-                    </Button>
+                    {busy && <p className="text-sm text-muted">{UI_STRINGS.working[locale]}</p>}
                     {error && <ErrorMessage error={error} locale={locale} />}
                     {result && result.blob.type !== type && (
                         <p className="text-sm text-error">{shared.noWebp[locale]}</p>

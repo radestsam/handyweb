@@ -1,12 +1,23 @@
 {
-    "$comment": "The source of truth for the HTTP headers of the site (T2.1). scripts/generate-headers.mjs reads this file after the build and writes dist/_headers, the nginx snippets in apps/web/dist-headers/, and a CSP <meta> tag in each page. The generator adds the SHA-256 hash of each inline script of the build to script-src. Read docs/security-headers.md before you change a value.",
+    "$comment": "The source of truth for the HTTP headers of the site (T2.1). scripts/generate-headers.mjs reads this file after the build and writes dist/_headers, the nginx snippets in apps/web/dist-headers/, and a CSP <meta> tag in each page. The generator adds the SHA-256 hash of each inline script of the build to script-src. Read docs/security-headers.md before you change a value. The Google hosts are for Google Analytics (apps/web/src/analytics.ts); keep the two lists the same.",
     "csp": {
         "default-src": ["'self'"],
-        "script-src": ["'self'", "'wasm-unsafe-eval'"],
+        "script-src": ["'self'", "'wasm-unsafe-eval'", "https://www.googletagmanager.com"],
         "style-src": ["'self'"],
-        "img-src": ["'self'", "data:", "blob:"],
+        "img-src": [
+            "'self'",
+            "data:",
+            "blob:",
+            "https://*.google-analytics.com",
+            "https://www.googletagmanager.com"
+        ],
         "font-src": ["'self'"],
-        "connect-src": ["'self'"],
+        "connect-src": [
+            "'self'",
+            "https://*.google-analytics.com",
+            "https://*.analytics.google.com",
+            "https://www.googletagmanager.com"
+        ],
         "media-src": ["'self'", "blob:"],
         "worker-src": ["'self'"],
         "manifest-src": ["'self'"],
@@ -19,7 +30,12 @@
     "toolOverrides": {
         "$comment": "The preview frames of these tools are srcdoc frames, and a srcdoc frame keeps the policy of its page. Their own meta policy is stricter (no network). 'unsafe-inline' turns off the script hashes, so the hashes are not added on these pages.",
         "html-preview": {
-            "script-src": ["'self'", "'unsafe-inline'", "'wasm-unsafe-eval'"],
+            "script-src": [
+                "'self'",
+                "'unsafe-inline'",
+                "'wasm-unsafe-eval'",
+                "https://www.googletagmanager.com"
+            ],
             "style-src": ["'self'", "'unsafe-inline'"]
         },
         "markdown-editor": {

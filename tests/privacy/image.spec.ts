@@ -58,7 +58,10 @@ for (const slug of [
         if (slug === "image-rotate") await page.locator("[data-tool-rotate-right]").click();
         else if (slug === "image-flip") await page.getByLabel("Flip horizontally").check();
         else if (slug === "image-crop") await page.locator('[data-crop-field="width"]').fill("10");
-        await page.locator("[data-tool-run]").click();
+        // The converter and the compressor make their result by themselves; the others download.
+        if (slug !== "image-converter" && slug !== "image-compressor") {
+            await page.locator("[data-tool-run]").click();
+        }
         const expected: Record<string, RegExp> = {
             "image-rotate": /^20x40$/,
             "image-flip": /^40x20$/,

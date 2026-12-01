@@ -161,6 +161,15 @@ export default function FaviconGenerator({ locale }: ToolUiProps) {
         }
     };
 
+    // The icons are made again shortly after each change, so the previews stay live.
+    useEffect(() => {
+        if (!image) return;
+        const timer = setTimeout(() => void make(), 150);
+        return () => clearTimeout(timer);
+        // make reads the settings below; they are the dependencies.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [image, name, padding, shape, color]);
+
     if (!image || !file) {
         return (
             <div className="flex flex-col gap-4">
@@ -169,6 +178,9 @@ export default function FaviconGenerator({ locale }: ToolUiProps) {
                     accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"
                     onFile={(picked) => void open(picked)}
                 />
+                {busy && !result && (
+                    <p className="text-sm text-muted">{UI_STRINGS.working[locale]}</p>
+                )}
                 {error && <ErrorMessage error={error} locale={locale} />}
             </div>
         );
@@ -259,15 +271,6 @@ export default function FaviconGenerator({ locale }: ToolUiProps) {
                 </label>
             </div>
             <p className="text-xs text-muted">{t("appleNote")}</p>
-            <Button
-                variant="primary"
-                className="w-fit"
-                onClick={() => void make()}
-                disabled={busy}
-                data-tool-run=""
-            >
-                {busy ? UI_STRINGS.working[locale] : t("make")}
-            </Button>
             {error && <ErrorMessage error={error} locale={locale} />}
 
             {result && (
@@ -311,6 +314,7 @@ export default function FaviconGenerator({ locale }: ToolUiProps) {
                     <Button
                         variant="primary"
                         className="w-fit"
+                        data-tool-run=""
                         onClick={() =>
                             downloadBlob(
                                 new Blob([result.zip as Uint8Array<ArrayBuffer>], {
