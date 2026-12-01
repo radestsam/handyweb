@@ -2639,3 +2639,51 @@ test.describe("pdf crop", () => {
         await expect(page.locator("[data-tool-keep]")).toHaveCount(1);
     });
 });
+
+test.describe("pdf flatten", () => {
+    test("flattens the form field and the annotation", async ({ page }) => {
+        const { makeFlattenPdf } = await import("../support/pdf");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/en/tools/pdf-flatten/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "form.pdf",
+            mimeType: "application/pdf",
+            buffer: await makeFlattenPdf(),
+        });
+        await expect(page.locator("[data-tool-info]")).toContainText("1 form fields");
+        await expect(page.locator("[data-tool-info]")).toContainText("1 annotations");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("form-flattened.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const document = await PDFDocument.load(await readFile((await file.path()) as string));
+        expect(document.getForm().getFields()).toHaveLength(0);
+        expect(document.getPage(0).node.Annots()?.size() ?? 0).toBe(0);
+    });
+
+    test("says when there is nothing to flatten and asks for a choice", async ({ page }) => {
+        const { makePdf, makeFlattenPdf } = await import("../support/pdf");
+        await page.goto("/fa/tools/pdf-flatten/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "plain.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(1),
+        });
+        await expect(page.getByRole("status")).toContainText("فیلد فرم و نشانه‌ای ندارد");
+        await page.getByRole("button", { name: "PDF دیگر" }).click();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "form.pdf",
+            mimeType: "application/pdf",
+            buffer: await makeFlattenPdf(),
+        });
+        await page.getByLabel("فیلدهای فرم را یکپارچه کن").uncheck();
+        await page.getByLabel("نشانه‌ها را یکپارچه کن").uncheck();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("دست‌کم یک گزینه");
+    });
+});
