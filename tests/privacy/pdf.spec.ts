@@ -159,3 +159,30 @@ test("pdf-compress runs locally and stores nothing", async ({ page, requests, ba
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-medical-scan"]);
     await expectCleanStorage(page, ["secret-medical-scan"]);
 });
+
+test("pdf-redact runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    const { makeTextPdf } = await import("../support/pdf");
+    await page.goto("/en/tools/pdf-redact/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-diagnosis.pdf",
+        mimeType: "application/pdf",
+        buffer: await makeTextPdf(["Patient record 4471"]),
+    });
+    const surface = page.locator("[data-tool-surface]");
+    await surface.waitFor();
+    await surface.evaluate((element) => element.scrollIntoView({ block: "start" }));
+    const box = (await surface.boundingBox()) as { x: number; y: number; width: number };
+    await page.mouse.move(box.x + 20, box.y + 150);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width - 20, box.y + 260, { steps: 4 });
+    await page.mouse.up();
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, [
+        "secret-diagnosis",
+        "Patient record",
+    ]);
+    await expectCleanStorage(page, ["secret-diagnosis", "Patient record"]);
+});

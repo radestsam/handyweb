@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { PDFDocument, StandardFonts } from "@cantoo/pdf-lib";
+import { decodePDFRawStream, PDFDocument, PDFRawStream, StandardFonts } from "@cantoo/pdf-lib";
 
 /**
  * A small PDF for the browser tests. Page i has a width of 100 + start + i
@@ -69,4 +69,25 @@ export async function makePhotoPdf(page: Page): Promise<Buffer> {
         height: 1200 * 0.45,
     });
     return Buffer.from(await pdf.save());
+}
+
+/**
+ * True when the PDF holds the text anywhere: in a decoded stream or in an
+ * object, as plain text or as a hex string.
+ */
+export async function pdfHoldsText(bytes: Uint8Array, text: string): Promise<boolean> {
+    const document = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    const hex = [...text]
+        .map((char) => char.charCodeAt(0).toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase();
+    for (const [, object] of document.context.enumerateIndirectObjects()) {
+        const dump =
+            object instanceof PDFRawStream
+                ? object.dict.toString() +
+                  Buffer.from(decodePDFRawStream(object).decode()).toString("latin1")
+                : object.toString();
+        if (dump.includes(text) || dump.toUpperCase().includes(hex)) return true;
+    }
+    return false;
 }
