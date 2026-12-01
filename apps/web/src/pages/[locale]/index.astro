@@ -5,7 +5,8 @@ import Unbroken from "../../components/Unbroken.astro";
 import { useTranslations } from "../../i18n/site";
 import { homeJsonLd } from "../../seo";
 import { localeStaticPaths } from "../../i18n/static-paths";
-import { categoryOf, featuredTools, tools } from "../../i18n/tools";
+import { HOME_COPY } from "../../i18n/home-tools";
+import { featuredTools, tools } from "../../i18n/tools";
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -63,16 +64,15 @@ const text = {
                             href={localePath(locale, `/tools/${tool.slug}`)}
                             class="group grid gap-1 rounded-lg px-2 py-4 text-text no-underline transition-colors duration-150 hover:bg-surface-2 active:bg-border/40 sm:grid-cols-[minmax(14rem,2fr)_3fr] sm:gap-8 sm:py-5"
                         >
-                            <span class="flex flex-col">
-                                <span class="font-semibold group-hover:text-primary-text">
-                                    <Unbroken text={tool.title[locale]} />
-                                </span>
-                                <span class="text-xs text-muted">
-                                    {categoryOf(tool)?.title[locale]}
-                                </span>
+                            <span class="font-semibold group-hover:text-primary-text">
+                                <Unbroken
+                                    text={
+                                        HOME_COPY[tool.slug as keyof typeof HOME_COPY][locale].title
+                                    }
+                                />
                             </span>
                             <span class="text-sm text-muted sm:line-clamp-2">
-                                {tool.description[locale]}
+                                {HOME_COPY[tool.slug as keyof typeof HOME_COPY][locale].description}
                             </span>
                         </a>
                     </li>

@@ -15,7 +15,7 @@ export const textToPdfMeta: ToolDefinition = {
     },
     description: {
         fa: "متن یا فایل TXT را به PDF تبدیل کنید. متن فارسی و انگلیسی درست چیده می‌شود، با اندازهٔ برگه و قلم دلخواه. فایل از دستگاه شما بیرون نمی‌رود.",
-        en: "Convert text or a TXT file to a PDF. Persian and English text is laid out correctly, with the page size and font size you choose. The text never leaves your device.",
+        en: "Convert text or a TXT file to a PDF. Persian and English text is laid out correctly, with the page and font size you choose. Nothing leaves your device.",
     },
     keywords: {
         fa: [

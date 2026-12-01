@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "@handyweb/core";
+import NewTabHint from "../../components/NewTabHint.astro";
 import Page from "../../layouts/Page.astro";
 import { localeStaticPaths } from "../../i18n/static-paths";
 
@@ -22,7 +23,11 @@ const description =
                 ببرید، بهتر کنید و دوباره پخش کنید.
             </p>
             <p>
-                آدرس مخزن: <a href={repo}>github.com/radestsam/handyweb</a>
+                آدرس مخزن:{" "}
+                <a href={repo} target="_blank" rel="noopener noreferrer">
+                    github.com/radestsam/handyweb
+                    <NewTabHint locale={locale} />
+                </a>
             </p>
             <h2>بخش‌هایی از دیگران</h2>
             <p>
@@ -38,7 +43,11 @@ const description =
                 run it, change it, and publish it again.
             </p>
             <p>
-                Repository: <a href={repo}>github.com/radestsam/handyweb</a>
+                Repository:{" "}
+                <a href={repo} target="_blank" rel="noopener noreferrer">
+                    github.com/radestsam/handyweb
+                    <NewTabHint locale={locale} />
+                </a>
             </p>
             <h2>Third-Party Components</h2>
             <p>

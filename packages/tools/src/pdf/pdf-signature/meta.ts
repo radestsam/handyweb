@@ -15,7 +15,7 @@ export const pdfSignatureMeta: ToolDefinition = {
     },
     description: {
         fa: "امضای خود را بکشید یا تصویر آن را بدهید و روی PDF بگذارید. این تصویر امضا است، نه امضای دیجیتال، و فایل از دستگاه شما بیرون نمی‌رود.",
-        en: "Draw your signature or upload a picture of it, and place it on a PDF. This is a signature picture, not a digital signature, and the file never leaves your device.",
+        en: "Draw your signature or upload a picture of it and place it on a PDF. It is a signature picture, not a digital signature. The file stays on your device.",
     },
     keywords: {
         fa: [

@@ -78,10 +78,16 @@ export const nwDnsTestMeta: ToolDefinition = {
     externalLink: {
         href: "https://nwrk.ir",
         label: "nwrk.ir",
-        text: {
-            fa: "ابزار nw و مستندات آن از همان سازنده HandyWeb است:",
-            en: "The nw tool and its docs are by the creator of HandyWeb:",
+        icon: "terminal",
+        title: {
+            fa: "DNS را در ترمینال با nw تست کنید",
+            en: "Query DNS from your terminal with nw",
         },
+        text: {
+            fa: "چند سرور DNS را با UDP، TCP، DoT یا DoH بپرسید و جواب‌ها را یک‌جا بخوانید. nw ابزار خط فرمانی از سازنده HandyWeb است.",
+            en: "Ask several DNS servers over UDP, TCP, DoT, or DoH, and read the answers in one place. nw is a command-line tool by the creator of HandyWeb.",
+        },
+        action: { fa: "نصب nw", en: "Install nw" },
     },
     example: "example.com",
 };

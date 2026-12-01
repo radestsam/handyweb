@@ -83,10 +83,13 @@ export const nwTlsCheckMeta: ToolDefinition = {
     externalLink: {
         href: "https://nwrk.ir",
         label: "nwrk.ir",
+        icon: "terminal",
+        title: { fa: "گواهی TLS را با nw بررسی کنید", en: "Check TLS certificates with nw" },
         text: {
-            fa: "ابزار nw و مستندات آن از همان سازنده HandyWeb است:",
-            en: "The nw tool and its docs are by the creator of HandyWeb:",
+            fa: "nw اتصال TLS و گواهی SSL یک سایت را از دستگاه خودتان تست می‌کند. nw ابزار خط فرمانی از سازنده HandyWeb است.",
+            en: "nw tests the TLS connection and the SSL certificate of a site from your own device. nw is a command-line tool by the creator of HandyWeb.",
         },
+        action: { fa: "نصب nw", en: "Install nw" },
     },
     example: "example.com",
 };

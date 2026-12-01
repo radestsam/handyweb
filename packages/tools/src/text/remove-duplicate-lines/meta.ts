@@ -15,7 +15,7 @@ export const removeDuplicateLinesMeta: ToolDefinition = {
     },
     description: {
         fa: "حذف خطوط تکراری یک فهرست، با نگه داشتن نخستین نمونه هر خط به همان ترتیب. می‌توانید اسپیس آغاز و پایان خط و بزرگی و کوچکی حروف را نادیده بگیرید.",
-        en: "Remove repeated lines from a list and keep the first copy of each line in its original order. You can ignore spaces at the start and end of a line, and letter case.",
+        en: "Remove repeated lines from a list and keep the first copy of each in its original order. Optionally ignore edge spaces and letter case.",
     },
     keywords: {
         fa: ["حذف تکراری", "حذف خطوط تکراری", "خط تکراری", "یکتا کردن فهرست", "حذف موارد تکراری"],

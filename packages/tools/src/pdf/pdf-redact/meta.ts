@@ -15,7 +15,7 @@ export const pdfRedactMeta: ToolDefinition = {
     },
     description: {
         fa: "بخش‌های حساس PDF را نشانه بگذارید و برای همیشه حذف کنید. متن، تصویر و فراداده زیر کادر در فایل نمی‌ماند و فایل از دستگاه شما بیرون نمی‌رود.",
-        en: "Mark the sensitive areas of a PDF and remove them for good. The text, images, and metadata under a box do not stay in the file, and the file never leaves your device.",
+        en: "Mark the sensitive areas of a PDF and remove them for good. Text, images, and metadata under a box are gone, and the file never leaves your device.",
     },
     keywords: {
         fa: [

@@ -12,7 +12,7 @@ How the site is built: design, languages, pages, tool pages, search, privacy che
 - Every page has the tool sidebar (`apps/web/src/components/Sidebar.astro`). It lists all tools by category and highlights the open tool. Each name is one line, cut with an ellipsis when it is too long, so the list does not move when the web font loads. On wide screens (64rem and up) it is a column at the inline start of the page, with the logo at the top and the footer at the bottom: the on-device promise, the site links, the credit, and the release tag of the build, which links to its GitHub release. Beside it, above the content, a header band holds the breadcrumbs, the language link, and the theme button.
 - On narrower screens the header band also has the logo and the menu button, and the breadcrumbs move to a second row. The sidebar is a drawer with the tool list and the footer. The menu button in the header or the Tools tab opens it. Esc, the close button, or a tap outside closes it. On phones, a bottom tab bar has Home and Tools.
 - The filter field at the top of the sidebar narrows the list as you type. It runs on the device and sends or stores nothing. Enter opens the first match. See [Search](#search).
-- The home page shows a short list of popular tools and links to all tools. The site has no analytics, so the list is chosen by hand: `FEATURED` in `apps/web/src/i18n/tools.ts`. The build fails if an id in it is not a published tool.
+- The home page shows a short list of popular tools and links to all tools. The list is chosen by hand, from the kinds of tool that people search for most: `FEATURED` in `apps/web/src/i18n/tools.ts`. The build fails if an id in it is not a published tool. Each row shows a title and one line of text in the words of a search query. The words are in `apps/web/src/i18n/home-tools.ts` (`HOME_COPY`), and the build fails if a tool of the list has no entry.
 
 ## Languages
 
@@ -58,7 +58,7 @@ Each tool page has a "Report a problem on GitHub" link. It opens the bug form (`
 
 ## Links to Other Products
 
-A tool can name one other product of the same creator in `externalLink` in `meta.ts` (`href`, `label`, and a Persian and an English `text`). The tool page shows it as one line under the tool. It is a plain link: the page loads nothing from it. The QR Code Generator and the QR Code and Barcode Reader link to [pvnd.io](https://pvnd.io) for dynamic QR codes with scan statistics.
+A tool can name one other product of the same creator in `externalLink` in `meta.ts` (`href`, `label`, `icon`, and a Persian and an English `title`, `text`, and `action`). The tool page shows it as a call to action card under the tool (`apps/web/src/components/tool/ExternalCta.astro`). It is a plain link that opens in a new tab: the page loads nothing from it. The QR Code Generator and the QR Code and Barcode Reader link to [pvnd.io](https://pvnd.io) for dynamic QR codes with scan statistics. The eight `nw` tools link to [nwrk.ir](https://nwrk.ir). Outside links in the footer, on the tool pages, and on the Contribute and Open Source pages also open in a new tab, and `NewTabHint.astro` tells screen reader users.
 
 ## Privacy Text
 

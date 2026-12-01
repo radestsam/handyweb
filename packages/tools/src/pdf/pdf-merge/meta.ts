@@ -14,8 +14,8 @@ export const pdfMergeMeta: ToolDefinition = {
         en: "PDF Merger: Combine PDF Files into One",
     },
     description: {
-        fa: "ادغام PDF: چند فایل PDF را به ترتیب دلخواه در یک فایل یکی کنید.",
-        en: "Combine several PDF files into one, in the order you choose.",
+        fa: "ادغام و ترکیب فایل‌های PDF: چند فایل PDF را به ترتیب دلخواه در یک فایل بگذارید. فایل‌ها از دستگاه شما بیرون نمی‌روند.",
+        en: "Merge PDF files online: combine several PDFs into one file in the order you choose. The files never leave your device.",
     },
     keywords: {
         fa: ["یکی کردن pdf", "ادغام pdf", "چسباندن pdf", "ترکیب فایل pdf", "ادغام چند pdf"],

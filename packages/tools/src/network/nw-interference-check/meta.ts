@@ -19,7 +19,7 @@ export const nwInterferenceCheckMeta: ToolDefinition = {
     },
     description: {
         fa: "فرمان nw security interference را بسازید. جواب DNS، اتصال TLS و جواب HTTP را مقایسه می‌کند تا نشانه‌های دست‌کاری را پیدا کند.",
-        en: "Build the nw security interference command. It compares DNS answers, TLS connections, and HTTP replies to find signs of tampering. Learn to read the finding codes.",
+        en: "Build the nw security interference command. It compares DNS answers, TLS connections, and HTTP replies to find signs of tampering.",
     },
     keywords: {
         fa: ["دست‌کاری dns", "فیلترینگ", "تست فیلترینگ", "دست‌کاری شبکه"],
@@ -79,10 +79,16 @@ export const nwInterferenceCheckMeta: ToolDefinition = {
     externalLink: {
         href: "https://nwrk.ir",
         label: "nwrk.ir",
-        text: {
-            fa: "ابزار nw و مستندات آن از همان سازنده HandyWeb است:",
-            en: "The nw tool and its docs are by the creator of HandyWeb:",
+        icon: "terminal",
+        title: {
+            fa: "دست‌کاری شبکه را با nw بررسی کنید",
+            en: "Look for network tampering with nw",
         },
+        text: {
+            fa: "nw security interference جواب DNS، TLS و HTTP را روی دستگاه خودتان مقایسه می‌کند. nw ابزار خط فرمانی از سازنده HandyWeb است.",
+            en: "nw security interference compares DNS, TLS, and HTTP answers on your own device. nw is a command-line tool by the creator of HandyWeb.",
+        },
+        action: { fa: "نصب nw", en: "Install nw" },
     },
     example: "example.com",
 };

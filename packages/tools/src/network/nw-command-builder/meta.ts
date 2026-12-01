@@ -164,10 +164,16 @@ export const nwCommandBuilderMeta: ToolDefinition = {
     externalLink: {
         href: "https://nwrk.ir",
         label: "nwrk.ir",
-        text: {
-            fa: "ابزار nw و مستندات آن از همان سازنده HandyWeb است:",
-            en: "The nw tool and its docs are by the creator of HandyWeb:",
+        icon: "terminal",
+        title: {
+            fa: "nw را نصب کنید و فرمان‌ها را اجرا کنید",
+            en: "Install nw and run your commands",
         },
+        text: {
+            fa: "nw تست DNS، TCP، TLS و HTTP، ردیابی مسیر و عیب‌یابی را پوشش می‌دهد و نسخه آماده برای لینوکس، macOS و ویندوز دارد. nw از سازنده HandyWeb است.",
+            en: "nw covers DNS, TCP, TLS, and HTTP tests, path tracing, and diagnosis. It has builds for Linux, macOS, and Windows. nw is by the creator of HandyWeb.",
+        },
+        action: { fa: "نصب nw", en: "Install nw" },
     },
     example: "example.com",
 };

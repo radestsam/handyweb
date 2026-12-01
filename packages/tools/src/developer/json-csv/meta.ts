@@ -14,7 +14,7 @@ export const jsonCsvMeta: ToolDefinition = {
         en: "JSON and CSV Converter for Excel and Back",
     },
     description: {
-        fa: "تبدیل JSON به CSV برای Excel با فارسی درست، یا تبدیل CSV به JSON.",
+        fa: "تبدیل JSON به CSV برای Excel با فارسی درست، یا تبدیل CSV به JSON. همه‌چیز روی دستگاه شما انجام می‌شود.",
         en: "Convert a JSON array to CSV for Excel, with Persian shown correctly, or a CSV file to JSON.",
     },
     keywords: {

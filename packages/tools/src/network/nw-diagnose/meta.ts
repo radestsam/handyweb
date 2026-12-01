@@ -79,10 +79,16 @@ export const nwDiagnoseMeta: ToolDefinition = {
     externalLink: {
         href: "https://nwrk.ir",
         label: "nwrk.ir",
-        text: {
-            fa: "ابزار nw و مستندات آن از همان سازنده HandyWeb است:",
-            en: "The nw tool and its docs are by the creator of HandyWeb:",
+        icon: "terminal",
+        title: {
+            fa: "علت باز نشدن سایت را با nw پیدا کنید",
+            en: "Find why a site won't load with nw",
         },
+        text: {
+            fa: "nw diagnose به ترتیب DNS، TCP، TLS و HTTP را تست می‌کند و اولین مرحله خراب را نشان می‌دهد. nw ابزار خط فرمانی از سازنده HandyWeb است.",
+            en: "nw diagnose tests DNS, TCP, TLS, and HTTP in order and shows the first step that fails. nw is a command-line tool by the creator of HandyWeb.",
+        },
+        action: { fa: "نصب nw", en: "Install nw" },
     },
     example: "example.com",
 };
