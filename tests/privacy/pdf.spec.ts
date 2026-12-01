@@ -341,3 +341,14 @@ test("pdf-images runs locally and stores nothing", async ({ page, requests, base
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-album"]);
     await expectCleanStorage(page, ["secret-album"]);
 });
+
+test("text-to-pdf runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    await page.goto("/en/tools/text-to-pdf/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator("[data-tool-text]").fill("Patient record 4471, Jane Roe");
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["Patient record", "Jane Roe"]);
+    await expectCleanStorage(page, ["Patient record", "Jane Roe"]);
+});

@@ -92,6 +92,7 @@ import { pdfSignatureMeta } from "./pdf/pdf-signature/meta";
 import { pdfCropMeta } from "./pdf/pdf-crop/meta";
 import { pdfFlattenMeta } from "./pdf/pdf-flatten/meta";
 import { pdfImagesMeta } from "./pdf/pdf-images/meta";
+import { textToPdfMeta } from "./pdf/text-to-pdf/meta";
 import { pdfWatermarkMeta } from "./pdf/pdf-watermark/meta";
 import { pdfPagesMeta } from "./pdf/pdf-pages/meta";
 import { pdfCompressMeta } from "./pdf/pdf-compress/meta";
@@ -264,6 +265,7 @@ export const catalog: readonly ToolDefinition[] = [
     pdfCropMeta,
     pdfFlattenMeta,
     pdfImagesMeta,
+    textToPdfMeta,
     pdfWatermarkMeta,
     pdfPagesMeta,
     pdfCompressMeta,
