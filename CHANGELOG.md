@@ -4,6 +4,10 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+### Added
+
+- CBZ to PDF: the pictures of a comic archive, in number order, one for each page (CBR is not supported).
+
 ## 1.0.0 - 2026-11-28
 
 ### Added
