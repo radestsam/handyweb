@@ -70,3 +70,16 @@ export async function makePhotoPdf(page: Page): Promise<Buffer> {
     });
     return Buffer.from(await pdf.save());
 }
+
+/** A one-page PDF form with a text field, a check box, and a drop-down list. */
+export async function makeFormPdf(): Promise<Buffer> {
+    const document = await PDFDocument.create();
+    const page = document.addPage([400, 300]);
+    const form = document.getForm();
+    form.createTextField("fullName").addToPage(page, { x: 20, y: 240, width: 200, height: 24 });
+    form.createCheckBox("agree").addToPage(page, { x: 20, y: 200, width: 16, height: 16 });
+    const color = form.createDropdown("color");
+    color.addOptions(["red", "green"]);
+    color.addToPage(page, { x: 20, y: 160, width: 100, height: 24 });
+    return Buffer.from(await document.save());
+}

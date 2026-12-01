@@ -1,4 +1,4 @@
-import { makePdf } from "../support/pdf";
+import { makeFormPdf, makePdf } from "../support/pdf";
 import { expect, expectCleanStorage, expectNoLeak, test } from "../support/privacy";
 
 /*
@@ -158,4 +158,20 @@ test("pdf-compress runs locally and stores nothing", async ({ page, requests, ba
     await page.waitForLoadState("networkidle");
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-medical-scan"]);
     await expectCleanStorage(page, ["secret-medical-scan"]);
+});
+
+test("pdf-form-filler runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    await page.goto("/en/tools/pdf-form-filler/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-application.pdf",
+        mimeType: "application/pdf",
+        buffer: await makeFormPdf(),
+    });
+    await page.getByLabel("fullName").fill("Jane Roe 4471");
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-application", "Jane Roe"]);
+    await expectCleanStorage(page, ["secret-application", "Jane Roe"]);
 });
