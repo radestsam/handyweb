@@ -6,13 +6,12 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ### Added
 
-- CBZ to PDF: the pictures of a comic archive, in number order, one for each page (CBR is not supported).
+- CBZ and CBR to PDF: the pictures of a comic archive, in number order, one for each page. A CBR is read with `libarchive.js` in a worker; a CBR with a password is refused.
 
 ## 1.0.0 - 2026-11-28
 
 ### Added
 
-- CBZ and CBR to PDF: the pictures of a comic archive, in number order, one for each page. A CBR is read with `libarchive.js` in a worker; a CBR with a password is refused.
 - Each tool page links to the GitHub bug form, with the tool, the page, and the release filled in.
 - Security headers from one source (`apps/web/security-headers.json`): an enforced Content-Security-Policy with script and style hashes, HSTS, `Permissions-Policy`, `Referrer-Policy: no-referrer`, and cache rules. The build writes a Cloudflare `_headers` file, nginx snippets, and a CSP meta tag in each page.
 - Tool pages contain the tool UI in their HTML, so the page does not move when the tool starts.
