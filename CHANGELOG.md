@@ -7,10 +7,23 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 ### Added
 
 - PDF Page Numbers: position, format, start number, first page, size, and Persian or Latin digits.
+- PDF Form Filler: text fields, check boxes, drop-down lists, radio buttons, and option lists, with an optional flatten step.
+- PDF Annotator: highlight, underline, pen, and Persian or English notes on a page preview, with undo.
+- PDF Redactor: mark areas on a page preview. Pages with a box become pictures, and the metadata, bookmarks, and form are removed, so the removed text does not stay in the file.
+- PDF Compare: page-by-page text differences of two PDFs, and a picture of the visual difference of a page.
+- PDF Signature: draw a signature or upload a picture, place it on a page preview, and put it on one page or all pages. It is a picture, not a digital signature.
+- PDF Crop: trim the margins of one page or all pages by dragging on a preview or typing percentages. The cut part stays in the file, and the page says so.
+- PDF Flatten: turn form fields and annotations into fixed page content.
+- PDF Image Extractor: the pictures of a PDF as JPEG (unchanged) or PNG, one by one or in a ZIP file.
+- Text to PDF: plain text or a TXT file to A4 or Letter pages, with Persian text shaped by the browser and the direction of each paragraph found automatically.
+- Markdown Editor: a PDF download of the preview text, made with the Text to PDF code.
+- PDF Text Extractor: a Markdown output with headings (from the text size), lists, and joined paragraphs.
+- CBZ and CBR to PDF: the pictures of a comic archive, in number order, one for each page. A CBR is read with `libarchive.js` in a worker; a CBR with a password is refused.
 - PDF Watermark and Overlay: a picture or pages of another PDF can go on every page, besides text.
-- Markdown to DOCX: headings, lists, tables, links, and code as Word styles, with right-to-left paragraphs for Persian text.
 - DOCX to Markdown: headings, lists, tables, bold and italic text, links, and pictures from the Word styles.
+- Markdown to DOCX: headings, lists, tables, links, and code as Word styles, with right-to-left paragraphs for Persian text.
 - Invoice Generator: a PDF invoice with a Persian template (Jalali date, Toman, VAT, total in words) or an English one.
+- Resume Builder: a one-column Persian or English resume as a PDF or an HTML file.
 
 ## 1.1.0 - 2026-11-30
 
@@ -31,24 +44,11 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 - The image tools download the result directly. The separate apply step is gone.
 - Tool pages no longer show the "works on your device" badge. The sidebar already says it.
 - Page copy of the new tools is written for the phrases people search for.
-- PDF Text Extractor: a Markdown output with headings (from the text size), lists, and joined paragraphs.
-- CBZ to PDF: the pictures of a comic archive, in number order, one for each page (CBR is not supported).
-- CBZ and CBR to PDF: the pictures of a comic archive, in number order, one for each page. A CBR is read with `libarchive.js` in a worker; a CBR with a password is refused.
 
 ## 1.0.0 - 2026-11-28
 
 ### Added
 
-- PDF Form Filler: text fields, check boxes, drop-down lists, radio buttons, and option lists, with an optional flatten step.
-- PDF Annotator: highlight, underline, pen, and Persian or English notes on a page preview, with undo.
-- PDF Redactor: mark areas on a page preview. Pages with a box become pictures, and the metadata, bookmarks, and form are removed, so the removed text does not stay in the file.
-- PDF Compare: page-by-page text differences of two PDFs, and a picture of the visual difference of a page.
-- PDF Crop: trim the margins of one page or all pages by dragging on a preview or typing percentages. The cut part stays in the file, and the page says so.
-- PDF Signature: draw a signature or upload a picture, place it on a page preview, and put it on one page or all pages. It is a picture, not a digital signature.
-- PDF Flatten: turn form fields and annotations into fixed page content.
-- PDF Image Extractor: the pictures of a PDF as JPEG (unchanged) or PNG, one by one or in a ZIP file.
-- Markdown Editor: a PDF download of the preview text, made with the Text to PDF code.
-- Text to PDF: plain text or a TXT file to A4 or Letter pages, with Persian text shaped by the browser and the direction of each paragraph found automatically.
 - Each tool page links to the GitHub bug form, with the tool, the page, and the release filled in.
 - Security headers from one source (`apps/web/security-headers.json`): an enforced Content-Security-Policy with script and style hashes, HSTS, `Permissions-Policy`, `Referrer-Policy: no-referrer`, and cache rules. The build writes a Cloudflare `_headers` file, nginx snippets, and a CSP meta tag in each page.
 - Tool pages contain the tool UI in their HTML, so the page does not move when the tool starts.
