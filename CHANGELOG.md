@@ -27,6 +27,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 - The image tools download the result directly. The separate apply step is gone.
 - Tool pages no longer show the "works on your device" badge. The sidebar already says it.
 - Page copy of the new tools is written for the phrases people search for.
+- PDF Text Extractor: a Markdown output with headings (from the text size), lists, and joined paragraphs.
 
 ## 1.0.0 - 2026-11-28
 
