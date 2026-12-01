@@ -85,6 +85,7 @@ import { pdfMetadataMeta } from "./pdf/pdf-metadata/meta";
 import { pdfTextMeta } from "./pdf/pdf-text/meta";
 import { pdfPageNumbersMeta } from "./pdf/pdf-page-numbers/meta";
 import { pdfFormFillerMeta } from "./pdf/pdf-form-filler/meta";
+import { pdfAnnotateMeta } from "./pdf/pdf-annotate/meta";
 import { pdfWatermarkMeta } from "./pdf/pdf-watermark/meta";
 import { pdfPagesMeta } from "./pdf/pdf-pages/meta";
 import { pdfCompressMeta } from "./pdf/pdf-compress/meta";
@@ -250,6 +251,7 @@ export const catalog: readonly ToolDefinition[] = [
     pdfTextMeta,
     pdfPageNumbersMeta,
     pdfFormFillerMeta,
+    pdfAnnotateMeta,
     pdfWatermarkMeta,
     pdfPagesMeta,
     pdfCompressMeta,

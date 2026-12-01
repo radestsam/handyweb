@@ -190,3 +190,23 @@ test("pdf-form-filler runs locally and stores nothing", async ({ page, requests,
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-application", "Jane Roe"]);
     await expectCleanStorage(page, ["secret-application", "Jane Roe"]);
 });
+
+test("pdf-annotate runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    await page.goto("/en/tools/pdf-annotate/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-notes.pdf",
+        mimeType: "application/pdf",
+        buffer: await makePdf(1),
+    });
+    const surface = page.locator("[data-tool-surface]");
+    await surface.waitFor();
+    await page.getByText("Note", { exact: true }).click();
+    await page.locator("[data-tool-text]").fill("Call Jane Roe 4471");
+    await surface.click({ position: { x: 60, y: 60 } });
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-notes", "Jane Roe"]);
+    await expectCleanStorage(page, ["secret-notes", "Jane Roe"]);
+});

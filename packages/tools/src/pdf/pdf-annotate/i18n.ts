@@ -1,0 +1,42 @@
+import type { LocalizedText } from "@handyweb/core";
+
+export const strings = {
+    pages: { fa: "برگه", en: "pages" },
+    another: { fa: "PDF دیگر", en: "Another PDF" },
+    tool: { fa: "ابزار", en: "Tool" },
+    highlight: { fa: "هایلایت", en: "Highlight" },
+    underline: { fa: "زیرخط", en: "Underline" },
+    pen: { fa: "قلم", en: "Pen" },
+    note: { fa: "یادداشت", en: "Note" },
+    color: { fa: "رنگ", en: "Color" },
+    yellow: { fa: "زرد", en: "Yellow" },
+    red: { fa: "قرمز", en: "Red" },
+    green: { fa: "سبز", en: "Green" },
+    blue: { fa: "آبی", en: "Blue" },
+    noteText: { fa: "متن یادداشت", en: "Note text" },
+    noteHint: {
+        fa: "متن را بنویسید، سپس روی برگه بزنید تا یادداشت همان‌جا بنشیند.",
+        en: "Write the text, then select a spot on the page to place the note.",
+    },
+    previous: { fa: "برگهٔ پیشین", en: "Previous page" },
+    next: { fa: "برگهٔ بعدی", en: "Next page" },
+    pageOf: { fa: "برگهٔ", en: "Page" },
+    of: { fa: "از", en: "of" },
+    preview: { fa: "پیش‌نمایش برگه", en: "Page preview" },
+    undo: { fa: "برگرداندن آخرین نشانه", en: "Undo last mark" },
+    clearPage: { fa: "پاک کردن نشانه‌های این برگه", en: "Clear marks on this page" },
+    marks: { fa: "نشانه", en: "marks" },
+    apply: { fa: "ساخت PDF", en: "Make PDF" },
+    result: { fa: "PDF نشانه‌دار", en: "Marked PDF" },
+    tooLarge: {
+        fa: "این فایل از اندازه مجاز (۱۰۰ مگابایت) بزرگ‌تر است.",
+        en: "This file is larger than the limit (100 MB).",
+    },
+    needMarks: { fa: "نخست چیزی روی برگه نشانه بگذارید.", en: "Mark something on a page first." },
+    reading: { fa: "در حال خواندن…", en: "Reading…" },
+    drawing: { fa: "در حال کشیدن نشانه‌ها…", en: "Drawing the marks…" },
+    footnote: {
+        fa: "نشانه‌ها روی محتوای برگه نوشته می‌شوند و در PDF نهایی به‌صورت یادداشت قابل ویرایش نیستند. برای کشیدن به ماوس یا صفحهٔ لمسی نیاز است.",
+        en: "The marks are written into the page content, so a PDF viewer cannot edit them as comments. Drawing needs a mouse or a touch screen.",
+    },
+} as const satisfies Record<string, LocalizedText>;
