@@ -4,6 +4,10 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+### Added
+
+- PDF Page Numbers: position, format, start number, first page, size, and Persian or Latin digits.
+
 ## 1.1.0 - 2026-11-30
 
 ### Added
