@@ -8,6 +8,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 - PDF Page Numbers: position, format, start number, first page, size, and Persian or Latin digits.
 - PDF Watermark and Overlay: a picture or pages of another PDF can go on every page, besides text.
+- Markdown to DOCX: headings, lists, tables, links, and code as Word styles, with right-to-left paragraphs for Persian text.
 - DOCX to Markdown: headings, lists, tables, bold and italic text, links, and pictures from the Word styles.
 
 ## 1.1.0 - 2026-11-30

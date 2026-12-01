@@ -2979,3 +2979,33 @@ test.describe("docx to markdown", () => {
         await expect(page.getByRole("alert")).toContainText("DOCX");
     });
 });
+
+test.describe("markdown to docx", () => {
+    test("makes a Word file from Markdown with Persian text", async ({ page }) => {
+        const { unzipSync } = await import("fflate");
+        await page.goto("/fa/tools/markdown-to-docx/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page
+            .locator("[data-tool-input]")
+            .fill("# گزارش سالانه\n\nاین یک **نمونه** است.\n\n- یک\n- دو");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "دانلود DOCX" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("گزارش سالانه.docx");
+        const { readFile } = await import("node:fs/promises");
+        const parts = unzipSync(new Uint8Array(await readFile((await file.path()) as string)));
+        const document = new TextDecoder().decode(parts["word/document.xml"]);
+        expect(document).toContain("گزارش سالانه");
+        expect(document).toContain("<w:bidi/>");
+        expect(document).toContain('<w:pStyle w:val="Heading1"/>');
+    });
+
+    test("asks for text", async ({ page }) => {
+        await page.goto("/en/tools/markdown-to-docx/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("Write the Markdown text");
+    });
+});

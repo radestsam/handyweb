@@ -95,6 +95,7 @@ import { pdfImagesMeta } from "./pdf/pdf-images/meta";
 import { textToPdfMeta } from "./pdf/text-to-pdf/meta";
 import { cbzToPdfMeta } from "./pdf/cbz-to-pdf/meta";
 import { docxToMarkdownMeta } from "./text/docx-to-markdown/meta";
+import { markdownToDocxMeta } from "./text/markdown-to-docx/meta";
 import { pdfWatermarkMeta } from "./pdf/pdf-watermark/meta";
 import { pdfPagesMeta } from "./pdf/pdf-pages/meta";
 import { pdfCompressMeta } from "./pdf/pdf-compress/meta";
@@ -270,6 +271,7 @@ export const catalog: readonly ToolDefinition[] = [
     textToPdfMeta,
     cbzToPdfMeta,
     docxToMarkdownMeta,
+    markdownToDocxMeta,
     pdfWatermarkMeta,
     pdfPagesMeta,
     pdfCompressMeta,
