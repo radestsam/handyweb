@@ -93,6 +93,7 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "pdf-form-filler": () => import("./pdf/pdf-form-filler/ui"),
     "pdf-annotate": () => import("./pdf/pdf-annotate/ui"),
     "pdf-redact": () => import("./pdf/pdf-redact/ui"),
+    "pdf-compare": () => import("./pdf/pdf-compare/ui"),
     "pdf-watermark": () => import("./pdf/pdf-watermark/ui"),
     "pdf-pages": () => import("./pdf/pdf-pages/ui"),
     "pdf-compress": () => import("./pdf/pdf-compress/ui"),

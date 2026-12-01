@@ -2472,3 +2472,56 @@ test.describe("pdf redact", () => {
         await expect(page.locator("[data-tool-run]")).toBeDisabled();
     });
 });
+
+test.describe("pdf compare", () => {
+    test("finds the changed page and its text and picture difference", async ({ page }) => {
+        const { makeTextPdf } = await import("../support/pdf");
+        await page.goto("/en/tools/pdf-compare/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page
+            .locator('input[type="file"]')
+            .first()
+            .setInputFiles({
+                name: "old.pdf",
+                mimeType: "application/pdf",
+                buffer: await makeTextPdf(["Hello world", "Same line"]),
+            });
+        await expect(page.getByText("old.pdf")).toBeVisible();
+        await page
+            .locator('input[type="file"]')
+            .first()
+            .setInputFiles({
+                name: "new.pdf",
+                mimeType: "application/pdf",
+                buffer: await makeTextPdf(["Hello there", "Same line"]),
+            });
+        await page.locator("[data-tool-run]").click();
+        const result = page.locator("[data-tool-result]");
+        await expect(result).toContainText("1 same pages");
+        await expect(result).toContainText("1 changed pages");
+        await expect(result).toContainText("Hello world");
+        await expect(result).toContainText("Hello there");
+        await page.locator("[data-tool-picture]").click();
+        await expect(page.locator("[data-tool-percent]")).toHaveText(/^\d+(\.\d)?%$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download picture" }).click();
+        expect((await download).suggestedFilename()).toBe("compare-page-1.png");
+    });
+
+    test("says when the text is the same", async ({ page }) => {
+        const { makeTextPdf } = await import("../support/pdf");
+        await page.goto("/fa/tools/pdf-compare/");
+        await page.locator("[data-tool-ready]").waitFor();
+        for (const name of ["a.pdf", "b.pdf"])
+            await page
+                .locator('input[type="file"]')
+                .first()
+                .setInputFiles({
+                    name,
+                    mimeType: "application/pdf",
+                    buffer: await makeTextPdf(["Same text"]),
+                });
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-result]")).toContainText("متن همهٔ برگه‌ها یکسان است");
+    });
+});
