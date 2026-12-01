@@ -70,3 +70,26 @@ export async function makePhotoPdf(page: Page): Promise<Buffer> {
     });
     return Buffer.from(await pdf.save());
 }
+
+/** A one-page PDF with a filled text field and a highlight annotation that has a picture. */
+export async function makeFlattenPdf(): Promise<Buffer> {
+    const document = await PDFDocument.create();
+    const page = document.addPage([300, 200]);
+    const field = document.getForm().createTextField("name");
+    field.setText("Jane");
+    field.addToPage(page, { x: 20, y: 150, width: 120, height: 24 });
+    const appearance = document.context.stream("0 1 0 rg 0 0 100 20 re f", {
+        Type: "XObject",
+        Subtype: "Form",
+        BBox: [0, 0, 100, 20],
+    });
+    const annotation = document.context.obj({
+        Type: "Annot",
+        Subtype: "Highlight",
+        Rect: [20, 100, 120, 120],
+        F: 4,
+        AP: { N: document.context.register(appearance) },
+    });
+    page.node.addAnnot(document.context.register(annotation));
+    return Buffer.from(await document.save());
+}

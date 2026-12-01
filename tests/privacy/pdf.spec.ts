@@ -159,3 +159,19 @@ test("pdf-compress runs locally and stores nothing", async ({ page, requests, ba
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-medical-scan"]);
     await expectCleanStorage(page, ["secret-medical-scan"]);
 });
+
+test("pdf-flatten runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    const { makeFlattenPdf } = await import("../support/pdf");
+    await page.goto("/en/tools/pdf-flatten/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator('input[type="file"]').setInputFiles({
+        name: "secret-form.pdf",
+        mimeType: "application/pdf",
+        buffer: await makeFlattenPdf(),
+    });
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-form"]);
+    await expectCleanStorage(page, ["secret-form"]);
+});
