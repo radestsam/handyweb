@@ -89,6 +89,7 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "pdf-to-images": () => import("./pdf/pdf-to-images/ui"),
     "pdf-metadata": () => import("./pdf/pdf-metadata/ui"),
     "pdf-text": () => import("./pdf/pdf-text/ui"),
+    "pdf-compare": () => import("./pdf/pdf-compare/ui"),
     "pdf-watermark": () => import("./pdf/pdf-watermark/ui"),
     "pdf-pages": () => import("./pdf/pdf-pages/ui"),
     "pdf-compress": () => import("./pdf/pdf-compress/ui"),

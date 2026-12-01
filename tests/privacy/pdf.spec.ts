@@ -159,3 +159,32 @@ test("pdf-compress runs locally and stores nothing", async ({ page, requests, ba
     expectNoLeak(requests, new URL(baseURL as string).origin, ["secret-medical-scan"]);
     await expectCleanStorage(page, ["secret-medical-scan"]);
 });
+
+test("pdf-compare runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    const { makeTextPdf } = await import("../support/pdf");
+    await page.goto("/en/tools/pdf-compare/");
+    await page.locator("[data-tool-ready]").waitFor();
+    for (const [name, text] of [
+        ["secret-old.pdf", "Patient record 4471"],
+        ["secret-new.pdf", "Patient record 9902"],
+    ] as const)
+        await page
+            .locator('input[type="file"]')
+            .first()
+            .setInputFiles({
+                name,
+                mimeType: "application/pdf",
+                buffer: await makeTextPdf([text]),
+            });
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-result]")).toContainText("9902");
+    await page.locator("[data-tool-picture]").click();
+    await expect(page.locator("[data-tool-percent]")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, [
+        "secret-old",
+        "secret-new",
+        "Patient record",
+    ]);
+    await expectCleanStorage(page, ["secret-old", "secret-new", "Patient record"]);
+});
