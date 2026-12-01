@@ -44,8 +44,8 @@ export const pdfTextMeta: ToolDefinition = {
     outputKinds: ["text", "file"],
     limits: { maxFileBytes: 100_000_000 },
     limitations: {
-        fa: "PDF تا ۱۰۰ مگابایت و تا ۱۰۰۰ برگه. PDF قفل‌شده با گذرواژه پذیرفته نمی‌شود. نوشته درون تصویرها (PDF اسکن‌شده) خوانده نمی‌شود. ترتیب متن ستون‌ها و جدول‌ها و ترتیب واژه‌های فارسی در برخی PDFها ممکن است به‌هم ریخته باشد، چون به ساختار درونی فایل بستگی دارد.",
-        en: "PDFs up to 100 MB and 1,000 pages. Password-protected PDFs are not accepted. Text inside images (scanned PDFs) is not read. In some PDFs, columns, tables, or the order of Persian words can come out mixed up, because the order depends on how the file was made.",
+        fa: "PDF تا ۱۰۰ مگابایت و تا ۱۰۰۰ برگه. PDF قفل‌شده با گذرواژه پذیرفته نمی‌شود. نوشته درون تصویرها (PDF اسکن‌شده) خوانده نمی‌شود. ترتیب متن ستون‌ها و جدول‌ها و ترتیب واژه‌های فارسی در برخی PDFها ممکن است به‌هم ریخته باشد، چون به ساختار درونی فایل بستگی دارد. خروجی Markdown حدسی است از اندازه و شکل خط‌ها و جدول و تصویر را نمی‌آورد.",
+        en: "PDFs up to 100 MB and 1,000 pages. Password-protected PDFs are not accepted. Text inside images (scanned PDFs) is not read. In some PDFs, columns, tables, or the order of Persian words can come out mixed up, because the order depends on how the file was made. The Markdown output is a guess from the size and shape of the lines, and it leaves out tables and images.",
     },
     guide: {
         steps: [

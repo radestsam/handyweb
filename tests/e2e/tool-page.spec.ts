@@ -2241,3 +2241,25 @@ test("the QR tools link to pvnd.io", async ({ page }) => {
     await page.goto("/en/tools/base64/");
     await expect(page.locator("[data-external-link]")).toHaveCount(0);
 });
+
+test.describe("pdf to markdown", () => {
+    test("turns a big line into a heading and downloads a Markdown file", async ({ page }) => {
+        const { makeHeadingPdf } = await import("../support/pdf");
+        await page.goto("/en/tools/pdf-text/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "report.pdf",
+            mimeType: "application/pdf",
+            buffer: await makeHeadingPdf(),
+        });
+        await page.getByLabel("Show the page number before the text of each page").uncheck();
+        await page.getByText("Markdown", { exact: true }).click();
+        const output = page.locator("[data-tool-output]");
+        await expect(output).toHaveValue(/^# Annual Report/);
+        await expect(output).toHaveValue(/- first point\n- second point/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download Markdown" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("report.md");
+    });
+});

@@ -10,12 +10,14 @@ import {
     Ltr,
     Pane,
     Progress,
+    Segmented,
     type ToolUiProps,
 } from "@handyweb/core/ui";
 import { openWithPdfJs } from "../shared/pdfjs";
-import { extractPage } from "./extract";
+import { extractLines, extractPage } from "./extract";
 import { strings } from "./i18n";
 import { joinPages, MAX_FILE_BYTES, MAX_PAGES, textName } from "./logic";
+import { bodyHeight, joinMarkdown, markdownName, pageMarkdown, type RichLine } from "./markdown";
 
 export default function PdfText({ locale }: ToolUiProps) {
     const t = (key: keyof typeof strings) => strings[key][locale];
@@ -23,6 +25,8 @@ export default function PdfText({ locale }: ToolUiProps) {
     const [file, setFile] = useState<File | null>(null);
     const [pageCount, setPageCount] = useState(0);
     const [pages, setPages] = useState<string[] | null>(null);
+    const [lines, setLines] = useState<RichLine[][]>([]);
+    const [format, setFormat] = useState<"plain" | "markdown">("plain");
     const [headers, setHeaders] = useState(true);
     const [progress, setProgress] = useState<{ completed: number; total: number } | null>(null);
     const [error, setError] = useState<ToolError | null>(null);
@@ -31,6 +35,7 @@ export default function PdfText({ locale }: ToolUiProps) {
         run.current++;
         setFile(null);
         setPages(null);
+        setLines([]);
         setPageCount(0);
         setProgress(null);
         setError(null);
@@ -50,14 +55,17 @@ export default function PdfText({ locale }: ToolUiProps) {
                 const total = Math.min(pdf.numPages, MAX_PAGES);
                 setPageCount(pdf.numPages);
                 const texts: string[] = [];
+                const rich: RichLine[][] = [];
                 for (let page = 1; page <= total; page++) {
                     if (run.current !== id) return;
                     texts.push(await extractPage(pdf, page));
+                    rich.push(await extractLines(pdf, page));
                     setProgress({ completed: page, total });
                 }
                 if (run.current !== id) return;
                 setFile(picked);
                 setPages(texts);
+                setLines(rich);
             } finally {
                 void pdf.loadingTask.destroy();
             }
@@ -69,8 +77,16 @@ export default function PdfText({ locale }: ToolUiProps) {
     };
 
     const number = new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en");
+    const label = (page: number) => `${t("page")} ${number.format(page)}`;
+    const body = bodyHeight(lines);
     const text = pages
-        ? joinPages(pages, headers, (page) => `${t("page")} ${number.format(page)}`)
+        ? format === "markdown"
+            ? joinMarkdown(
+                  lines.map((page) => pageMarkdown(page, body)),
+                  headers,
+                  label,
+              )
+            : joinPages(pages, headers, label)
         : "";
     const empty = pages !== null && pages.every((page) => page === "");
 
@@ -112,7 +128,19 @@ export default function PdfText({ locale }: ToolUiProps) {
                 </p>
             ) : (
                 <>
+                    <Segmented<"plain" | "markdown">
+                        legend={t("format")}
+                        value={format}
+                        onChange={setFormat}
+                        options={[
+                            { value: "plain", label: t("plain") },
+                            { value: "markdown", label: t("markdown") },
+                        ]}
+                    />
                     <Checkbox label={t("headers")} checked={headers} onChange={setHeaders} />
+                    {format === "markdown" && (
+                        <p className="text-xs text-muted">{t("markdownNote")}</p>
+                    )}
                     <Pane
                         label={t("text")}
                         locale={locale}
@@ -128,12 +156,19 @@ export default function PdfText({ locale }: ToolUiProps) {
                         className="w-fit"
                         onClick={() =>
                             downloadBlob(
-                                new Blob([text], { type: "text/plain;charset=utf-8" }),
-                                textName(file.name),
+                                new Blob([text], {
+                                    type:
+                                        format === "markdown"
+                                            ? "text/markdown;charset=utf-8"
+                                            : "text/plain;charset=utf-8",
+                                }),
+                                format === "markdown"
+                                    ? markdownName(file.name)
+                                    : textName(file.name),
                             )
                         }
                     >
-                        {t("download")}
+                        {format === "markdown" ? t("downloadMd") : t("download")}
                     </Button>
                 </>
             )}

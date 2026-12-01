@@ -9,6 +9,14 @@ export const strings = {
         en: "Show the page number before the text of each page",
     },
     text: { fa: "متن PDF", en: "PDF text" },
+    format: { fa: "قالب", en: "Format" },
+    plain: { fa: "متن ساده", en: "Plain text" },
+    markdown: { fa: "Markdown", en: "Markdown" },
+    downloadMd: { fa: "دانلود Markdown", en: "Download Markdown" },
+    markdownNote: {
+        fa: "Markdown از اندازه و شکل خط‌ها حدس زده می‌شود: خط‌های درشت‌تر سرتیتر و خط‌های دارای نقطه یا عدد فهرست می‌شوند. جدول و تصویر نمی‌آید. نتیجه را بررسی کنید.",
+        en: "The Markdown is a guess from the size and shape of the lines: bigger lines become headings, and lines with a bullet or a number become lists. Tables and images are not included. Check the result.",
+    },
     download: { fa: "دانلود TXT", en: "Download TXT" },
     noText: {
         fa: "این PDF متنی ندارد. شاید برگه‌هایش تصویر اسکن‌شده‌اند. این ابزار نوشته درون تصویر را نمی‌خواند (OCR ندارد).",

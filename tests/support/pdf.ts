@@ -70,3 +70,15 @@ export async function makePhotoPdf(page: Page): Promise<Buffer> {
     });
     return Buffer.from(await pdf.save());
 }
+
+/** A one-page PDF with a big title, a body line, and two bullet lines. */
+export async function makeHeadingPdf(): Promise<Buffer> {
+    const document = await PDFDocument.create();
+    const font = await document.embedFont(StandardFonts.Helvetica);
+    const page = document.addPage([400, 300]);
+    page.drawText("Annual Report", { x: 20, y: 250, size: 26, font });
+    page.drawText("This is the body text of the report.", { x: 20, y: 210, size: 12, font });
+    page.drawText("- first point", { x: 20, y: 190, size: 12, font });
+    page.drawText("- second point", { x: 20, y: 175, size: 12, font });
+    return Buffer.from(await document.save());
+}
