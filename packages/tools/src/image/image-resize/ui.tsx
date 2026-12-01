@@ -17,6 +17,8 @@ import {
     Ltr,
     Segmented,
     UI_STRINGS,
+    LivePreview,
+    usePreviewSource,
     type ToolUiProps,
 } from "@handyweb/core/ui";
 import { strings } from "./i18n";
@@ -24,14 +26,6 @@ import { outputName, targetSize, type ResizeRequest } from "./logic";
 
 type Mode = ResizeRequest["mode"];
 type Format = "same" | OutputType;
-
-interface Result {
-    url: string;
-    blob: Blob;
-    name: string;
-    width: number;
-    height: number;
-}
 
 const FIELD =
     "min-h-11 w-full rounded-xl border border-border bg-surface-2/60 px-3 text-base text-text outline-none focus-visible:border-focus focus-visible:shadow-[0_0_0_4px_var(--hw-glow)]";
@@ -52,7 +46,6 @@ export default function ImageResize({ locale, presetOptions }: ToolUiProps) {
     const [side, setSide] = useState("1920");
     const [format, setFormat] = useState<Format>("same");
     const [quality, setQuality] = useState(85);
-    const [result, setResult] = useState<Result | null>(null);
     const [error, setError] = useState<ToolError | null>(null);
     const [busy, setBusy] = useState(false);
     const ids = {
@@ -69,13 +62,13 @@ export default function ImageResize({ locale, presetOptions }: ToolUiProps) {
         return () => store.revokeAll();
     }, []);
     useEffect(() => () => image?.bitmap.close(), [image]);
+    const source = usePreviewSource(image?.bitmap);
 
     const reset = () => {
         urls.current.revokeAll();
         setFile(null);
         setImage(null);
         setPreview(null);
-        setResult(null);
         setError(null);
     };
 
@@ -121,7 +114,7 @@ export default function ImageResize({ locale, presetOptions }: ToolUiProps) {
         }
     }
 
-    const resize = async () => {
+    const download = async () => {
         if (!image || !file) return;
         setBusy(true);
         setError(null);
@@ -134,15 +127,8 @@ export default function ImageResize({ locale, presetOptions }: ToolUiProps) {
                 type,
                 quality / 100,
             );
-            if (result) urls.current.revoke(result.url);
-            setResult({
-                url: urls.current.create(blob),
-                blob,
-                name: outputName(file.name, size.width, size.height, type),
-                ...size,
-            });
+            downloadBlob(blob, outputName(file.name, size.width, size.height, type));
         } catch (caught) {
-            setResult(null);
             setError(toToolError(caught));
         } finally {
             setBusy(false);
@@ -328,11 +314,11 @@ export default function ImageResize({ locale, presetOptions }: ToolUiProps) {
             <div className="flex flex-wrap items-center gap-3">
                 <Button
                     variant="primary"
-                    onClick={() => void resize()}
+                    onClick={() => void download()}
                     disabled={!planned || busy}
                     data-tool-run=""
                 >
-                    {busy ? UI_STRINGS.working[locale] : t("resize")}
+                    {busy ? UI_STRINGS.working[locale] : UI_STRINGS.download[locale]}
                 </Button>
                 {planned && (
                     <span className="text-sm text-muted tabular-nums">
@@ -343,34 +329,32 @@ export default function ImageResize({ locale, presetOptions }: ToolUiProps) {
 
             {error && <ErrorMessage error={error} locale={locale} />}
 
-            {result && (
+            {planned && (
                 <section
                     className="flex flex-col gap-3 rounded-2xl border border-border bg-bg p-4"
                     aria-label={t("result")}
                 >
-                    <img
-                        src={result.url}
-                        alt={t("result")}
-                        className="max-h-96 self-center rounded-lg object-contain"
+                    <LivePreview
+                        source={source}
+                        width={planned.width}
+                        height={planned.height}
+                        draw={(context, from) =>
+                            context.drawImage(
+                                from,
+                                0,
+                                0,
+                                context.canvas.width,
+                                context.canvas.height,
+                            )
+                        }
+                        label={t("result")}
                     />
-                    <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                        <span className="tabular-nums">
-                            <Ltr>{`${result.width} × ${result.height}`}</Ltr> ·{" "}
-                            {formatBytes(result.blob.size, locale)}
-                        </span>
-                        <Button
-                            variant="primary"
-                            onClick={() => downloadBlob(result.blob, result.name)}
-                        >
-                            {UI_STRINGS.download[locale]}
-                        </Button>
-                    </div>
                 </section>
             )}
             <p className="text-xs text-muted">{t("metadata")}</p>
             <input
                 type="hidden"
-                value={result ? `${result.width}x${result.height}` : ""}
+                value={planned ? `${planned.width}x${planned.height}` : ""}
                 readOnly
                 data-tool-output=""
             />

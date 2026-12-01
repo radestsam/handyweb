@@ -7,17 +7,19 @@ import {
     Pane,
     PaneAction,
     PasteButton,
+    Segmented,
     UI_STRINGS,
     type ToolUiProps,
 } from "@handyweb/core/ui";
+import { JwtBuilder } from "./builder";
 import { jwtDecoderMeta } from "./meta";
-import { strings } from "./i18n";
+import { builderStrings, strings } from "./i18n";
 import { decodeJwt, timeState, type DecodedJwt, type TimeClaims } from "./logic";
 
 const MAX = jwtDecoderMeta.limits?.maxInputBytes ?? Infinity;
 const CLAIMS: Array<keyof TimeClaims> = ["iat", "nbf", "exp"];
 
-export default function JwtDecoder({ locale }: ToolUiProps) {
+function Decoder({ locale }: { locale: ToolUiProps["locale"] }) {
     const [text, setTextState] = useState("");
     // The clock is read when the token changes, not on each render.
     const [now, setNow] = useState(() => Math.floor(Date.now() / 1000));
@@ -188,6 +190,28 @@ export default function JwtDecoder({ locale }: ToolUiProps) {
                     )}
                 </>
             )}
+        </div>
+    );
+}
+
+type Mode = "decode" | "build";
+
+export default function JwtDecoder({ locale, presetOptions }: ToolUiProps) {
+    const [mode, setMode] = useState<Mode>(
+        presetOptions?.["mode"] === "build" ? "build" : "decode",
+    );
+    return (
+        <div className="flex flex-col gap-6">
+            <Segmented<Mode>
+                legend={builderStrings.mode[locale]}
+                value={mode}
+                onChange={setMode}
+                options={[
+                    { value: "decode", label: builderStrings.decode[locale] },
+                    { value: "build", label: builderStrings.build[locale] },
+                ]}
+            />
+            {mode === "decode" ? <Decoder locale={locale} /> : <JwtBuilder locale={locale} />}
         </div>
     );
 }

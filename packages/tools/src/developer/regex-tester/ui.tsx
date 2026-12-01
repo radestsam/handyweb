@@ -12,6 +12,8 @@ import {
     UI_STRINGS,
     type ToolUiProps,
 } from "@handyweb/core/ui";
+import { explainRegex } from "./explain";
+import { describeToken } from "./explain-i18n";
 import { regexTesterMeta } from "./meta";
 import { flagLabels, strings } from "./i18n";
 import { backtrackingRisk, FLAGS, type Flag, type RegexInput, type RegexOutput } from "./logic";
@@ -43,6 +45,9 @@ function Highlighted({ text, result }: { text: string; result: RegexOutput }) {
         </p>
     );
 }
+
+/** Indentation for nested groups, as classes: an inline style would break the CSP. */
+const DEPTH_PADDING = ["ps-0", "ps-5", "ps-10", "ps-15", "ps-20"];
 
 export default function RegexTester({ locale }: ToolUiProps) {
     const [pattern, setPattern] = useState("\\d+");
@@ -142,6 +147,29 @@ export default function RegexTester({ locale }: ToolUiProps) {
                     ))}
                 </div>
             </fieldset>
+
+            {pattern !== "" && (
+                <details className="rounded-2xl border border-border bg-bg px-4 py-2 text-sm">
+                    <summary className="cursor-pointer py-1 font-semibold">{t("explain")}</summary>
+                    <ol className="mt-2 flex flex-col gap-1.5 pb-2" data-tool-explain="">
+                        {explainRegex(pattern).map((token, index) => (
+                            <li
+                                key={index}
+                                className={`flex flex-wrap items-baseline gap-x-3 ${DEPTH_PADDING[Math.min(token.depth, DEPTH_PADDING.length - 1)]}`}
+                            >
+                                <Ltr
+                                    as="code"
+                                    className="rounded bg-surface-2 px-1.5 font-mono text-xs"
+                                >
+                                    {token.text}
+                                </Ltr>
+                                <span>{describeToken(token, locale)}</span>
+                            </li>
+                        ))}
+                    </ol>
+                    <p className="pb-2 text-xs text-muted">{t("explainNote")}</p>
+                </details>
+            )}
 
             {risk && (
                 <p

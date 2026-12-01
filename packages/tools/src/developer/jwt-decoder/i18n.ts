@@ -44,3 +44,24 @@ export const strings = {
     signature: { fa: "امضا", en: "Signature" },
     bytes: { fa: "بایت", en: "bytes" },
 } as const satisfies Record<string, LocalizedText>;
+
+export const builderStrings = {
+    mode: { fa: "کار", en: "Task" },
+    decode: { fa: "رمزگشایی", en: "Decode" },
+    build: { fa: "ساخت و امضا", en: "Build and sign" },
+    algorithm: { fa: "الگوریتم", en: "Algorithm" },
+    extraHeader: { fa: "فیلدهای بیشتر سربرگ (JSON)", en: "More header fields (JSON)" },
+    payload: { fa: "بدنه (payload)", en: "Payload" },
+    secret: { fa: "کلید راز (HMAC)", en: "Secret (HMAC)" },
+    privateKey: { fa: "کلید خصوصی (PEM، PKCS #8)", en: "Private key (PEM, PKCS #8)" },
+    keyNote: {
+        fa: "کلید تنها در همین صفحه به کار می‌رود و ذخیره یا فرستاده نمی‌شود. برای توکن‌های واقعی، کلید آزمایشی به کار ببرید.",
+        en: "The key is used on this page only, and it is not stored or sent. Use a test key, not a production key.",
+    },
+    weakSecret: {
+        fa: "این راز از اندازه درهم‌ساز کوتاه‌تر است. RFC 7518 دست‌کم ۳۲ بایت برای HS256 و ۶۴ بایت برای HS512 می‌خواهد.",
+        en: "This secret is shorter than the hash. RFC 7518 asks for at least 32 bytes for HS256 and 64 bytes for HS512.",
+    },
+    token: { fa: "توکن ساخته‌شده", en: "Signed token" },
+    needKey: { fa: "کلید را بنویسید.", en: "Type the key." },
+} as const satisfies Record<string, LocalizedText>;

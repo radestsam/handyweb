@@ -3,7 +3,13 @@ import type { ToolDefinition } from "@handyweb/core";
 export const base64Meta: ToolDefinition = {
     id: "base64",
     slug: "base64",
-    aliases: ["base64-encoder", "base64-decoder", "base64-encode", "base64-decode"],
+    aliases: [
+        "base64-encoder",
+        "base64-decoder",
+        "base64-encode",
+        "base64-decode",
+        "basic-auth-encoder",
+    ],
     category: "encoding",
     alsoIn: ["developer"],
     related: ["json-formatter", "url-encoding"],
@@ -14,8 +20,8 @@ export const base64Meta: ToolDefinition = {
         en: "Base64 Encoder and Decoder Online (UTF-8)",
     },
     description: {
-        fa: "نوشته را به Base64 برگردانید یا Base64 را دوباره به نوشته درآورید. با UTF-8، نویسه‌های ایمن برای URL و نوشته فارسی کار می‌کند.",
-        en: "Encode text as Base64 or decode Base64 back to text. Supports UTF-8, the URL-safe alphabet, and Persian text.",
+        fa: "متن را به Base64 تبدیل کنید یا Base64 را به متن برگردانید، با پشتیبانی کامل از UTF-8 و متن فارسی. هدر Basic Auth هم می‌سازد و می‌خواند.",
+        en: "Encode text to Base64 or decode Base64 back to text, with full UTF-8 and Persian support. It also builds and reads Basic Auth headers.",
     },
     keywords: {
         fa: ["بیس۶۴", "بیس 64", "base64", "کدگذاری", "رمزگذاری", "رمزگشایی", "تبدیل متن"],
@@ -27,6 +33,15 @@ export const base64Meta: ToolDefinition = {
             title: { fa: "رمزگشایی Base64", en: "Base64 Decoder" },
             keywords: { fa: ["رمزگشایی"], en: ["decode"] },
             options: { mode: "decode" },
+        },
+        {
+            id: "basic-auth",
+            title: { fa: "ساخت سرآیند Basic Auth", en: "Basic Auth Header Generator" },
+            keywords: {
+                fa: ["basic auth", "سرآیند authorization"],
+                en: ["basic auth header", "basic authentication encoder", "authorization header"],
+            },
+            options: { mode: "basic-auth" },
         },
     ],
     execution: "main-thread",

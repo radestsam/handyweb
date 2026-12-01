@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { ObjectUrls, safeFileName } from "@handyweb/core/files";
+import { downloadBlob, ObjectUrls, safeFileName } from "@handyweb/core/files";
 import {
     checkCanvasSize,
     decodeImage,
@@ -17,7 +17,7 @@ import {
     UI_STRINGS,
     type ToolUiProps,
 } from "@handyweb/core/ui";
-import { ResultCard, SourceCard } from "../shared/cards";
+import { SourceCard } from "../shared/cards";
 import { POSITION_LABELS, strings } from "./i18n";
 import { isRtl, place, POSITIONS, tile, type Position } from "./logic";
 
@@ -114,7 +114,6 @@ export default function ImageWatermark({ locale, presetOptions }: ToolUiProps) {
     });
     const [format, setFormat] = useState<Format>("same");
     const [fontFamily, setFontFamily] = useState("sans-serif");
-    const [result, setResult] = useState<{ url: string; blob: Blob; name: string } | null>(null);
     const [error, setError] = useState<ToolError | null>(null);
     const [busy, setBusy] = useState(false);
     const ids = {
@@ -154,15 +153,12 @@ export default function ImageWatermark({ locale, presetOptions }: ToolUiProps) {
 
     const update = (next: Partial<Settings>) => {
         setSettings((current) => ({ ...current, ...next }));
-        if (result) urls.current.revoke(result.url);
-        setResult(null);
     };
 
     const reset = () => {
         urls.current.revokeAll();
         setFile(null);
         setImage(null);
-        setResult(null);
         setError(null);
     };
 
@@ -195,7 +191,12 @@ export default function ImageWatermark({ locale, presetOptions }: ToolUiProps) {
             : format
         : "image/png";
 
-    const make = async () => {
+    const outputName = (original: string, written: OutputType) =>
+        safeFileName(
+            `${original.replace(/\.[^.]+$/, "") || "image"}-watermark.${EXTENSIONS[written]}`,
+        );
+
+    const download = async () => {
         if (!image || !file) return;
         setBusy(true);
         setError(null);
@@ -214,13 +215,7 @@ export default function ImageWatermark({ locale, presetOptions }: ToolUiProps) {
             );
             canvas.width = canvas.height = 0;
             if (!blob) throw new Error("encode");
-            const written = blob.type === type ? type : "image/png";
-            const base = file.name.replace(/\.[^.]+$/, "") || "image";
-            setResult({
-                url: urls.current.create(blob),
-                blob,
-                name: safeFileName(`${base}-watermark.${EXTENSIONS[written]}`),
-            });
+            downloadBlob(blob, outputName(file.name, blob.type === type ? type : "image/png"));
         } catch (caught) {
             setError(toToolError(caught));
         } finally {
@@ -393,7 +388,6 @@ export default function ImageWatermark({ locale, presetOptions }: ToolUiProps) {
                         value={format}
                         onChange={(event) => {
                             setFormat(event.target.value as Format);
-                            setResult(null);
                         }}
                         className={FIELD}
                     >
@@ -405,24 +399,22 @@ export default function ImageWatermark({ locale, presetOptions }: ToolUiProps) {
                 </label>
                 <Button
                     variant="primary"
-                    onClick={() => void make()}
+                    onClick={() => void download()}
                     disabled={busy || (settings.kind === "logo" && !settings.logo)}
                     data-tool-run=""
                 >
-                    {busy ? UI_STRINGS.working[locale] : t("make")}
+                    {busy ? UI_STRINGS.working[locale] : UI_STRINGS.download[locale]}
                 </Button>
             </div>
             {error && <ErrorMessage error={error} locale={locale} />}
-            {result && (
-                <ResultCard
-                    locale={locale}
-                    {...result}
-                    width={image.width}
-                    height={image.height}
-                    sourceBytes={file.size}
-                />
-            )}
-            <input type="hidden" value={result ? result.name : ""} readOnly data-tool-output="" />
+            <input
+                type="hidden"
+                value={
+                    settings.kind === "logo" && !settings.logo ? "" : outputName(file.name, type)
+                }
+                readOnly
+                data-tool-output=""
+            />
         </div>
     );
 }

@@ -8,6 +8,7 @@ import Sidebar from "../components/Sidebar.astro";
 import themeInit from "../scripts/theme-init.js?raw";
 import { useTranslations } from "../i18n/site";
 import { SHARE_IMAGE } from "../seo";
+import { analyticsSnippet } from "../analytics";
 
 interface Props {
     locale: Locale;
@@ -68,6 +69,7 @@ const shareImage = new URL(SHARE_IMAGE.path(locale), site).href;
         ))}
         <meta name="color-scheme" content="light dark" />
         <script is:inline set:html={themeInit} />
+        <script is:inline set:html={analyticsSnippet()} />
         <Fonts lang={locale} />
     </head>
     <body class="flex min-h-dvh flex-col bg-bg text-text antialiased">
