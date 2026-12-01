@@ -4,6 +4,7 @@ import {
     Button,
     Checkbox,
     CopyButton,
+    ErrorMessage,
     Pane,
     PaneAction,
     PasteButton,
@@ -12,16 +13,42 @@ import {
 } from "@handyweb/core/ui";
 import { buildSrcdoc } from "../html-preview/logic";
 import { strings } from "./i18n";
-import { htmlDocument, markdownToHtml } from "./logic";
+import { toToolError, type ToolError } from "@handyweb/core/runtime";
+import { htmlDocument, htmlToPlainText, markdownToHtml } from "./logic";
 
 export default function MarkdownEditor({ locale }: ToolUiProps) {
     const [markdown, setMarkdown] = useState("");
     const [rtl, setRtl] = useState(locale === "fa");
+    const [pdfBusy, setPdfBusy] = useState(false);
+    const [error, setError] = useState<ToolError | null>(null);
     const t = (key: keyof typeof strings) => strings[key][locale];
     const deferred = useDeferredValue(markdown);
     const html = useMemo(() => markdownToHtml(deferred), [deferred]);
     const style = `<style>body{font-family:system-ui,sans-serif;line-height:1.7;padding:8px 12px;margin:0}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px}pre{background:#f4f4f4;padding:8px;overflow:auto}</style>`;
     const title = /^#\s+(.+)$/m.exec(deferred)?.[1] ?? "document";
+
+    /** Makes a PDF of the text of the preview. The PDF code loads only now. */
+    const downloadPdf = async () => {
+        setPdfBusy(true);
+        setError(null);
+        try {
+            const [{ renderPages }, { buildPdf, pageSetup }] = await Promise.all([
+                import("../../pdf/text-to-pdf/render"),
+                import("../../pdf/text-to-pdf/logic"),
+            ]);
+            const setup = pageSetup("a4", "medium");
+            const pages = await renderPages(htmlToPlainText(html), setup);
+            const output = await buildPdf(pages, setup);
+            downloadBlob(
+                new Blob([output as Uint8Array<ArrayBuffer>], { type: "application/pdf" }),
+                `${title}.pdf`,
+            );
+        } catch (caught) {
+            setError(toToolError(caught));
+        } finally {
+            setPdfBusy(false);
+        }
+    };
 
     return (
         <div className="flex flex-col gap-5">
@@ -86,7 +113,15 @@ export default function MarkdownEditor({ locale }: ToolUiProps) {
                 >
                     {t("downloadMd")}
                 </Button>
+                <Button
+                    onClick={() => void downloadPdf()}
+                    disabled={markdown === "" || pdfBusy}
+                    data-tool-pdf=""
+                >
+                    {pdfBusy ? t("makingPdf") : t("downloadPdf")}
+                </Button>
             </div>
+            {error && <ErrorMessage error={error} locale={locale} />}
             <p className="text-xs text-muted">{t("note")}</p>
             <input type="hidden" value={html} readOnly data-tool-output="" />
         </div>

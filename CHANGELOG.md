@@ -40,6 +40,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 - PDF Signature: draw a signature or upload a picture, place it on a page preview, and put it on one page or all pages. It is a picture, not a digital signature.
 - PDF Flatten: turn form fields and annotations into fixed page content.
 - PDF Image Extractor: the pictures of a PDF as JPEG (unchanged) or PNG, one by one or in a ZIP file.
+- Markdown Editor: a PDF download of the preview text, made with the Text to PDF code.
 - Text to PDF: plain text or a TXT file to A4 or Letter pages, with Persian text shaped by the browser and the direction of each paragraph found automatically.
 - Each tool page links to the GitHub bug form, with the tool, the page, and the release filled in.
 - Security headers from one source (`apps/web/security-headers.json`): an enforced Content-Security-Policy with script and style hashes, HSTS, `Permissions-Policy`, `Referrer-Policy: no-referrer`, and cache rules. The build writes a Cloudflare `_headers` file, nginx snippets, and a CSP meta tag in each page.

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { htmlDocument, markdownToHtml } from "./logic";
+import { htmlDocument, htmlToPlainText, markdownToHtml } from "./logic";
 
 describe("markdownToHtml", () => {
     it("converts headings, lists, emphasis, and Persian text", () => {
@@ -29,5 +29,32 @@ describe("htmlDocument", () => {
         expect(page).toContain('<html dir="rtl" lang="fa">');
         expect(page).toContain("<title>My notes</title>");
         expect(page).toContain("<p>x</p>");
+    });
+});
+
+describe("htmlToPlainText", () => {
+    it("turns blocks into lines and lists into marks", () => {
+        const text = htmlToPlainText(
+            markdownToHtml("# Title\n\nSome **bold** text.\n\n- one\n- two\n\n1. first\n2. second"),
+        );
+        expect(text).toBe("Title\n\nSome bold text.\n\n• one\n• two\n\n1. first\n2. second");
+    });
+
+    it("writes table rows with bars and keeps Persian text", () => {
+        const text = htmlToPlainText(markdownToHtml("| a | ب |\n|---|---|\n| 1 | ۲ |"));
+        expect(text).toContain("a | ب");
+        expect(text).toContain("1 | ۲");
+    });
+
+    it("keeps the lines of a code block and the alt text of an image", () => {
+        const text = htmlToPlainText(
+            markdownToHtml("```\nline 1\n  line 2\n```\n\n![a cat](cat.png)"),
+        );
+        expect(text).toContain("line 1\n  line 2");
+        expect(text).toContain("[a cat]");
+    });
+
+    it("returns nothing for empty input", () => {
+        expect(htmlToPlainText("")).toBe("");
     });
 });

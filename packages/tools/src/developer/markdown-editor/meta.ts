@@ -38,8 +38,8 @@ export const markdownEditorMeta: ToolDefinition = {
     outputKinds: ["text", "file"],
     limits: { maxInputBytes: 2_000_000 },
     limitations: {
-        fa: "Markdown گیت‌هاب (جدول، فهرست کار) پشتیبانی می‌شود، اما فرمول ریاضی و نمودار نه. تصویرهای اینترنتی در پیش‌نمایش بارگیری نمی‌شوند. نوشته ذخیره نمی‌شود: پیش از بستن صفحه آن را دانلود کنید.",
-        en: "GitHub Markdown (tables, task lists) is supported, but not math or diagrams. Internet images do not load in the preview. The text is not saved: download it before you close the page.",
+        fa: "Markdown گیت‌هاب (جدول، فهرست کار) پشتیبانی می‌شود، اما فرمول ریاضی و نمودار نه. تصویرهای اینترنتی در پیش‌نمایش بارگیری نمی‌شوند. PDF فقط متن ساده پیش‌نمایش است (بدون قالب‌بندی) و جستجوپذیر نیست. نوشته ذخیره نمی‌شود: پیش از بستن صفحه آن را دانلود کنید.",
+        en: "GitHub Markdown (tables, task lists) is supported, but not math or diagrams. Internet images do not load in the preview. The PDF holds only the plain text of the preview (no styling), and it is not searchable. The text is not saved: download it before you close the page.",
     },
     guide: {
         steps: [
