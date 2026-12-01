@@ -2241,3 +2241,63 @@ test("the QR tools link to pvnd.io", async ({ page }) => {
     await page.goto("/en/tools/base64/");
     await expect(page.locator("[data-external-link]")).toHaveCount(0);
 });
+
+test.describe("pdf signature", () => {
+    test("draws a signature and places it on every page", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/en/tools/pdf-signature/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "contract.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(3),
+        });
+        const pad = page.locator("[data-tool-pad]");
+        await pad.waitFor();
+        await pad.scrollIntoViewIfNeeded();
+        const padBox = (await pad.boundingBox()) as {
+            x: number;
+            y: number;
+            width: number;
+            height: number;
+        };
+        await page.mouse.move(padBox.x + 40, padBox.y + padBox.height * 0.6);
+        await page.mouse.down();
+        await page.mouse.move(padBox.x + 120, padBox.y + padBox.height * 0.3, { steps: 6 });
+        await page.mouse.move(padBox.x + 200, padBox.y + padBox.height * 0.7, { steps: 6 });
+        await page.mouse.up();
+        await page.locator("[data-tool-use]").click();
+        await expect(page.getByAltText("Chosen signature")).toBeVisible();
+        const surface = page.locator("[data-tool-surface]");
+        await surface.scrollIntoViewIfNeeded();
+        await surface.click({ position: { x: 100, y: 300 } });
+        await expect(page.locator("[data-tool-signature]")).toHaveCount(1);
+        await page.getByText("All pages", { exact: true }).click();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("contract-signed.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const bytes = await readFile((await file.path()) as string);
+        expect((await PDFDocument.load(bytes)).getPageCount()).toBe(3);
+        // The picture is stored once, with its alpha mask, for all three pages.
+        expect(bytes.toString("latin1").match(/\/Subtype\s*\/Image/g)?.length).toBe(2);
+    });
+
+    test("asks for a signature and a place first", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        await page.goto("/fa/tools/pdf-signature/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "a.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(1),
+        });
+        await page.locator("[data-tool-surface]").waitFor();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("نخست یک امضا بکشید یا بارگذاری کنید.");
+    });
+});
