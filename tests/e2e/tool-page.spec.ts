@@ -2411,3 +2411,64 @@ test.describe("pdf annotate", () => {
         await expect(surface.locator("rect")).toHaveCount(0);
     });
 });
+
+test.describe("pdf redact", () => {
+    test("removes the text under a box and keeps the other pages", async ({ page }) => {
+        const { makeTextPdf, pdfHoldsText } = await import("../support/pdf");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        const source = await makeTextPdf(["Patient record 4471", "Public line"]);
+        expect(await pdfHoldsText(source, "Patient record 4471")).toBe(true);
+        await page.goto("/en/tools/pdf-redact/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "record.pdf",
+            mimeType: "application/pdf",
+            buffer: source,
+        });
+        const surface = page.locator("[data-tool-surface]");
+        await surface.waitFor();
+        await expect(page.locator("[data-tool-run]")).toBeDisabled();
+        await surface.evaluate((element) => element.scrollIntoView({ block: "start" }));
+        const box = (await surface.boundingBox()) as {
+            x: number;
+            y: number;
+            width: number;
+            height: number;
+        };
+        await page.mouse.move(box.x + 20, box.y + 150);
+        await page.mouse.down();
+        await page.mouse.move(box.x + box.width - 20, box.y + 260, { steps: 4 });
+        await page.mouse.up();
+        await expect(surface.locator("rect")).toHaveCount(1);
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("record-redacted.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const bytes = await readFile((await file.path()) as string);
+        expect((await PDFDocument.load(bytes)).getPageCount()).toBe(2);
+        expect(await pdfHoldsText(bytes, "Patient record 4471")).toBe(false);
+        expect(await pdfHoldsText(bytes, "Patient")).toBe(false);
+        expect(await pdfHoldsText(bytes, "Public line")).toBe(true);
+        // The redacted page is a picture.
+        expect(bytes.toString("latin1")).toMatch(/\/Subtype\s*\/Image/);
+    });
+
+    test("does not make a box from a click", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        await page.goto("/fa/tools/pdf-redact/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "a.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(2),
+        });
+        const surface = page.locator("[data-tool-surface]");
+        await surface.waitFor();
+        await surface.click({ position: { x: 50, y: 300 } });
+        await expect(surface.locator("rect")).toHaveCount(0);
+        await expect(page.locator("[data-tool-run]")).toBeDisabled();
+    });
+});
