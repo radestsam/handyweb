@@ -21,7 +21,7 @@ export const regexTesterMeta: ToolDefinition = {
     },
     description: {
         fa: "الگوی regex جاوااسکریپت را روی متن امتحان کنید، تطابق‌ها و گروه‌ها را ببینید و توضیح ساده هر بخش الگو را بخوانید. با متن فارسی و \\p{…} هم کار می‌کند.",
-        en: "Test a JavaScript regex on your text, see the matches and groups, and read a plain explanation of each part of the pattern. Works with Persian text and \\p{…} too.",
+        en: "Test a JavaScript regex on your text, see the matches and groups, and read a plain explanation of each part. Works with Persian text and \\p{…}.",
     },
     keywords: {
         fa: ["regex", "عبارت باقاعده", "الگوی جستجو", "تست regex", "ریجکس", "توضیح regex"],

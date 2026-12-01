@@ -3,7 +3,8 @@ import { localePath, type Locale, type ToolDefinition } from "@handyweb/core";
 import Base from "../../../layouts/Base.astro";
 import PrivacyBadge from "../../../components/tool/PrivacyBadge.astro";
 import Unbroken from "../../../components/Unbroken.astro";
-import Ltr from "../../../components/Ltr.astro";
+import NewTabHint from "../../../components/NewTabHint.astro";
+import ExternalCta from "../../../components/tool/ExternalCta.astro";
 import ToolIsland from "../../../components/tool/ToolIsland";
 import { useTranslations } from "../../../i18n/site";
 import { toolIssueUrl, toolSourceUrl } from "../../../release";
@@ -156,14 +157,7 @@ const jsonLd: unknown[] = [
                 </noscript>
             </section>
 
-            {tool.externalLink && (
-                <p class="mt-4 max-w-[60ch] text-sm text-muted" data-external-link>
-                    {tool.externalLink.text[locale]}{" "}
-                    <a href={tool.externalLink.href}>
-                        <Ltr>{tool.externalLink.label}</Ltr>
-                    </a>
-                </p>
-            )}
+            {tool.externalLink && <ExternalCta link={tool.externalLink} locale={locale} />}
 
             {tool.guide && (
                 <section
@@ -241,11 +235,13 @@ const jsonLd: unknown[] = [
             )}
 
             <p class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                <a href={source}>
+                <a href={source} target="_blank" rel="noopener noreferrer">
                     {locale === "fa" ? "کد این ابزار در GitHub" : "Source code of this tool"}
+                    <NewTabHint locale={locale} />
                 </a>
-                <a href={issue} data-tool-issue>
+                <a href={issue} data-tool-issue target="_blank" rel="noopener noreferrer">
                     {locale === "fa" ? "گزارش مشکل در GitHub" : "Report a problem on GitHub"}
+                    <NewTabHint locale={locale} />
                 </a>
             </p>
         </main>

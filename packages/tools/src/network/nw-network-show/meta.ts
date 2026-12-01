@@ -73,9 +73,12 @@ export const nwNetworkShowMeta: ToolDefinition = {
     externalLink: {
         href: "https://nwrk.ir",
         label: "nwrk.ir",
+        icon: "terminal",
+        title: { fa: "تنظیمات شبکه را با nw ببینید", en: "See your network settings with nw" },
         text: {
-            fa: "ابزار nw و مستندات آن از همان سازنده HandyWeb است:",
-            en: "The nw tool and its docs are by the creator of HandyWeb:",
+            fa: "nw network show کارت‌های شبکه، مسیرها، سرورهای DNS و پروکسی را در ترمینال نشان می‌دهد. nw ابزار خط فرمانی از سازنده HandyWeb است.",
+            en: "nw network show lists your adapters, routes, DNS servers, and proxies from the terminal. nw is a command-line tool by the creator of HandyWeb.",
         },
+        action: { fa: "نصب nw", en: "Install nw" },
     },
 };

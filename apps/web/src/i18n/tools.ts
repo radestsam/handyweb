@@ -24,23 +24,29 @@ export function toolStaticPaths() {
 
 /*
  * The tools that the home page shows, in this order. The site has no
- * analytics, so this is a hand-picked list of the tools that people need
- * most often, not a measured ranking. Every id must be a published tool:
- * `featuredTools` throws at build time if one is missing.
+ * analytics, so this is not a measured ranking. It is a hand-picked list of
+ * the kinds of tool that people search for most often on the web: date
+ * conversion, PDF and image work, QR codes, text counting, and calculators.
+ * Review it against Search Console data when that data exists. Every id must
+ * be a published tool: `featuredTools` throws at build time if one is missing.
  */
 export const FEATURED = [
     "jalali-converter",
-    "persian-normalizer",
-    "text-counter",
-    "base64",
-    "json-formatter",
-    "password-generator",
-    "qr-generator",
-    "image-compressor",
-    "image-resize",
     "pdf-merge",
+    "pdf-compress",
+    "image-compressor",
+    "images-to-pdf",
+    "pdf-to-images",
+    "image-resize",
+    "image-converter",
+    "qr-generator",
+    "text-counter",
+    "number-to-words",
+    "percentage-calculator",
+    "password-generator",
+    "json-formatter",
     "unit-converter",
-    "hash",
+    "persian-normalizer",
 ] as const;
 
 export function featuredTools(): ToolDefinition[] {

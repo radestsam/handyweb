@@ -14,7 +14,7 @@ export const unixTimestampMeta: ToolDefinition = {
         en: "Unix Timestamp Converter: Epoch to Date and Back",
     },
     description: {
-        fa: "برچسب زمانی یونیکس را به تاریخ شمسی، میلادی و ISO 8601 برگردانید، یا یک تاریخ شمسی یا میلادی را به برچسب زمانی درآورید. ثانیه و میلی‌ثانیه خودکار شناخته می‌شوند.",
+        fa: "برچسب زمانی یونیکس را به تاریخ شمسی، میلادی و ISO 8601 برگردانید، یا تاریخ را به برچسب زمانی تبدیل کنید. ثانیه و میلی‌ثانیه خودکار شناخته می‌شوند.",
         en: "Convert a Unix timestamp to a Jalali, Gregorian, or ISO 8601 date, or a Jalali or Gregorian date to a timestamp. Seconds and milliseconds are detected for you.",
     },
     keywords: {

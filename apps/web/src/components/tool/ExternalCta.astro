@@ -1,0 +1,200 @@
+---
+/*
+ * A call to action for another product of the HandyWeb creator. It is a link
+ * only: the page loads nothing from the target. The drawing is inline SVG.
+ */
+import type { Locale, ToolDefinition } from "@handyweb/core";
+import Ltr from "../Ltr.astro";
+import NewTabHint from "../NewTabHint.astro";
+
+interface Props {
+    link: NonNullable<ToolDefinition["externalLink"]>;
+    locale: Locale;
+}
+
+const { link, locale } = Astro.props;
+---
+
+<aside class="cta mt-10 mb-6 sm:mt-14 sm:mb-10" data-external-link aria-labelledby="cta-title">
+    <svg class="cta-art" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+        {link.icon === "qr" ? (
+            <>
+                <rect
+                    x="5"
+                    y="5"
+                    width="15"
+                    height="15"
+                    rx="3"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                />
+                <rect
+                    x="28"
+                    y="5"
+                    width="15"
+                    height="15"
+                    rx="3"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                />
+                <rect
+                    x="5"
+                    y="28"
+                    width="15"
+                    height="15"
+                    rx="3"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                />
+                <rect x="10" y="10" width="5" height="5" rx="1" fill="currentColor" />
+                <rect x="33" y="10" width="5" height="5" rx="1" fill="currentColor" />
+                <rect x="10" y="33" width="5" height="5" rx="1" fill="currentColor" />
+                <rect x="28" y="28" width="6" height="6" rx="1.5" fill="currentColor" />
+                <rect x="37" y="37" width="6" height="6" rx="1.5" fill="currentColor" />
+                <rect x="37" y="28" width="6" height="3" rx="1.5" fill="currentColor" />
+            </>
+        ) : (
+            <>
+                <rect
+                    x="4"
+                    y="8"
+                    width="40"
+                    height="32"
+                    rx="6"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                />
+                <path
+                    d="m13 19 7 5-7 5"
+                    stroke="currentColor"
+                    stroke-width="2.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+                <path
+                    d="M25 30h10"
+                    stroke="currentColor"
+                    stroke-width="2.75"
+                    stroke-linecap="round"
+                />
+            </>
+        )}
+    </svg>
+    <div class="cta-body">
+        <h2 id="cta-title" class="cta-title">
+            {link.title[locale]}
+        </h2>
+        <p class="cta-text">{link.text[locale]}</p>
+    </div>
+    <a class="cta-action" href={link.href} target="_blank" rel="noopener noreferrer">
+        <span>
+            {link.action[locale]}
+            <NewTabHint locale={locale} />
+        </span>
+        <Ltr class="cta-host">{link.label}</Ltr>
+        <svg class="cta-go" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+            <path
+                d="M7 17 17 7M9 7h8v8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </svg>
+    </a>
+</aside>
+
+<style>
+    .cta {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        align-items: center;
+        padding: 1.75rem 1.5rem 1.5rem;
+        border: 1px solid var(--hw-brand-200);
+        border-radius: 1.5rem;
+        background:
+            radial-gradient(28rem 12rem at 0% 0%, var(--hw-primary-soft), transparent 70%),
+            var(--hw-surface);
+        box-shadow: inset 0 3px 0 var(--hw-primary);
+    }
+    :global(:root[data-theme="dark"]) .cta {
+        border-color: var(--hw-border);
+        background:
+            radial-gradient(28rem 12rem at 0% 0%, rgb(209 93 78 / 0.16), transparent 70%),
+            var(--hw-surface);
+    }
+    .cta-art {
+        inline-size: 4rem;
+        block-size: 4rem;
+        padding: 0.75rem;
+        border-radius: 1.25rem;
+        color: var(--hw-primary-fg);
+        background: var(--hw-primary);
+    }
+    .cta-title {
+        font-size: var(--text-lg);
+        font-weight: 700;
+        line-height: 1.4;
+    }
+    .cta-text {
+        margin-block-start: 0.5rem;
+        max-inline-size: 52ch;
+        color: var(--hw-text-muted);
+        font-size: var(--text-sm);
+        line-height: 1.8;
+    }
+    .cta-action {
+        grid-column: 1 / -1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-block-size: 3.5rem;
+        padding-inline: 1.75rem;
+        border-radius: 1rem;
+        font-size: var(--text-sm);
+        color: var(--hw-primary-fg);
+        background: var(--hw-primary);
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 0.15s;
+    }
+    .cta-action:hover {
+        background: var(--hw-primary-hover);
+    }
+    .cta-host {
+        padding-inline-start: 0.625rem;
+        border-inline-start: 1px solid rgb(255 255 255 / 0.4);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: 500;
+    }
+    .cta-go {
+        inline-size: 1.125rem;
+        block-size: 1.125rem;
+    }
+    /* The arrow points to the top end of the line, so it mirrors in RTL. */
+    :global([dir="rtl"]) .cta-go {
+        transform: scaleX(-1);
+    }
+    @media (min-width: 48rem) {
+        .cta {
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            padding: 2.5rem 2.5rem 2.25rem;
+        }
+        .cta-action {
+            grid-column: auto;
+        }
+        .cta-art {
+            inline-size: 5.5rem;
+            block-size: 5.5rem;
+            padding: 1.125rem;
+            border-radius: 1.5rem;
+        }
+        .cta-title {
+            font-size: var(--text-xl);
+        }
+    }
+</style>

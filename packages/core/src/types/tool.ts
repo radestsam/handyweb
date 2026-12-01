@@ -88,11 +88,19 @@ export interface ToolDefinition {
         faq: Array<{ question: LocalizedText; answer: LocalizedText }>;
     };
     /**
-     * A link to another product of the same creator, shown under the tool.
-     * `text` comes first, then the link with `label`. Only a link: the page
-     * loads nothing from `href`.
+     * A call to action for another product of the same creator, shown under
+     * the tool. `title` and `text` explain the product, `action` names the
+     * button, and `icon` picks the small drawing. Only a link: the page loads
+     * nothing from `href`.
      */
-    externalLink?: { href: string; label: string; text: LocalizedText };
+    externalLink?: {
+        href: string;
+        label: string;
+        icon: "qr" | "terminal";
+        title: LocalizedText;
+        text: LocalizedText;
+        action: LocalizedText;
+    };
     /** A typical text input. The shared browser tests run the tool with it. */
     example?: string;
 }

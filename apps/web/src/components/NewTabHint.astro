@@ -1,0 +1,13 @@
+---
+/* Tells screen reader users that a link opens in a new tab. Not shown on screen. */
+import type { Locale } from "@handyweb/core";
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = { fa: "(در زبانه جدید باز می‌شود)", en: "(opens in a new tab)" };
+---
+
+<span class="sr-only"> {text[locale]}</span>

@@ -15,7 +15,7 @@ export const cronParserMeta: ToolDefinition = {
     },
     description: {
         fa: "یک عبارت cron را به زبان ساده فارسی یا انگلیسی بخوانید و ده اجرای بعدی آن را با تاریخ شمسی ببینید.",
-        en: "Read a cron expression in plain words and see its next ten run times.",
+        en: "Read a cron expression in plain English and see its next ten run times, with Jalali dates too.",
     },
     keywords: {
         fa: ["کرون", "cron", "زمان‌بندی", "کرون جاب", "crontab"],

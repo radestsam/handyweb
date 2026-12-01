@@ -64,6 +64,7 @@ export const strings = {
         fa: "اسکریپت‌های نصب یک اسکریپت را دانلود و اجرا می‌کنند. پیش از اجرا، آن را بخوانید.",
         en: "The install scripts download a script and run it. Read the script before you run it.",
     },
+    newTab: { fa: "(در زبانه جدید باز می‌شود)", en: "(opens in a new tab)" },
     installLink: { fa: "صفحه نصب nwrk.ir", en: "nwrk.ir install page" },
     note: {
         fa: "این صفحه فقط فرمان را می‌سازد. nw را خودتان روی دستگاه خود اجرا می‌کنید.",

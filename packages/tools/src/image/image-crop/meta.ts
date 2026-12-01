@@ -14,7 +14,7 @@ export const imageCropMeta: ToolDefinition = {
         en: "Image Cropper: Crop Photos to 1:1, 16:9, or 9:16",
     },
     description: {
-        fa: "برش عکس با نسبت آزاد یا ۱:۱، ۴:۳، ۱۶:۹ و ۹:۱۶ (استوری) و دانلود آن.",
+        fa: "برش عکس روی دستگاه خودتان، با نسبت آزاد یا ۱:۱، ۴:۳، ۱۶:۹ و ۹:۱۶ (استوری)، و دانلود آن.",
         en: "Crop part of a photo with a free ratio or 1:1, 4:3, 16:9, or 9:16 (story), and download it.",
     },
     keywords: {

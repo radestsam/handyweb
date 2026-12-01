@@ -46,7 +46,9 @@ test.describe("tool pages", () => {
         await page.goto("/fa/tools/base64/");
         await page.locator("[data-tool-ready]").waitFor();
         const link = page.locator("[data-tool-issue]");
-        await expect(link).toHaveText("گزارش مشکل در GitHub");
+        await expect(link).toContainText("گزارش مشکل در GitHub");
+        await expect(link).toHaveAttribute("target", "_blank");
+        await expect(link).toHaveAttribute("rel", "noopener noreferrer");
         const url = new URL((await link.getAttribute("href")) ?? "");
         expect(`${url.origin}${url.pathname}`).toBe(
             "https://github.com/radestsam/handyweb/issues/new",
@@ -2319,7 +2321,9 @@ test("the QR tools link to pvnd.io", async ({ page }) => {
         await page.goto(path);
         const link = page.locator("[data-external-link] a");
         await expect(link).toHaveAttribute("href", "https://pvnd.io");
-        await expect(link).toHaveText("pvnd.io");
+        await expect(link).toHaveAttribute("target", "_blank");
+        await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+        await expect(link).toContainText("pvnd.io");
     }
     await page.goto("/en/tools/base64/");
     await expect(page.locator("[data-external-link]")).toHaveCount(0);

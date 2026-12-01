@@ -368,8 +368,14 @@ export function NwBuilder({
                     </Ltr>
                     <p>{t("installOther")}</p>
                     <p>{t("installWarning")}</p>
-                    <a href="https://nwrk.ir/docs/install/" className="underline">
+                    <a
+                        href="https://nwrk.ir/docs/install/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline"
+                    >
                         {t("installLink")}
+                        <span className="sr-only"> {t("newTab")}</span>
                     </a>
                 </div>
             </section>

@@ -55,7 +55,9 @@ export function validateRegistry({ categories, tools, loaders }: Registry): stri
         checkText(`${name} description`, tool.description, fail);
         if (tool.limitations) checkText(`${name} limitations`, tool.limitations, fail);
         if (tool.externalLink) {
+            checkText(`${name} externalLink title`, tool.externalLink.title, fail);
             checkText(`${name} externalLink`, tool.externalLink.text, fail);
+            checkText(`${name} externalLink action`, tool.externalLink.action, fail);
             if (!tool.externalLink.href.startsWith("https://"))
                 fail(`${name}: the externalLink href is not an https URL.`);
         }

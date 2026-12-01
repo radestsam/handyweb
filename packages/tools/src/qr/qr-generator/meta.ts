@@ -75,10 +75,16 @@ export const qrGeneratorMeta: ToolDefinition = {
     externalLink: {
         href: "https://pvnd.io",
         label: "pvnd.io",
-        text: {
-            fa: "کد QR پویا با آمار اسکن می‌خواهید؟ این محصول را ببینید که ساخته سازنده HandyWeb است:",
-            en: "Need a dynamic QR code with scan statistics? Try this product by the creator of HandyWeb:",
+        icon: "qr",
+        title: {
+            fa: "کد QR پویا با آمار اسکن بسازید",
+            en: "Make a dynamic QR code with scan stats",
         },
+        text: {
+            fa: "این ابزار کد ایستا می‌سازد. کد پویا در pvnd.io نشان می‌دهد چند نفر آن را اسکن کرده‌اند. ساخته سازنده HandyWeb.",
+            en: "This generator makes static codes. A dynamic code from pvnd.io shows how many people scan it. Made by the creator of HandyWeb.",
+        },
+        action: { fa: "امتحان کنید", en: "Try it" },
     },
     limits: { maxInputBytes: 4_000 },
     limitations: {

@@ -68,10 +68,13 @@ export const nwPathTraceMeta: ToolDefinition = {
     externalLink: {
         href: "https://nwrk.ir",
         label: "nwrk.ir",
+        icon: "terminal",
+        title: { fa: "مسیر شبکه را با nw ردیابی کنید", en: "Trace the network path with nw" },
         text: {
-            fa: "ابزار nw و مستندات آن از همان سازنده HandyWeb است:",
-            en: "The nw tool and its docs are by the creator of HandyWeb:",
+            fa: "nw path trace ردیابی مسیر، ping و بررسی MTU را در ترمینال اجرا می‌کند. nw ابزار خط فرمانی از سازنده HandyWeb است.",
+            en: "nw path trace runs traceroute, ping, and MTU checks from your terminal. nw is a command-line tool by the creator of HandyWeb.",
         },
+        action: { fa: "نصب nw", en: "Install nw" },
     },
     example: "example.com",
 };

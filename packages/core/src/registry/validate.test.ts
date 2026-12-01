@@ -72,7 +72,15 @@ describe("validateRegistry", () => {
 
     it("rejects an external link that is not https", () => {
         const text = { fa: "محصول دیگر", en: "Another product" };
-        const tools = [tool("a", { externalLink: { href: "http://x.example", label: "x", text } })];
+        const externalLink = {
+            href: "http://x.example",
+            label: "x",
+            icon: "qr" as const,
+            title: text,
+            text,
+            action: text,
+        };
+        const tools = [tool("a", { externalLink })];
         expect(validateRegistry({ categories, tools, loaders: { a: noop } })).toEqual([
             'Tool "a": the externalLink href is not an https URL.',
         ]);

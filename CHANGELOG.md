@@ -4,6 +4,21 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+### Added
+
+- A call to action card under the QR tools and the `nw` network tools. Each tool has its own text, and the card links to [pvnd.io](https://pvnd.io) or [nwrk.ir](https://nwrk.ir).
+
+### Changed
+
+- The popular tools on the home page are now 16 tools that people search for most, such as PDF Merge, PDF Compress, Image Compressor, and Images to PDF. Each row has a title and one line in the words of a search, and no category line.
+- Links to other sites open in a new tab: the call to action, the `nw` install link, the GitHub links, and the credit link. Screen readers announce it.
+- SEO: every page has a `robots` meta tag with large preview limits, and the `twitter:title`, `twitter:description`, `og:image:type`, and `application-name` tags. Eleven tool descriptions now fit 70 to 160 characters.
+
+### Fixed
+
+- The DOCX reader has its own chunk and size budget.
+- `cross-spawn` is pinned to a patched version.
+
 ## 1.2.0 - 2026-12-01
 
 ### Added

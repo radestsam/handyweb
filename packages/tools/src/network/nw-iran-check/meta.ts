@@ -82,10 +82,16 @@ export const nwIranCheckMeta: ToolDefinition = {
     externalLink: {
         href: "https://nwrk.ir",
         label: "nwrk.ir",
-        text: {
-            fa: "ابزار nw و مستندات آن از همان سازنده HandyWeb است:",
-            en: "The nw tool and its docs are by the creator of HandyWeb:",
+        icon: "terminal",
+        title: {
+            fa: "بررسی اینترنت ایران را با nw اجرا کنید",
+            en: "Run the Iran internet check with nw",
         },
+        text: {
+            fa: "nw doctor دستگاه، سایت‌های داخلی و سایت‌های خارجی را یک‌جا تست می‌کند. nw ابزار خط فرمانی از سازنده HandyWeb است.",
+            en: "nw doctor tests your device, local sites, and foreign sites in one run. nw is a command-line tool by the creator of HandyWeb.",
+        },
+        action: { fa: "نصب nw", en: "Install nw" },
     },
     example: "1.1.1.1",
 };
