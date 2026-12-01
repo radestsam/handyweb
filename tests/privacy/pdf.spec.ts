@@ -177,3 +177,14 @@ test("docx-to-markdown runs locally and stores nothing", async ({ page, requests
     ]);
     await expectCleanStorage(page, ["secret-salary-review", "Quarterly Report"]);
 });
+
+test("markdown-to-docx runs locally and stores nothing", async ({ page, requests, baseURL }) => {
+    await page.goto("/en/tools/markdown-to-docx/");
+    await page.locator("[data-tool-ready]").waitFor();
+    await page.locator("[data-tool-input]").fill("# Secret merger plan\n\nCode name Falcon.");
+    await page.locator("[data-tool-run]").click();
+    await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+    await page.waitForLoadState("networkidle");
+    expectNoLeak(requests, new URL(baseURL as string).origin, ["Secret merger plan", "Falcon"]);
+    await expectCleanStorage(page, ["Secret merger plan", "Falcon"]);
+});

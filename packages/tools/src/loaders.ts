@@ -90,6 +90,7 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "pdf-metadata": () => import("./pdf/pdf-metadata/ui"),
     "pdf-text": () => import("./pdf/pdf-text/ui"),
     "docx-to-markdown": () => import("./text/docx-to-markdown/ui"),
+    "markdown-to-docx": () => import("./text/markdown-to-docx/ui"),
     "pdf-watermark": () => import("./pdf/pdf-watermark/ui"),
     "pdf-pages": () => import("./pdf/pdf-pages/ui"),
     "pdf-compress": () => import("./pdf/pdf-compress/ui"),

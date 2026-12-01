@@ -6,6 +6,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ### Added
 
+- Markdown to DOCX: headings, lists, tables, links, and code as Word styles, with right-to-left paragraphs for Persian text.
 - DOCX to Markdown: headings, lists, tables, bold and italic text, links, and pictures from the Word styles.
 
 ## 1.1.0 - 2026-11-30
