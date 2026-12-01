@@ -4,6 +4,10 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+### Added
+
+- PDF Watermark and Overlay: a picture or pages of another PDF can go on every page, besides text.
+
 ## 1.1.0 - 2026-11-30
 
 ### Added
