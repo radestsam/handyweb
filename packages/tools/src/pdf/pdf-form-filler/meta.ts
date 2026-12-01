@@ -6,7 +6,7 @@ export const pdfFormFillerMeta: ToolDefinition = {
     aliases: ["fill-pdf-form", "pdf-form-fill", "fillable-pdf"],
     category: "pdf",
     alsoIn: [],
-    related: ["pdf-page-numbers", "pdf-metadata", "pdf-merge"],
+    related: ["pdf-metadata", "pdf-merge", "pdf-pages"],
     tags: ["pdf", "form", "fill", "acroform"],
     title: { fa: "پر کردن فرم PDF", en: "PDF Form Filler" },
     seoTitle: {
