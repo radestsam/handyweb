@@ -24,6 +24,7 @@
         "js-beautify": "2.0.3",
         "jsqr": "1.4.0",
         "libarchive.js": "2.0.2",
+        "mammoth": "1.13.0",
         "marked": "18.2.1",
         "pdfjs-dist": "6.5.438",
         "sql-formatter": "15.9.0",

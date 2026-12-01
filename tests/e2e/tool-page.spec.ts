@@ -2945,3 +2945,37 @@ test.describe("cbz to pdf", () => {
         await expect(page.getByRole("alert")).toContainText("No pictures were found");
     });
 });
+
+test.describe("docx to markdown", () => {
+    test("turns a Word file into Markdown and downloads it", async ({ page }) => {
+        const { makeDocx } =
+            await import("../../packages/tools/src/text/docx-to-markdown/test-docx");
+        await page.goto("/en/tools/docx-to-markdown/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "report.docx",
+            mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            buffer: Buffer.from(makeDocx()),
+        });
+        const output = page.locator("[data-tool-output]");
+        await expect(output).toHaveValue(/^# Quarterly Report/);
+        await expect(output).toHaveValue(/\*\*bold\*\*/);
+        await expect(output).toHaveValue(/\| Name \| Value \|/);
+        await expect(output).toHaveValue(/## گزارش فصل/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download Markdown" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("report.md");
+    });
+
+    test("explains a file that is not a DOCX", async ({ page }) => {
+        await page.goto("/fa/tools/docx-to-markdown/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "old.docx",
+            mimeType: "application/octet-stream",
+            buffer: Buffer.from("this is not a zip file at all"),
+        });
+        await expect(page.getByRole("alert")).toContainText("DOCX");
+    });
+});

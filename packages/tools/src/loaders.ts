@@ -100,6 +100,7 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "pdf-images": () => import("./pdf/pdf-images/ui"),
     "text-to-pdf": () => import("./pdf/text-to-pdf/ui"),
     "cbz-to-pdf": () => import("./pdf/cbz-to-pdf/ui"),
+    "docx-to-markdown": () => import("./text/docx-to-markdown/ui"),
     "pdf-watermark": () => import("./pdf/pdf-watermark/ui"),
     "pdf-pages": () => import("./pdf/pdf-pages/ui"),
     "pdf-compress": () => import("./pdf/pdf-compress/ui"),

@@ -94,6 +94,7 @@ import { pdfFlattenMeta } from "./pdf/pdf-flatten/meta";
 import { pdfImagesMeta } from "./pdf/pdf-images/meta";
 import { textToPdfMeta } from "./pdf/text-to-pdf/meta";
 import { cbzToPdfMeta } from "./pdf/cbz-to-pdf/meta";
+import { docxToMarkdownMeta } from "./text/docx-to-markdown/meta";
 import { pdfWatermarkMeta } from "./pdf/pdf-watermark/meta";
 import { pdfPagesMeta } from "./pdf/pdf-pages/meta";
 import { pdfCompressMeta } from "./pdf/pdf-compress/meta";
@@ -268,6 +269,7 @@ export const catalog: readonly ToolDefinition[] = [
     pdfImagesMeta,
     textToPdfMeta,
     cbzToPdfMeta,
+    docxToMarkdownMeta,
     pdfWatermarkMeta,
     pdfPagesMeta,
     pdfCompressMeta,
