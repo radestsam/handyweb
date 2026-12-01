@@ -89,6 +89,7 @@ import { pdfAnnotateMeta } from "./pdf/pdf-annotate/meta";
 import { pdfRedactMeta } from "./pdf/pdf-redact/meta";
 import { pdfCompareMeta } from "./pdf/pdf-compare/meta";
 import { pdfSignatureMeta } from "./pdf/pdf-signature/meta";
+import { pdfCropMeta } from "./pdf/pdf-crop/meta";
 import { pdfWatermarkMeta } from "./pdf/pdf-watermark/meta";
 import { pdfPagesMeta } from "./pdf/pdf-pages/meta";
 import { pdfCompressMeta } from "./pdf/pdf-compress/meta";
@@ -258,6 +259,7 @@ export const catalog: readonly ToolDefinition[] = [
     pdfRedactMeta,
     pdfCompareMeta,
     pdfSignatureMeta,
+    pdfCropMeta,
     pdfWatermarkMeta,
     pdfPagesMeta,
     pdfCompressMeta,
