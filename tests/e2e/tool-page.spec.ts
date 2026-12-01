@@ -2241,3 +2241,43 @@ test("the QR tools link to pvnd.io", async ({ page }) => {
     await page.goto("/en/tools/base64/");
     await expect(page.locator("[data-external-link]")).toHaveCount(0);
 });
+
+test.describe("text to pdf", () => {
+    test("makes a PDF from Persian and English text", async ({ page }) => {
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/fa/tools/text-to-pdf/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page
+            .locator("[data-tool-text]")
+            .fill("سلام دنیا\n\nHello world\n" + "خط تکراری ".repeat(400));
+        await page.getByText("Letter", { exact: true }).click();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "دانلود" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("text.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const document = await PDFDocument.load(await readFile((await file.path()) as string));
+        expect(document.getPageCount()).toBeGreaterThanOrEqual(1);
+        expect(document.getPage(0).getSize()).toEqual({ width: 612, height: 792 });
+    });
+
+    test("reads a TXT file and asks for text first", async ({ page }) => {
+        await page.goto("/en/tools/text-to-pdf/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("Write some text");
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "notes.txt",
+            mimeType: "text/plain",
+            buffer: Buffer.from("line one\nline two"),
+        });
+        await expect(page.locator("[data-tool-text]")).toHaveValue("line one\nline two");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download" }).click();
+        expect((await download).suggestedFilename()).toBe("notes.pdf");
+    });
+});
