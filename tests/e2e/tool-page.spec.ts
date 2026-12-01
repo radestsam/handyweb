@@ -2301,3 +2301,57 @@ test.describe("pdf signature", () => {
         await expect(page.getByRole("alert")).toContainText("نخست یک امضا بکشید یا بارگذاری کنید.");
     });
 });
+
+test.describe("pdf crop", () => {
+    test("crops all pages by typed margins", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/en/tools/pdf-crop/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "scan.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(2),
+        });
+        await page.locator("[data-tool-surface]").waitFor();
+        await page.locator('[data-tool-margin="left"]').fill("10");
+        await page.locator('[data-tool-margin="top"]').fill("20");
+        await page.locator("[data-tool-run]").click();
+        await expect(page.locator("[data-tool-output]")).toHaveValue(/^\d+$/);
+        const download = page.waitForEvent("download");
+        await page.getByRole("button", { name: "Download" }).click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("scan-cropped.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const document = await PDFDocument.load(await readFile((await file.path()) as string));
+        const first = document.getPage(0).getCropBox();
+        expect([first.x, first.y, first.width, first.height]).toEqual([10, 0, 90, 160]);
+        const second = document.getPage(1).getCropBox();
+        expect(second.x).toBeCloseTo(10.1);
+        expect(second.height).toBeCloseTo(160);
+    });
+
+    test("fills the margins from a drag and asks for a margin first", async ({ page }) => {
+        const { makePdf } = await import("../support/pdf");
+        await page.goto("/fa/tools/pdf-crop/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator('input[type="file"]').setInputFiles({
+            name: "a.pdf",
+            mimeType: "application/pdf",
+            buffer: await makePdf(1),
+        });
+        const surface = page.locator("[data-tool-surface]");
+        await surface.waitFor();
+        await page.locator("[data-tool-run]").click();
+        await expect(page.getByRole("alert")).toContainText("دست‌کم یک حاشیه");
+        await surface.evaluate((element) => element.scrollIntoView({ block: "start" }));
+        const box = (await surface.boundingBox()) as { x: number; y: number; width: number };
+        await page.mouse.move(box.x + box.width * 0.2, box.y + 200);
+        await page.mouse.down();
+        await page.mouse.move(box.x + box.width * 0.9, box.y + 300, { steps: 4 });
+        await page.mouse.up();
+        await expect(page.locator('[data-tool-margin="left"]')).not.toHaveValue("0");
+        await expect(page.locator('[data-tool-margin="right"]')).not.toHaveValue("0");
+        await expect(page.locator("[data-tool-keep]")).toHaveCount(1);
+    });
+});
