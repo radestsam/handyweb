@@ -8,6 +8,7 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ### Added
 
+- Markdown Editor: a PDF download of the preview text, made with the Text to PDF code.
 - Text to PDF: plain text or a TXT file to A4 or Letter pages, with Persian text shaped by the browser and the direction of each paragraph found automatically.
 - Each tool page links to the GitHub bug form, with the tool, the page, and the release filled in.
 - Security headers from one source (`apps/web/security-headers.json`): an enforced Content-Security-Policy with script and style hashes, HSTS, `Permissions-Policy`, `Referrer-Policy: no-referrer`, and cache rules. The build writes a Cloudflare `_headers` file, nginx snippets, and a CSP meta tag in each page.

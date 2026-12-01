@@ -2281,3 +2281,19 @@ test.describe("text to pdf", () => {
         expect((await download).suggestedFilename()).toBe("notes.pdf");
     });
 });
+
+test.describe("markdown to pdf", () => {
+    test("downloads a PDF of the preview text", async ({ page }) => {
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        await page.goto("/fa/tools/markdown-editor/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-input]").fill("# Report\n\nسلام دنیا\n\n- one\n- two");
+        const download = page.waitForEvent("download");
+        await page.locator("[data-tool-pdf]").click();
+        const file = await download;
+        expect(file.suggestedFilename()).toBe("Report.pdf");
+        const { readFile } = await import("node:fs/promises");
+        const document = await PDFDocument.load(await readFile((await file.path()) as string));
+        expect(document.getPageCount()).toBe(1);
+    });
+});
