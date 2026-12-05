@@ -172,6 +172,7 @@ import { nwIranCheckMeta } from "./network/nw-iran-check/meta";
 import { nwPathTraceMeta } from "./network/nw-path-trace/meta";
 import { nwInterferenceCheckMeta } from "./network/nw-interference-check/meta";
 import { nwNetworkShowMeta } from "./network/nw-network-show/meta";
+import { keywordDensityAnalyzerMeta } from "./text/keyword-density-analyzer/meta";
 import { headingAnalyzerMeta } from "./developer/heading-analyzer/meta";
 import { xmlSitemapGeneratorMeta } from "./developer/xml-sitemap-generator/meta";
 import { utmLinkBuilderMeta } from "./developer/utm-link-builder/meta";
@@ -356,6 +357,7 @@ export const catalog: readonly ToolDefinition[] = [
     pivotTableMeta,
     jsonTomlMeta,
     imageCollageMeta,
+    keywordDensityAnalyzerMeta,
     headingAnalyzerMeta,
     xmlSitemapGeneratorMeta,
     utmLinkBuilderMeta,
