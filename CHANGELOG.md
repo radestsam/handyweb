@@ -4,6 +4,12 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+## 1.3.1 - 2026-12-05
+
+### Changed
+
+- Updated `marked` to 18.3.0, `sql-formatter` to 15.10.0, and the dev tools `@axe-core/playwright`, `@types/node`, `@types/react`, `eslint-plugin-astro`, `typescript-eslint`, and `vitest`.
+
 ## 1.3.0 - 2026-12-05
 
 ### Added
