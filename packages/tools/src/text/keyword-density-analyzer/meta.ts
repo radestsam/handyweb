@@ -15,12 +15,20 @@ export const keywordDensityAnalyzerMeta: ToolDefinition = {
     },
     description: {
         fa: "متن را بچسبانید و تعداد و درصد تراکم کلمه‌ها و عبارت‌های دو و سه کلمه‌ای را ببینید. متن فارسی (نیم‌فاصله، ی و ک عربی) درست خوانده می‌شود.",
-        en: "Paste a text to see the count and the density of its words and of its two and three word phrases. Persian text is read correctly, including half-spaces and Arabic yeh and kaf.",
+        en: "Paste text to see how often each word and each two or three word phrase appears, with the density in percent. Persian half-spaces and Arabic letters are handled.",
     },
     keywords: {
-        fa: ["تراکم کلمات کلیدی", "شمارش تکرار کلمات", "تحلیل کلمه کلیدی", "تکرار کلمه در متن"],
+        fa: [
+            "تراکم کلمات کلیدی",
+            "چگالی کلمه کلیدی",
+            "محاسبه تراکم کلمه کلیدی",
+            "شمارش تکرار کلمات",
+            "تکرار کلمه در متن",
+        ],
         en: [
             "keyword density analyzer",
+            "keyword density calculator",
+            "seo keyword density",
             "keyword density checker",
             "word frequency counter",
             "phrase frequency",
