@@ -155,6 +155,7 @@ import { licensePickerMeta } from "./developer/license-picker/meta";
 import { dockerfileGeneratorMeta } from "./developer/dockerfile-generator/meta";
 import { nginxConfigGeneratorMeta } from "./developer/nginx-config-generator/meta";
 import { pwaManifestGeneratorMeta } from "./developer/pwa-manifest-generator/meta";
+import { metaTagGeneratorMeta } from "./developer/meta-tag-generator/meta";
 import { htmlTableGeneratorMeta } from "./developer/html-table-generator/meta";
 import { iframeGeneratorMeta } from "./developer/iframe-generator/meta";
 import { codeScreenshotMeta } from "./developer/code-screenshot/meta";
@@ -349,4 +350,5 @@ export const catalog: readonly ToolDefinition[] = [
     pivotTableMeta,
     jsonTomlMeta,
     imageCollageMeta,
+    metaTagGeneratorMeta,
 ];
