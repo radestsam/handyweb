@@ -612,6 +612,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | Email, URL, and Phone Extractor     | Text                     | `packages/tools/src/text/text-extractor`                | None                                                                                                                                   |
 | Subtitle Converter (SRT and VTT)    | Text                     | `packages/tools/src/text/subtitle-converter`            | None                                                                                                                                   |
 | JSON String Escaper and Unescaper   | Developer                | `packages/tools/src/developer/json-string`              | None                                                                                                                                   |
+| Keyword Density Analyzer            | Text                     | `packages/tools/src/text/keyword-density-analyzer`      | None                                                                                                                                   |
 
 ## Add a Tool
 
