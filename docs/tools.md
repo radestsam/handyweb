@@ -612,6 +612,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | Email, URL, and Phone Extractor     | Text                     | `packages/tools/src/text/text-extractor`                | None                                                                                                                                   |
 | Subtitle Converter (SRT and VTT)    | Text                     | `packages/tools/src/text/subtitle-converter`            | None                                                                                                                                   |
 | JSON String Escaper and Unescaper   | Developer                | `packages/tools/src/developer/json-string`              | None                                                                                                                                   |
+| SQLite Viewer                       | Developer                | `packages/tools/src/developer/sqlite-viewer`            | `sql.js` (SQLite as WebAssembly; a worker and one WebAssembly file; loads only when a file is opened)                                  |
 
 ## Add a Tool
 
