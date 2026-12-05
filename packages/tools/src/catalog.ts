@@ -172,6 +172,7 @@ import { nwIranCheckMeta } from "./network/nw-iran-check/meta";
 import { nwPathTraceMeta } from "./network/nw-path-trace/meta";
 import { nwInterferenceCheckMeta } from "./network/nw-interference-check/meta";
 import { nwNetworkShowMeta } from "./network/nw-network-show/meta";
+import { sqliteViewerMeta } from "./developer/sqlite-viewer/meta";
 import { csvXlsxMeta } from "./developer/csv-xlsx/meta";
 import { ogImageGeneratorMeta } from "./developer/og-image-generator/meta";
 import { ogPreviewGeneratorMeta } from "./developer/og-preview-generator/meta";
@@ -361,6 +362,7 @@ export const catalog: readonly ToolDefinition[] = [
     pivotTableMeta,
     jsonTomlMeta,
     imageCollageMeta,
+    sqliteViewerMeta,
     csvXlsxMeta,
     ogImageGeneratorMeta,
     ogPreviewGeneratorMeta,

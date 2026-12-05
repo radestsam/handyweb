@@ -4,5 +4,5 @@
         "types": ["node"],
         "jsx": "react-jsx"
     },
-    "include": ["*.ts", "tests/**/*.ts"]
+    "include": ["*.ts", "tests/**/*.ts", "packages/tools/src/developer/sqlite-viewer/sql-js.d.ts"]
 }

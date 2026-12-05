@@ -48,7 +48,7 @@ The HTML Previewer and the Markdown Editor show their result in a `srcdoc` frame
 | `Permissions-Policy`        | `camera=(self)` for the QR code reader; microphone, geolocation, payment, and USB off                                                |
 | `Cache-Control`             | `/_astro/*`: one year, `immutable` (the file names have a content hash). `/sw.js`: `no-cache`, so browsers find a new build quickly. |
 
-`hash-wasm` keeps its WebAssembly in the JavaScript. The CBR reader (`libarchive.js`) is the only tool that emits a `.wasm` file (`/_astro/libarchive-*.wasm`, about 1 MB). The host must send it as `application/wasm`. The worker and the file come from the same origin, so `worker-src 'self'` and `'wasm-unsafe-eval'` cover them.
+`hash-wasm` keeps its WebAssembly in the JavaScript. Two tools emit a `.wasm` file: the CBR reader (`libarchive.js`, `/_astro/libarchive-*.wasm`, about 1 MB) and the SQLite Viewer (`sql.js`, `/_astro/sql-wasm-browser-*.wasm`, about 690 KB). The host must send each as `application/wasm`. The worker and the file come from the same origin, so `worker-src 'self'` and `'wasm-unsafe-eval'` cover them.
 
 ## Tests
 
