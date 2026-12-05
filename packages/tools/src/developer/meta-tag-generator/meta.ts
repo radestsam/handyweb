@@ -20,12 +20,21 @@ export const metaTagGeneratorMeta: ToolDefinition = {
     },
     description: {
         fa: "عنوان، توضیح، canonical، robots و برچسب‌های Open Graph و Twitter Card را بنویسید و کد HTML آماده را بگیرید. طول عنوان و توضیح هم بررسی می‌شود.",
-        en: "Write the title, description, canonical link, robots, Open Graph, and Twitter Card values, and copy the ready HTML. The lengths of the title and the description are checked.",
+        en: "Write your page title, description, canonical link, robots, Open Graph, and Twitter Card tags, then copy the HTML. Title and description lengths are checked.",
     },
     keywords: {
-        fa: ["ساخت متاتگ", "متاتگ سئو", "تگ open graph", "twitter card"],
+        fa: [
+            "ساخت متاتگ",
+            "متاتگ سئو",
+            "تولید متا تگ",
+            "متا تگ ساز",
+            "تگ open graph",
+            "twitter card",
+        ],
         en: [
             "meta tag generator",
+            "meta tags generator",
+            "html meta tags",
             "seo meta tags",
             "open graph generator",
             "twitter card generator",
