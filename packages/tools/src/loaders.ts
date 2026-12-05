@@ -178,4 +178,9 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "json-toml": () => import("./developer/json-toml/ui"),
     "image-collage": () => import("./image/image-collage/ui"),
     "xml-sitemap-generator": () => import("./developer/xml-sitemap-generator/ui"),
+    "utm-link-builder": () => import("./developer/utm-link-builder/ui"),
+    "schema-markup-generator": () => import("./developer/schema-markup-generator/ui"),
+    "robots-txt-validator": () => import("./developer/robots-txt-validator/ui"),
+    "robots-txt-generator": () => import("./developer/robots-txt-generator/ui"),
+    "meta-tag-generator": () => import("./developer/meta-tag-generator/ui"),
 };
