@@ -177,6 +177,7 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "pivot-table": () => import("./developer/pivot-table/ui"),
     "json-toml": () => import("./developer/json-toml/ui"),
     "image-collage": () => import("./image/image-collage/ui"),
+    "meta-description-preview": () => import("./developer/meta-description-preview/ui"),
     "keyword-density-analyzer": () => import("./text/keyword-density-analyzer/ui"),
     "heading-analyzer": () => import("./developer/heading-analyzer/ui"),
     "xml-sitemap-generator": () => import("./developer/xml-sitemap-generator/ui"),
