@@ -4,6 +4,24 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+## 1.3.0 - 2026-12-05
+
+### Added
+
+- SEO tools: Meta Tag Generator, Robots.txt Generator, Robots.txt Validator, Schema Markup Generator, UTM Link Builder, XML Sitemap Generator, Heading Checker, Keyword Density Analyzer, Meta Description Preview, Open Graph Preview, and OG Image Generator.
+- CSV to Excel and Excel to CSV: convert in both directions with Persian text, dates, and leading zeros kept. It needs no new package.
+- SQLite Viewer: open a `.db` or `.sqlite` file, browse the tables, run a `SELECT` query, and export the result as CSV. The file stays on your device. It uses `sql.js` 1.17.0 in a worker, and the Stop button ends a long query.
+
+### Changed
+
+- Titles, descriptions, and keywords of the new tools use the phrases that people search for, in Persian and English.
+
+### Fixed
+
+- DOMPurify is 3.5.1, which fixes the `SAFE_FOR_TEMPLATES` bypass.
+- `minimatch` is 11.0.10.
+- The deploy job turns off the package cache of `actions/setup-node`.
+
 ## 1.2.1 - 2026-12-01
 
 ### Added
