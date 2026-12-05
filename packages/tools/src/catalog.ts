@@ -155,6 +155,7 @@ import { licensePickerMeta } from "./developer/license-picker/meta";
 import { dockerfileGeneratorMeta } from "./developer/dockerfile-generator/meta";
 import { nginxConfigGeneratorMeta } from "./developer/nginx-config-generator/meta";
 import { pwaManifestGeneratorMeta } from "./developer/pwa-manifest-generator/meta";
+import { metaTagGeneratorMeta } from "./developer/meta-tag-generator/meta";
 import { htmlTableGeneratorMeta } from "./developer/html-table-generator/meta";
 import { iframeGeneratorMeta } from "./developer/iframe-generator/meta";
 import { codeScreenshotMeta } from "./developer/code-screenshot/meta";
@@ -172,6 +173,12 @@ import { nwPathTraceMeta } from "./network/nw-path-trace/meta";
 import { nwInterferenceCheckMeta } from "./network/nw-interference-check/meta";
 import { nwNetworkShowMeta } from "./network/nw-network-show/meta";
 import { keywordDensityAnalyzerMeta } from "./text/keyword-density-analyzer/meta";
+import { headingAnalyzerMeta } from "./developer/heading-analyzer/meta";
+import { xmlSitemapGeneratorMeta } from "./developer/xml-sitemap-generator/meta";
+import { utmLinkBuilderMeta } from "./developer/utm-link-builder/meta";
+import { schemaMarkupGeneratorMeta } from "./developer/schema-markup-generator/meta";
+import { robotsTxtValidatorMeta } from "./developer/robots-txt-validator/meta";
+import { robotsTxtGeneratorMeta } from "./developer/robots-txt-generator/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -351,4 +358,11 @@ export const catalog: readonly ToolDefinition[] = [
     jsonTomlMeta,
     imageCollageMeta,
     keywordDensityAnalyzerMeta,
+    headingAnalyzerMeta,
+    xmlSitemapGeneratorMeta,
+    utmLinkBuilderMeta,
+    schemaMarkupGeneratorMeta,
+    robotsTxtValidatorMeta,
+    robotsTxtGeneratorMeta,
+    metaTagGeneratorMeta,
 ];
