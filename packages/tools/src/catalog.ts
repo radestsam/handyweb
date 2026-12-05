@@ -171,6 +171,7 @@ import { nwIranCheckMeta } from "./network/nw-iran-check/meta";
 import { nwPathTraceMeta } from "./network/nw-path-trace/meta";
 import { nwInterferenceCheckMeta } from "./network/nw-interference-check/meta";
 import { nwNetworkShowMeta } from "./network/nw-network-show/meta";
+import { schemaMarkupGeneratorMeta } from "./developer/schema-markup-generator/meta";
 
 /*
  * The metadata of every tool. Import only meta.ts files here: this module is
@@ -349,4 +350,5 @@ export const catalog: readonly ToolDefinition[] = [
     pivotTableMeta,
     jsonTomlMeta,
     imageCollageMeta,
+    schemaMarkupGeneratorMeta,
 ];
