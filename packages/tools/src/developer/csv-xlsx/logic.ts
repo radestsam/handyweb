@@ -1,11 +1,11 @@
-import { strToU8, zipSync } from "fflate";
 import { ToolFailure } from "@handyweb/core/runtime";
-import { extractItem, listZip } from "../../encoding/zip-tool/logic";
+import { createZip, extractItem, listZip } from "../../encoding/zip-tool/logic";
 import { MAX_CELLS, readTable, writeTable, type Delimiter, type Table } from "../csv-editor/logic";
 
 /*
  * CSV to XLSX and XLSX to CSV without a spreadsheet library. The writer makes
- * a one-sheet workbook of plain values. The reader takes the values of the
+ * a one-sheet workbook of plain values. It deflates the parts with the
+ * compression streams of the browser, so it needs no compression package. The reader takes the values of the
  * cells, and the cached result of a formula. It does not calculate formulas,
  * and it ignores styles, charts, pictures, and merged cells. A cell with a
  * date format becomes an ISO date. The reader opens the file with the checked
@@ -111,7 +111,7 @@ export function isPlainNumber(value: string): boolean {
     );
 }
 
-export function buildXlsx(rows: Table, options: ToXlsxOptions): XlsxOutput {
+export async function buildXlsx(rows: Table, options: ToXlsxOptions): Promise<XlsxOutput> {
     const columns = rows.reduce((max, row) => Math.max(max, row.length), 0);
     if (rows.length > MAX_ROWS || columns > MAX_COLUMNS)
         throw new ToolFailure(
@@ -153,6 +153,8 @@ export function buildXlsx(rows: Table, options: ToXlsxOptions): XlsxOutput {
         "</sheetView>";
     const sheet = `${XML_HEADER}<worksheet xmlns="${NS}"><sheetViews>${view}</sheetViews><sheetData>${lines.join("")}</sheetData></worksheet>`;
     const name = escapeXml(cleanSheetName(options.sheetName));
+    const encoder = new TextEncoder();
+    const strToU8 = (text: string) => encoder.encode(text);
     const files: Record<string, Uint8Array> = {
         "[Content_Types].xml": strToU8(
             `${XML_HEADER}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
@@ -171,13 +173,19 @@ export function buildXlsx(rows: Table, options: ToXlsxOptions): XlsxOutput {
         ),
         "xl/worksheets/sheet1.xml": strToU8(sheet),
     };
-    return { bytes: zipSync(files, { level: 6 }), rows: rows.length, columns, truncated };
+    // A fixed date keeps the output the same for the same input.
+    const modified = new Date(2026, 0, 1);
+    const bytes = await createZip(
+        Object.entries(files).map(([name, data]) => ({ name, data, modified })),
+        true,
+    );
+    return { bytes, rows: rows.length, columns, truncated };
 }
 
-export function csvToXlsx(input: ToXlsxInput): XlsxOutput {
+export async function csvToXlsx(input: ToXlsxInput): Promise<XlsxOutput> {
     const { rows } = readTable({ text: input.text, delimiter: input.delimiter });
     if (rows.length === 0) throw invalid("جدول خالی است.", "The table is empty.", "empty");
-    return buildXlsx(rows, input);
+    return await buildXlsx(rows, input);
 }
 
 // ---- reader ----

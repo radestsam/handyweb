@@ -11,7 +11,7 @@ export type WorkerOutput =
 exposeWorker<WorkerInput, WorkerOutput>(
     async (message) =>
         message.op === "to-xlsx"
-            ? { op: "to-xlsx", output: csvToXlsx(message.input) }
+            ? { op: "to-xlsx", output: await csvToXlsx(message.input) }
             : { op: "from-xlsx", workbook: await readWorkbook(message.bytes) },
     {
         transferResult: (value) => (value.op === "to-xlsx" ? [value.output.bytes.buffer] : []),

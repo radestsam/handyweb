@@ -19,7 +19,7 @@ import type { WorkerInput, WorkerOutput } from "./worker";
 type Mode = "to-xlsx" | "to-csv";
 type DelimiterChoice = "auto" | "," | ";" | "\t";
 
-/** A CSV text larger than this is converted in a worker. */
+/** A CSV text larger than this is converted in a worker. A smaller one is converted here. */
 const WORKER_THRESHOLD = 1_000_000;
 /** A CSV result larger than this is not put in the text box. */
 const SHOW_LIMIT = 1_000_000;
@@ -48,7 +48,7 @@ export default function CsvXlsx({ locale }: ToolUiProps) {
     const [detectNumbers, setDetectNumbers] = useState(true);
     const [header, setHeader] = useState(true);
     const [rightToLeft, setRightToLeft] = useState(locale === "fa");
-    const [asyncXlsx, setAsyncXlsx] = useState<ToolResult<XlsxOutput> | null>(null);
+    const [xlsx, setXlsx] = useState<ToolResult<XlsxOutput> | null>(null);
     const [busy, setBusy] = useState(false);
 
     // XLSX to CSV
@@ -64,39 +64,40 @@ export default function CsvXlsx({ locale }: ToolUiProps) {
         () => ({ text, delimiter, sheetName, detectNumbers, header, rightToLeft }),
         [text, delimiter, sheetName, detectNumbers, header, rightToLeft],
     );
-    const syncXlsx = useMemo((): ToolResult<XlsxOutput> | null => {
-        if (mode !== "to-xlsx" || text.trim() === "" || large) return null;
-        try {
-            return { ok: true, value: csvToXlsx(input) };
-        } catch (error) {
-            return { ok: false, error: toToolError(error) };
-        }
-    }, [mode, text, large, input]);
 
     useEffect(() => {
-        if (mode !== "to-xlsx" || !large) return;
+        if (mode !== "to-xlsx" || text.trim() === "") return;
         const controller = new AbortController();
         void (async () => {
             setBusy(true);
-            const result = await runInWorker<WorkerInput, WorkerOutput>(
-                createWorker,
-                { op: "to-xlsx", input },
-                { signal: controller.signal, timeoutMs: 120_000 },
-            );
+            let result: ToolResult<XlsxOutput>;
+            if (large) {
+                const run = await runInWorker<WorkerInput, WorkerOutput>(
+                    createWorker,
+                    { op: "to-xlsx", input },
+                    { signal: controller.signal, timeoutMs: 120_000 },
+                );
+                result = !run.ok
+                    ? run
+                    : run.value.op === "to-xlsx"
+                      ? { ok: true, value: run.value.output }
+                      : { ok: false, error: toToolError(new Error("worker")) };
+            } else {
+                try {
+                    result = { ok: true, value: await csvToXlsx(input) };
+                } catch (error) {
+                    result = { ok: false, error: toToolError(error) };
+                }
+            }
             if (controller.signal.aborted) return;
-            setAsyncXlsx(
-                result.ok && result.value.op === "to-xlsx"
-                    ? { ok: true, value: result.value.output }
-                    : result.ok
-                      ? null
-                      : result,
-            );
+            setXlsx(result);
             setBusy(false);
         })();
         return () => controller.abort();
-    }, [mode, large, input]);
+    }, [mode, text, large, input]);
 
-    const xlsx = large ? (busy ? null : asyncXlsx) : syncXlsx;
+    // An empty text shows no result, even when an older result is still stored.
+    const shownXlsx = text.trim() === "" ? null : xlsx;
 
     const readCsvFile = async (file: File) => {
         setFileName(baseName(file.name));
@@ -133,12 +134,12 @@ export default function CsvXlsx({ locale }: ToolUiProps) {
     );
 
     const summary =
-        xlsx?.ok === true
+        shownXlsx?.ok === true
             ? [
-                  `${number.format(xlsx.value.rows)} ${t("rows")} × ${number.format(xlsx.value.columns)} ${t("columns")}`,
-                  `${number.format(Math.round(xlsx.value.bytes.length / 102.4) / 10)} KB`,
-                  xlsx.value.truncated > 0
-                      ? `${number.format(xlsx.value.truncated)} ${t("cutCells")}`
+                  `${number.format(shownXlsx.value.rows)} ${t("rows")} × ${number.format(shownXlsx.value.columns)} ${t("columns")}`,
+                  `${number.format(Math.round(shownXlsx.value.bytes.length / 102.4) / 10)} KB`,
+                  shownXlsx.value.truncated > 0
+                      ? `${number.format(shownXlsx.value.truncated)} ${t("cutCells")}`
                       : "",
               ]
                   .filter(Boolean)
@@ -146,8 +147,8 @@ export default function CsvXlsx({ locale }: ToolUiProps) {
             : "";
     const error: ToolError | null =
         mode === "to-xlsx"
-            ? xlsx && !xlsx.ok
-                ? xlsx.error
+            ? shownXlsx && !shownXlsx.ok
+                ? shownXlsx.error
                 : null
             : book && !book.ok
               ? book.error
@@ -243,11 +244,11 @@ export default function CsvXlsx({ locale }: ToolUiProps) {
                     <div className="flex justify-end">
                         <Button
                             variant="primary"
-                            disabled={!xlsx?.ok}
+                            disabled={!shownXlsx?.ok}
                             onClick={() =>
-                                xlsx?.ok &&
+                                shownXlsx?.ok &&
                                 downloadBlob(
-                                    new Blob([xlsx.value.bytes as BlobPart], {
+                                    new Blob([shownXlsx.value.bytes as BlobPart], {
                                         type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                                     }),
                                     `${fileName}.xlsx`,

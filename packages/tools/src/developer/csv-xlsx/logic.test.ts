@@ -76,7 +76,7 @@ describe("cleanSheetName", () => {
 describe("csvToXlsx and readWorkbook", () => {
     it("round-trips text, numbers, and Persian", async () => {
         const csv = 'name,age,city\nسارا,30,"Tehran, IR"\nAli,007,"line\nbreak"\n';
-        const out = csvToXlsx({ ...options, text: csv });
+        const out = await csvToXlsx({ ...options, text: csv });
         expect(out).toMatchObject({ rows: 3, columns: 3, truncated: 0 });
         const book = await readWorkbook(out.bytes);
         expect(book.sheets.map((sheet) => sheet.name)).toEqual(["Data"]);
@@ -87,20 +87,20 @@ describe("csvToXlsx and readWorkbook", () => {
         ]);
     });
 
-    it("stores numbers as numbers only when asked", () => {
-        const sheet = (detect: boolean) =>
+    it("stores numbers as numbers only when asked", async () => {
+        const sheet = async (detect: boolean) =>
             strFromU8(
-                unzipSync(csvToXlsx({ ...options, detectNumbers: detect, text: "a\n5" }).bytes)[
-                    "xl/worksheets/sheet1.xml"
-                ] as Uint8Array,
+                unzipSync(
+                    (await csvToXlsx({ ...options, detectNumbers: detect, text: "a\n5" })).bytes,
+                )["xl/worksheets/sheet1.xml"] as Uint8Array,
             );
-        expect(sheet(true)).toContain('<c r="A2"><v>5</v></c>');
-        expect(sheet(false)).toContain('<c r="A2" t="inlineStr">');
+        expect(await sheet(true)).toContain('<c r="A2"><v>5</v></c>');
+        expect(await sheet(false)).toContain('<c r="A2" t="inlineStr">');
     });
 
-    it("writes a bold frozen header and a right-to-left view", () => {
+    it("writes a bold frozen header and a right-to-left view", async () => {
         const files = unzipSync(
-            csvToXlsx({ ...options, rightToLeft: true, text: "a,b\n1,2" }).bytes,
+            (await csvToXlsx({ ...options, rightToLeft: true, text: "a,b\n1,2" })).bytes,
         );
         const sheet = strFromU8(files["xl/worksheets/sheet1.xml"] as Uint8Array);
         expect(sheet).toContain('rightToLeft="1"');
@@ -109,8 +109,14 @@ describe("csvToXlsx and readWorkbook", () => {
         expect(strFromU8(files["xl/workbook.xml"] as Uint8Array)).toContain('name="Data"');
     });
 
+    it("writes the same bytes for the same input", async () => {
+        const a = await csvToXlsx({ ...options, text: "a,b\n1,2" });
+        const b = await csvToXlsx({ ...options, text: "a,b\n1,2" });
+        expect(Array.from(a.bytes)).toEqual(Array.from(b.bytes));
+    });
+
     it("keeps a formula-like cell as text and escapes XML", async () => {
-        const out = csvToXlsx({ ...options, text: 'a\n"=1+1"\n"<b>&""x"""\n' });
+        const out = await csvToXlsx({ ...options, text: 'a\n"=1+1"\n"<b>&""x"""\n' });
         const sheet = strFromU8(unzipSync(out.bytes)["xl/worksheets/sheet1.xml"] as Uint8Array);
         expect(sheet).not.toContain("<f>");
         expect(sheet).toContain("&lt;b&gt;&amp;&quot;x&quot;");
@@ -120,18 +126,18 @@ describe("csvToXlsx and readWorkbook", () => {
     });
 
     it("drops control characters that XML does not allow", async () => {
-        const out = csvToXlsx({ ...options, text: "a\nx\u0001y\n" });
+        const out = await csvToXlsx({ ...options, text: "a\nx\u0001y\n" });
         expect((await readWorkbook(out.bytes)).sheets[0]?.rows[1]).toEqual(["xy"]);
     });
 
-    it("cuts a cell longer than 32,767 characters and counts it", () => {
-        const rows = buildXlsx([["x".repeat(40_000)]], options);
+    it("cuts a cell longer than 32,767 characters and counts it", async () => {
+        const rows = await buildXlsx([["x".repeat(40_000)]], options);
         expect(rows.truncated).toBe(1);
     });
 
-    it("rejects an empty table and a table above the Excel limits", () => {
-        expect(() => csvToXlsx({ ...options, text: "" })).toThrow();
-        expect(() => buildXlsx([Array<string>(16_385).fill("a")], options)).toThrow();
+    it("rejects an empty table and a table above the Excel limits", async () => {
+        await expect(csvToXlsx({ ...options, text: "" })).rejects.toThrow();
+        await expect(buildXlsx([Array<string>(16_385).fill("a")], options)).rejects.toThrow();
     });
 });
 
