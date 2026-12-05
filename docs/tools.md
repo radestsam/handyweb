@@ -613,6 +613,9 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | Subtitle Converter (SRT and VTT)    | Text                     | `packages/tools/src/text/subtitle-converter`            | None                                                                                                                                   |
 | JSON String Escaper and Unescaper   | Developer                | `packages/tools/src/developer/json-string`              | None                                                                                                                                   |
 | Schema Markup Generator             | Developer                | `packages/tools/src/developer/schema-markup-generator`  | None                                                                                                                                   |
+| Robots.txt Validator                | Developer                | `packages/tools/src/developer/robots-txt-validator`     | None                                                                                                                                   |
+| Robots.txt Generator                | Developer                | `packages/tools/src/developer/robots-txt-generator`     | None                                                                                                                                   |
+| Meta Tag Generator                  | Developer                | `packages/tools/src/developer/meta-tag-generator`       | None                                                                                                                                   |
 
 ## Add a Tool
 
