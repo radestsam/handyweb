@@ -177,4 +177,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "pivot-table": () => import("./developer/pivot-table/ui"),
     "json-toml": () => import("./developer/json-toml/ui"),
     "image-collage": () => import("./image/image-collage/ui"),
+    "csv-xlsx": () => import("./developer/csv-xlsx/ui"),
 };
