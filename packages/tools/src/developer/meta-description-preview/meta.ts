@@ -23,9 +23,16 @@ export const metaDescriptionPreviewMeta: ToolDefinition = {
         en: "Type the title, the description, and the URL of a page and see how a search result may cut them. Set the length limit for desktop or mobile.",
     },
     keywords: {
-        fa: ["پیش‌نمایش نتیجه جستجو", "طول متا دیسکریپشن", "پیش‌نمایش serp", "طول عنوان سئو"],
+        fa: [
+            "پیش‌نمایش نتیجه جستجو",
+            "طول متا دیسکریپشن",
+            "پیش‌نمایش گوگل",
+            "پیش‌نمایش serp",
+            "طول عنوان سئو",
+        ],
         en: [
             "meta description preview",
+            "google snippet preview",
             "serp preview",
             "title length checker",
             "meta description length",
