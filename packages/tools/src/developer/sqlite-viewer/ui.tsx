@@ -233,7 +233,7 @@ export default function SqliteViewer({ locale }: ToolUiProps) {
                                                 </td>
                                                 <td className="px-3 py-1.5">
                                                     <Ltr className="font-mono">
-                                                        {column.type || "—"}
+                                                        {column.type || "-"}
                                                     </Ltr>
                                                 </td>
                                                 <td className="px-3 py-1.5 text-xs text-muted">

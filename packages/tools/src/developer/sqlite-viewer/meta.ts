@@ -14,12 +14,18 @@ export const sqliteViewerMeta: ToolDefinition = {
         en: "SQLite Viewer: Open a File and Run SELECT",
     },
     description: {
-        fa: "فایل SQLite (‎.db‎، ‎.sqlite‎) را باز کنید، جدول‌ها و ساختار آن‌ها را ببینید، سطرها را ورق بزنید، پرس‌وجوی SELECT اجرا کنید و نتیجه را به CSV بدهید. فایل از دستگاه شما بیرون نمی‌رود.",
+        fa: "فایل SQLite (‎.db‎ یا ‎.sqlite‎) را باز کنید، جدول‌ها را ببینید، پرس‌وجوی SELECT اجرا کنید و نتیجه را CSV بگیرید. فایل از دستگاه شما بیرون نمی‌رود.",
         en: "Open an SQLite file (.db, .sqlite), browse its tables and schema, page through rows, run SELECT queries, and export the result as CSV. The file never leaves your device.",
     },
     keywords: {
-        fa: ["نمایشگر sqlite", "باز کردن فایل sqlite", "مرورگر پایگاه داده", "فایل db"],
-        en: ["sqlite viewer", "open sqlite file", "sqlite browser online", "db file viewer"],
+        fa: ["نمایشگر sqlite", "باز کردن فایل sqlite", "مشاهده فایل db", "مرورگر پایگاه داده"],
+        en: [
+            "sqlite viewer",
+            "sqlite file viewer",
+            "open sqlite file",
+            "sqlite browser online",
+            "open db file online",
+        ],
     },
     presets: [],
     execution: "worker",
