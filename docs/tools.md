@@ -626,6 +626,8 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | Robots.txt Generator                | Developer                | `packages/tools/src/developer/robots-txt-generator`     | None                                                                                                                                   |
 | Meta Tag Generator                  | Developer                | `packages/tools/src/developer/meta-tag-generator`       | None                                                                                                                                   |
 | ROT13 Decoder and Encoder           | Encoding                 | `packages/tools/src/encoding/rot13`                     | None                                                                                                                                   |
+| ROT13 and ROT47 Encoder             | Encoding                 | `packages/tools/src/encoding/rot13`                     | None                                                                                                                                   |
+| GCD and LCM Calculator              | Calculators              | `packages/tools/src/calculators/gcd-lcm`                | None                                                                                                                                   |
 
 ## Add a Tool
 

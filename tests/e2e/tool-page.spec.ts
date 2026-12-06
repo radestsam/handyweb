@@ -642,6 +642,15 @@ test.describe("small text tools", () => {
         await expect(page.locator("[data-tool-output]")).toHaveValue("234");
     });
 
+    test("gcd and lcm of a Persian list", async ({ page }) => {
+        await page.goto("/fa/tools/gcd-lcm/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-input]").fill("۱۲، ۱۸، ۳۰");
+        await expect(page.locator("[data-tool-output]")).toHaveValue("gcd=6 lcm=180");
+        await page.locator("[data-tool-input]").fill("4 x");
+        await expect(page.getByRole("alert")).toBeVisible();
+    });
+
     test("text repeater repeats with a new line", async ({ page }) => {
         await page.goto("/fa/tools/text-repeater/");
         await page.locator("[data-tool-ready]").waitFor();
