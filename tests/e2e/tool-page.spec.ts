@@ -664,6 +664,15 @@ test.describe("small text tools", () => {
         await expect(page.locator("[data-tool-output]")).toHaveValue("11, 13, 17, 19, 23, 29");
     });
 
+    test("scientific notation converts and rounds", async ({ page }) => {
+        await page.goto("/fa/tools/scientific-notation/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-input]").fill("۱۲۳۴۵۶");
+        await expect(page.locator("[data-tool-output]")).toHaveValue("1.23456e+5");
+        await page.getByLabel("ارقام بامعنا (اختیاری)").fill("3");
+        await expect(page.locator('[data-notation="scientific"]')).toHaveText("1.23 × 10⁵");
+    });
+
     test("text repeater repeats with a new line", async ({ page }) => {
         await page.goto("/fa/tools/text-repeater/");
         await page.locator("[data-tool-ready]").waitFor();
