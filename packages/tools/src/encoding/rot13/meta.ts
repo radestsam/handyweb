@@ -8,18 +8,18 @@ export const rot13Meta: ToolDefinition = {
     alsoIn: ["text"],
     related: ["base64", "reverse-text"],
     tags: ["rot13", "rot47", "encode", "decode"],
-    title: { fa: "رمزگذاری ROT13 و ROT47", en: "ROT13 and ROT47 Encoder" },
+    title: { fa: "رمزگشایی و رمزگذاری ROT13", en: "ROT13 Decoder and Encoder" },
     seoTitle: {
-        fa: "رمزگذاری ROT13 و ROT47 و برگرداندن آن",
-        en: "ROT13 and ROT47 Encoder and Decoder",
+        fa: "رمزگشایی و رمزگذاری ROT13 و ROT47",
+        en: "ROT13 Decoder and Encoder, with ROT47",
     },
     description: {
-        fa: "متن را با ROT13 یا ROT47 بچرخانید و برگردانید. همان کار متن را هم رمزگذاری و هم رمزگشایی می‌کند.",
-        en: "Rotate text with ROT13 or ROT47, and turn it back. The same step encodes and decodes.",
+        fa: "رمزگشایی و رمزگذاری ROT13 در یک قدم. برای عددها و نشانه‌ها ROT47 را بزنید. متن را بچسبانید و نتیجه را کپی کنید.",
+        en: "Decode or encode ROT13 text in one step, and switch to ROT47 for numbers and symbols. Paste the text and copy the result.",
     },
     keywords: {
-        fa: ["ROT13", "ROT47", "رمزگذاری ROT13", "رمزگشایی ROT13"],
-        en: ["rot13", "rot47", "rot13 decoder", "rot13 encoder", "rot47 decoder"],
+        fa: ["رمزگشایی ROT13", "رمزگذاری ROT13", "رمز ROT13", "ROT13", "ROT47"],
+        en: ["rot13 decoder", "rot13 encoder", "rot13 translator", "rot13 cipher", "rot47 decoder"],
     },
     presets: [
         {
@@ -39,27 +39,34 @@ export const rot13Meta: ToolDefinition = {
     outputKinds: ["text"],
     limits: { maxInputBytes: 5_000_000 },
     limitations: {
-        fa: "ROT13 و ROT47 رمزنگاری نیستند و چیزی را امن نمی‌کنند. ROT13 تنها حروف لاتین را می‌چرخاند و ROT47 تنها نویسه‌های چاپی ASCII را. حروف فارسی دست نمی‌خورند.",
-        en: "ROT13 and ROT47 are not encryption and keep nothing safe. ROT13 rotates Latin letters only, and ROT47 printable ASCII characters only. Persian letters do not change.",
+        fa: "ROT13 و ROT47 رمزنگاری نیستند و چیزی را امن نمی‌کنند. ROT13 فقط حروف انگلیسی را عوض می‌کند و ROT47 حروف، عددها و نشانه‌های ASCII را. حروف فارسی همان می‌مانند.",
+        en: "ROT13 and ROT47 are not encryption and keep nothing safe. ROT13 changes English letters only. ROT47 also changes digits and symbols. Persian letters stay as they are.",
     },
     guide: {
         steps: [
             { fa: "ROT13 یا ROT47 را برگزینید.", en: "Choose ROT13 or ROT47." },
             { fa: "متن را بچسبانید.", en: "Paste the text." },
             {
-                fa: "خروجی را کپی کنید. برای برگرداندن، خروجی را دوباره در ورودی بگذارید.",
-                en: "Copy the output. To turn it back, put the output in the input again.",
+                fa: "نتیجه را کپی کنید. برای برگرداندن متن، نتیجه را دوباره بچسبانید.",
+                en: "Copy the result. To get the original back, paste the result in again.",
             },
         ],
         faq: [
             {
+                question: { fa: "ROT13 به چه کاری می‌آید؟", en: "What is ROT13 used for?" },
+                answer: {
+                    fa: "برای پنهان کردن چیزی که نباید با یک نگاه خوانده شود: لو رفتن داستان فیلم، جواب معما یا شوخی در انجمن‌ها. خواننده اگر بخواهد، با یک کلیک آن را می‌خواند.",
+                    en: "It hides text that people should not read at a glance: movie spoilers, puzzle answers, or punchlines on forums. A reader who wants to see it decodes it with one click.",
+                },
+            },
+            {
                 question: {
-                    fa: "چرا رمزگذاری و رمزگشایی یک دکمه دارند؟",
-                    en: "Why is there one step for encoding and decoding?",
+                    fa: "چرا رمزگذاری و رمزگشایی یک کار است؟",
+                    en: "Why do encoding and decoding work the same way?",
                 },
                 answer: {
-                    fa: "ROT13 هر حرف را ۱۳ جا جلو می‌برد و الفبای لاتین ۲۶ حرف دارد، پس دو بار چرخاندن متن اول را برمی‌گرداند. ROT47 همین کار را با ۹۴ نویسه و ۴۷ جا می‌کند.",
-                    en: "ROT13 moves each letter 13 places, and the Latin alphabet has 26 letters, so two rotations give back the first text. ROT47 does the same with 94 characters and 47 places.",
+                    fa: "ROT13 هر حرف را ۱۳ جا در الفبا جلو می‌برد. الفبای انگلیسی ۲۶ حرف دارد، پس اگر دو بار این کار را بکنید، به متن اول برمی‌گردید. ROT47 همین کار را با ۹۴ نویسه و ۴۷ جا می‌کند.",
+                    en: "ROT13 moves each letter 13 places along the alphabet. The English alphabet has 26 letters, so doing it twice brings you back to the original text. ROT47 does the same with 94 characters and 47 places.",
                 },
             },
             {
