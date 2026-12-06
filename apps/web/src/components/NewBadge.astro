@@ -1,0 +1,17 @@
+---
+/*
+ * The "New" badge of the newest tool (`NEW_TOOL` in `i18n/tools.ts`).
+ */
+import type { Locale } from "@handyweb/core";
+import { useTranslations } from "../i18n/site";
+
+interface Props {
+    locale: Locale;
+}
+
+const t = useTranslations(Astro.props.locale);
+---
+
+<span class="new-badge" data-new-badge>
+    {t("tool.new")}
+</span>

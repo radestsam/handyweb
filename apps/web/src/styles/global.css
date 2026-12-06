@@ -437,6 +437,21 @@
         padding-block-end: 2rem;
     }
 
+    /* The "New" badge of the newest tool (NewBadge.astro). */
+    .new-badge {
+        display: inline-block;
+        flex-shrink: 0;
+        padding: 0.05rem 0.5rem;
+        border-radius: 9999px;
+        background-color: var(--hw-primary-soft);
+        color: var(--hw-primary-text);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.5;
+        vertical-align: 0.1em;
+        white-space: nowrap;
+    }
+
     /* The promise of the site leads the footer. The dot matches the privacy
        badge on each tool page, so the two read as the same signal. */
     .sidebar-foot-promise {
@@ -589,6 +604,19 @@
     .sidebar-link:hover {
         background-color: var(--hw-surface-2);
         color: var(--hw-text);
+    }
+
+    /* The newest tool: the title shortens with an ellipsis, the badge stays. */
+    .sidebar-link:has(.new-badge) {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .sidebar-link-text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .sidebar-link-category {

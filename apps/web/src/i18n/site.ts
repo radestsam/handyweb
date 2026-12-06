@@ -42,6 +42,7 @@ const fa = {
     "sidebar.close": "بستن فهرست ابزارها",
     "sidebar.open": "باز کردن فهرست ابزارها",
     "sidebar.category": "همه ابزارهای این دسته",
+    "tool.new": "جدید",
     "about.title": "درباره HandyWeb",
     "about.body":
         "HandyWeb دسته‌ای از ابزارهای ساده و کاربردی است که همه در مرورگر خودتان کار می‌کنند.",
@@ -89,6 +90,7 @@ const en: Messages = {
     "sidebar.close": "Close the tool list",
     "sidebar.open": "Open the tool list",
     "sidebar.category": "All tools in this category",
+    "tool.new": "New",
     "about.title": "About HandyWeb",
     "about.body":
         "HandyWeb is a collection of simple, useful tools that run entirely in your browser.",

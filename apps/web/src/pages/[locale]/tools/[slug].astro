@@ -3,12 +3,13 @@ import { localePath, type Locale, type ToolDefinition } from "@handyweb/core";
 import Base from "../../../layouts/Base.astro";
 import PrivacyBadge from "../../../components/tool/PrivacyBadge.astro";
 import Unbroken from "../../../components/Unbroken.astro";
+import NewBadge from "../../../components/NewBadge.astro";
 import NewTabHint from "../../../components/NewTabHint.astro";
 import ExternalCta from "../../../components/tool/ExternalCta.astro";
 import ToolIsland from "../../../components/tool/ToolIsland";
 import { useTranslations } from "../../../i18n/site";
 import { toolIssueUrl, toolSourceUrl } from "../../../release";
-import { categoryOf, toolStaticPaths, tools } from "../../../i18n/tools";
+import { categoryOf, isNewTool, toolStaticPaths, tools } from "../../../i18n/tools";
 
 export const getStaticPaths = toolStaticPaths;
 
@@ -126,9 +127,12 @@ const jsonLd: unknown[] = [
         ]}
     >
         <main id="main" class="mx-auto max-w-6xl px-safe pt-6 sm:pt-12">
-            <h1 class="max-w-[32ch] text-xl font-bold sm:text-2xl">
-                <Unbroken text={tool.title[locale]} />
-            </h1>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h1 class="max-w-[32ch] text-xl font-bold sm:text-2xl">
+                    <Unbroken text={tool.title[locale]} />
+                </h1>
+                {isNewTool(tool) && <NewBadge locale={locale} />}
+            </div>
             <p class="mt-2 max-w-[60ch] text-sm text-muted sm:mt-3 sm:text-base">
                 {tool.description[locale]}
             </p>
