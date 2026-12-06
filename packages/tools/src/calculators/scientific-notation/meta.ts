@@ -15,21 +15,29 @@ export const scientificNotationMeta: ToolDefinition = {
     tags: ["scientific", "notation", "exponent", "math"],
     title: { fa: "تبدیل نماد علمی", en: "Scientific Notation Converter" },
     seoTitle: {
-        fa: "تبدیل نماد علمی به عدد اعشاری و برعکس",
+        fa: "تبدیل نماد علمی به عدد معمولی و برعکس",
         en: "Scientific Notation Converter and Calculator",
     },
     description: {
-        fa: "عدد را به نماد علمی، نماد E و نماد مهندسی تبدیل کنید و برعکس، با گرد کردن به رقم‌های بامعنا و بدون از دست رفتن رقم.",
-        en: "Convert numbers to scientific, E, and engineering notation and back, with rounding to significant figures and no lost digits.",
+        fa: "عدد را به نماد علمی (مثل 1.5 × 10³)، نماد E و نماد مهندسی تبدیل کنید یا نماد علمی را به عدد معمولی برگردانید. اگر لازم است، با ارقام بامعنا گرد کنید.",
+        en: "Convert any number to scientific notation, E notation, or engineering notation, and back to a standard number. Round to significant figures if you need to.",
     },
     keywords: {
-        fa: ["نماد علمی", "تبدیل نماد علمی", "نماد مهندسی", "ارقام بامعنا", "نماد علمی اعداد"],
+        fa: [
+            "نماد علمی",
+            "تبدیل عدد به نماد علمی",
+            "نماد علمی اعداد",
+            "نماد علمی به عدد معمولی",
+            "ارقام بامعنا",
+            "نماد مهندسی",
+        ],
         en: [
-            "scientific notation converter",
             "scientific notation calculator",
+            "scientific notation converter",
+            "standard form calculator",
             "e notation",
             "engineering notation",
-            "significant figures",
+            "significant figures calculator",
         ],
     },
     presets: [],
@@ -43,27 +51,37 @@ export const scientificNotationMeta: ToolDefinition = {
     outputKinds: ["text"],
     limits: { maxInputBytes: 1000 },
     limitations: {
-        fa: "ورودی تا ۱۰۰۰ نویسه. شکل اعشاری تنها برای توان‌های ۱۰۰۰- تا ۱۰۰۰ نشان داده می‌شود. گرد کردن نیمه را به سوی دور از صفر گرد می‌کند.",
-        en: "Input up to 1000 characters. The decimal form is shown only for exponents from -1000 to 1000. Rounding takes a half away from zero.",
+        fa: "ورودی تا ۱۰۰۰ کاراکتر. عدد معمولی فقط برای توان‌های ۱۰۰۰- تا ۱۰۰۰ نشان داده می‌شود. در گرد کردن، رقم ۵ به بالا گرد می‌شود.",
+        en: "Input up to 1000 characters. The standard number is shown only for exponents from -1000 to 1000. When rounding, a 5 rounds away from zero.",
     },
     guide: {
         steps: [
             {
-                fa: "عدد را بنویسید، معمولی یا به نماد علمی.",
-                en: "Type the number, plain or in scientific notation.",
+                fa: "عدد را بنویسید، چه معمولی چه با نماد علمی.",
+                en: "Type the number, either as a standard number or in scientific notation.",
             },
             {
-                fa: "اگر می‌خواهید، شمار رقم‌های بامعنا را بنویسید.",
+                fa: "اگر می‌خواهید، تعداد ارقام بامعنا را بنویسید.",
                 en: "If you want, type the number of significant figures.",
             },
-            { fa: "هر شکل را جدا کپی کنید.", en: "Copy each form on its own." },
+            { fa: "هر نتیجه را جدا کپی کنید.", en: "Copy the form you need." },
         ],
         faq: [
             {
                 question: { fa: "نماد علمی چیست؟", en: "What is scientific notation?" },
                 answer: {
-                    fa: "در نماد علمی عدد به شکل a × 10ⁿ نوشته می‌شود که a از ۱ تا کمتر از ۱۰ است. برای نمونه ۱۲۳۴۰۰ می‌شود 1.234 × 10⁵.",
-                    en: "Scientific notation writes a number as a × 10ⁿ, where a is from 1 to less than 10. For example, 123400 is 1.234 × 10⁵.",
+                    fa: "نماد علمی راهی برای نوشتن عددهای خیلی بزرگ یا خیلی کوچک است: a × 10ⁿ، که a از ۱ تا کمتر از ۱۰ است. مثلا ۱۲۳۴۰۰ می‌شود 1.234 × 10⁵ و ۰٫۰۰۰۵۶ می‌شود 5.6 × 10⁻⁴.",
+                    en: "Scientific notation is a short way to write very large or very small numbers: a × 10ⁿ, where a is from 1 to less than 10. For example, 123400 is 1.234 × 10⁵, and 0.00056 is 5.6 × 10⁻⁴.",
+                },
+            },
+            {
+                question: {
+                    fa: "عدد را چطور به نماد علمی بنویسیم؟",
+                    en: "How do you write a number in scientific notation?",
+                },
+                answer: {
+                    fa: "ممیز را آن‌قدر جابه‌جا کنید که فقط یک رقم غیرصفر جلوی آن بماند. تعداد جابه‌جایی‌ها توان ۱۰ است: اگر ممیز را به چپ بردید مثبت، و اگر به راست بردید منفی. برای ۴۵۰۰، ممیز سه جا به چپ می‌رود و می‌شود 4.5 × 10³.",
+                    en: "Move the decimal point until one nonzero digit is left in front of it. The number of places you moved is the power of 10: positive if you moved left, negative if you moved right. For 4500, the point moves three places left, so it is 4.5 × 10³.",
                 },
             },
             {

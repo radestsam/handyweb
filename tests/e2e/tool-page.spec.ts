@@ -669,7 +669,7 @@ test.describe("small text tools", () => {
         await page.locator("[data-tool-ready]").waitFor();
         await page.locator("[data-tool-input]").fill("۱۲۳۴۵۶");
         await expect(page.locator("[data-tool-output]")).toHaveValue("1.23456e+5");
-        await page.getByLabel("رقم‌های بامعنا (اختیاری)").fill("3");
+        await page.getByLabel("ارقام بامعنا (اختیاری)").fill("3");
         await expect(page.locator('[data-notation="scientific"]')).toHaveText("1.23 × 10⁵");
     });
 
