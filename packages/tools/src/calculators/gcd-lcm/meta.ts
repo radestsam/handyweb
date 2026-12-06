@@ -10,19 +10,26 @@ export const gcdLcmMeta: ToolDefinition = {
     tags: ["gcd", "lcm", "math"],
     title: { fa: "محاسبه ب.م.م و ک.م.م", en: "GCD and LCM Calculator" },
     seoTitle: {
-        fa: "محاسبه ب.م.م و ک.م.م چند عدد",
-        en: "GCD and LCM Calculator for Two or More Numbers",
+        fa: "محاسبه ب.م.م و ک.م.م دو یا چند عدد",
+        en: "GCD and LCM Calculator, Also Called GCF and HCF",
     },
     description: {
-        fa: "بزرگ‌ترین مقسوم‌علیه مشترک (ب.م.م) و کوچک‌ترین مضرب مشترک (ک.م.م) دو یا چند عدد صحیح را پیدا کنید، حتی عددهای خیلی بزرگ.",
-        en: "Find the greatest common divisor (GCD) and the least common multiple (LCM) of two or more whole numbers, even very large ones.",
+        fa: "محاسبه ب.م.م (بزرگ‌ترین مقسوم‌علیه مشترک) و ک.م.م (کوچک‌ترین مضرب مشترک) دو یا چند عدد. عددها را با فاصله یا ویرگول بنویسید. عددهای خیلی بزرگ هم دقیق حساب می‌شوند.",
+        en: "Find the GCD (also called GCF or HCF) and the LCM of two or more numbers. Type them with commas or spaces. Very large numbers stay exact.",
     },
     keywords: {
-        fa: ["ب.م.م", "ک.م.م", "محاسبه ب م م", "محاسبه ک م م", "بزرگترین مقسوم علیه مشترک"],
+        fa: [
+            "ب م م و ک م م",
+            "محاسبه ب م م",
+            "محاسبه ک م م",
+            "بزرگترین مقسوم علیه مشترک",
+            "کوچکترین مضرب مشترک",
+        ],
         en: [
-            "gcd calculator",
             "lcm calculator",
-            "greatest common divisor",
+            "gcf calculator",
+            "gcd calculator",
+            "greatest common factor",
             "least common multiple",
             "hcf calculator",
         ],
@@ -38,8 +45,8 @@ export const gcdLcmMeta: ToolDefinition = {
     outputKinds: ["text"],
     limits: { maxInputBytes: 110_000 },
     limitations: {
-        fa: "تنها عدد صحیح، تا ۱۰۰ عدد و هر عدد تا ۱۰۰۰ رقم. علامت منفی در نتیجه اثری ندارد.",
-        en: "Whole numbers only, up to 100 numbers and 1000 digits each. A minus sign does not change the result.",
+        fa: "فقط عدد صحیح. تا ۱۰۰ عدد، هر کدام تا ۱۰۰۰ رقم. علامت منفی نتیجه را عوض نمی‌کند.",
+        en: "Whole numbers only. Up to 100 numbers, each up to 1000 digits long. A minus sign does not change the result.",
     },
     guide: {
         steps: [
@@ -58,6 +65,16 @@ export const gcdLcmMeta: ToolDefinition = {
                 answer: {
                     fa: "برای دو عدد مثبت a و b، حاصل‌ضرب ب.م.م و ک.م.م برابر a × b است. برای نمونه ب.م.م ۱۲ و ۱۸ برابر ۶ و ک.م.م آن‌ها ۳۶ است و ۶ × ۳۶ = ۱۲ × ۱۸.",
                     en: "For two positive numbers a and b, the GCD times the LCM equals a × b. For example, the GCD of 12 and 18 is 6, their LCM is 36, and 6 × 36 = 12 × 18.",
+                },
+            },
+            {
+                question: {
+                    fa: "ب.م.م را با دست چطور پیدا کنیم؟",
+                    en: "How do you find the GCD by hand?",
+                },
+                answer: {
+                    fa: "عدد بزرگ‌تر را بر کوچک‌تر تقسیم کنید و باقی‌مانده را نگه دارید. حالا عدد کوچک‌تر را بر باقی‌مانده تقسیم کنید و همین کار را ادامه دهید تا باقی‌مانده صفر شود. آخرین مقسوم‌علیه، ب.م.م است. برای ۴۸ و ۱۸: ۴۸ بر ۱۸ باقی‌مانده ۱۲ دارد، ۱۸ بر ۱۲ باقی‌مانده ۶، و ۱۲ بر ۶ باقی‌مانده صفر. پس ب.م.م برابر ۶ است.",
+                    en: "Divide the larger number by the smaller one and keep the remainder. Then divide the smaller number by that remainder, and go on until the remainder is zero. The last divisor is the GCD. For 48 and 18: 48 ÷ 18 leaves 12, 18 ÷ 12 leaves 6, and 12 ÷ 6 leaves 0. So the GCD is 6.",
                 },
             },
             {
