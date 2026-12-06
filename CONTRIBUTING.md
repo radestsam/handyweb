@@ -38,6 +38,7 @@ Thank you for helping. This guide tells you how to set up the project, add a too
     | `ui.tsx`        | The React UI. The default export receives `ToolUiProps`. Mark the main input with `data-tool-input` and the main output with `data-tool-output`   |
 
 2. Add the metadata to `packages/tools/src/catalog.ts` and the loader to `packages/tools/src/loaders.ts`.
+   Set `NEW_TOOL` in `apps/web/src/i18n/tools.ts` to the id of the tool, so it shows the "New" badge.
 3. Run the checks:
 
     ```bash

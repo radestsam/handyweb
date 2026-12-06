@@ -3,6 +3,8 @@
  * Tools grouped by category, as quiet rows rather than cards.
  */
 import Unbroken from "./Unbroken.astro";
+import NewBadge from "./NewBadge.astro";
+import { isNewTool } from "../i18n/tools";
 import { localePath, type Locale, type ToolCategory, type ToolDefinition } from "@handyweb/core";
 
 interface Props {
@@ -45,6 +47,12 @@ const count = (n: number) =>
                         >
                             <span class="font-semibold group-hover:text-primary-text">
                                 <Unbroken text={tool.title[locale]} />
+                                {isNewTool(tool) && (
+                                    <>
+                                        {" "}
+                                        <NewBadge locale={locale} />
+                                    </>
+                                )}
                             </span>
                             <span class="text-sm text-muted sm:line-clamp-2">
                                 {tool.description[locale]}

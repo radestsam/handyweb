@@ -21,6 +21,7 @@ Free, open-source browser tools in Persian and English. Every tool runs on your 
 
 - More than 100 tools: text, developer, image, PDF, calculators, QR codes, network, encoding, hashing, and Persian text. See the [full list](docs/tools.md).
 - Persian (right to left) and English (left to right) on every page.
+- The newest tool has a "New" badge until the next tool is added.
 - A static site. Nothing runs on a server, and tools keep working offline after the first visit.
 
 ## Run It on Your Machine

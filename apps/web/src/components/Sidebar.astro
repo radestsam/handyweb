@@ -21,11 +21,12 @@ import {
     toolsInCategory,
     type Locale,
 } from "@handyweb/core";
-import { categories, tools } from "../i18n/tools";
+import { categories, isNewTool, tools } from "../i18n/tools";
 import { useTranslations } from "../i18n/site";
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
 import Footer from "./Footer.astro";
+import NewBadge from "./NewBadge.astro";
 
 interface Props {
     locale: Locale;
@@ -163,7 +164,16 @@ const terms = (tool: (typeof tools)[number]) =>
                                                 tool.slug === toolSlug ? "page" : undefined
                                             }
                                         >
-                                            {tool.title[locale]}
+                                            {isNewTool(tool) ? (
+                                                <>
+                                                    <span class="sidebar-link-text">
+                                                        {tool.title[locale]}
+                                                    </span>
+                                                    <NewBadge locale={locale} />
+                                                </>
+                                            ) : (
+                                                tool.title[locale]
+                                            )}
                                         </a>
                                     </li>
                                 ))}

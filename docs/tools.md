@@ -630,6 +630,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 
 1. Create `packages/tools/src/<category>/<id>/` with `meta.ts`, `logic.ts`, `logic.test.ts`, `ui.tsx`, and `i18n.ts`.
 2. Add the metadata to `packages/tools/src/catalog.ts` and the loader to `packages/tools/src/loaders.ts`. `catalog.ts` imports only `meta.ts` files.
+   Set `NEW_TOOL` in `apps/web/src/i18n/tools.ts` to the id of the tool. The newest tool shows a "New" badge in the tool lists, in the sidebar, and on its page. The badge moves when the next tool is added.
 3. Run heavy work through the runtime in `packages/core/src/runtime`, or in a worker with `packages/core/src/worker`.
 4. Build the UI from the shared components in `packages/core/src/ui`. Every string has a Persian and an English version.
 5. Give the tool an `example` input in `meta.ts`. The privacy tests run every published tool with it.

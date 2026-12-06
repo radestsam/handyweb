@@ -56,3 +56,18 @@ export function featuredTools(): ToolDefinition[] {
         return tool;
     });
 }
+
+/*
+ * The newest tool. It shows a "New" badge in the tool lists, in the sidebar,
+ * and on its own page. When you add a tool, put its id here: the badge then
+ * moves to that tool. The id must be a published tool: `isNewTool` throws at
+ * build time if it is missing.
+ */
+export const NEW_TOOL = "sqlite-viewer";
+
+export function isNewTool(tool: ToolDefinition): boolean {
+    if (!tools.some((t) => t.id === NEW_TOOL)) {
+        throw new Error(`New tool "${NEW_TOOL}" is not a published tool.`);
+    }
+    return tool.id === NEW_TOOL;
+}
