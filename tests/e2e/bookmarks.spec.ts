@@ -8,16 +8,17 @@ test("a bookmarked tool shows on the home page until it is removed", async ({ pa
     await expect(page.locator("[data-bookmarks]")).toBeHidden();
 
     await page.goto("/en/tools/base64/");
-    const button = page.getByRole("button", { name: "Bookmark this tool" });
-    await expect(button).toHaveAttribute("aria-pressed", "false");
+    const button = page.locator("[data-bookmark]");
+    await expect(button).toHaveAccessibleName("Bookmark");
     await button.click();
-    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(button).toHaveAccessibleName("Bookmarked");
+    await expect(page.locator("[data-bookmark-status]")).toHaveText("This tool is bookmarked.");
     expect(await page.evaluate(() => localStorage.getItem("handyweb:bookmarks"))).toBe(
         '["base64"]',
     );
 
     await page.goto("/fa/tools/password-generator/");
-    await page.getByRole("button", { name: "نشان کردن این ابزار" }).click();
+    await page.getByRole("button", { name: "نشان کردن" }).click();
 
     await page.goto("/en/");
     const section = page.locator("[data-bookmarks]");
@@ -35,11 +36,13 @@ test("a bookmarked tool shows on the home page until it is removed", async ({ pa
     await expect(links.nth(1)).toHaveAttribute("href", "/en/tools/base64/");
 
     await page.goto("/fa/tools/base64/");
-    const fa = page.getByRole("button", { name: "نشان کردن این ابزار" });
-    await expect(fa).toHaveAttribute("aria-pressed", "true");
+    const fa = page.locator("[data-bookmark]");
+    await expect(fa).toHaveAccessibleName("نشان شده");
+    await expect(fa).toBeVisible();
     await fa.click();
+    await expect(fa).toHaveAccessibleName("نشان کردن");
     await page.goto("/fa/tools/password-generator/");
-    await page.getByRole("button", { name: "نشان کردن این ابزار" }).click();
+    await page.getByRole("button", { name: "نشان شده" }).click();
     expect(await page.evaluate(() => localStorage.getItem("handyweb:bookmarks"))).toBeNull();
 
     await page.goto("/fa/");

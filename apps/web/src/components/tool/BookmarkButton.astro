@@ -1,7 +1,9 @@
 ---
 /*
- * Adds the tool to the bookmarks of the home page, or removes it. The state is
- * in aria-pressed, so the accessible name stays the same.
+ * Adds the tool to the bookmarks of the home page, or removes it. The visible
+ * label says the state: "Bookmark" or "Bookmarked". Both labels sit in one grid
+ * cell, so the button keeps the width of the longer one and the title next to
+ * it never wraps again. A hidden live region announces each change.
  */
 import type { Locale } from "@handyweb/core";
 import { useTranslations } from "../../i18n/site";
@@ -19,26 +21,45 @@ const t = useTranslations(locale);
 <button
     type="button"
     data-bookmark={toolId}
-    aria-pressed="false"
-    aria-label={t("bookmark.add")}
-    title={t("bookmark.add")}
-    class="bookmark-button ms-auto inline-grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
+    data-on="false"
+    data-added={t("bookmark.added")}
+    data-removed={t("bookmark.removed")}
+    class="bookmark-button ms-auto inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm text-muted hover:bg-surface-2 hover:text-text"
 >
-    <Icon name="bookmark" />
+    <Icon name="bookmark" class="size-4.5" />
+    <span class="grid">
+        <span class="bookmark-label-off [grid-area:1/1]">{t("bookmark.add")}</span>
+        <span class="bookmark-label-on invisible [grid-area:1/1]" aria-hidden="true">
+            {t("bookmark.on")}
+        </span>
+    </span>
 </button>
+<span class="sr-only" role="status" data-bookmark-status></span>
 
 <script>
     import { readBookmarks, writeBookmarks } from "../../scripts/bookmarks";
 
     for (const button of document.querySelectorAll<HTMLButtonElement>("[data-bookmark]")) {
         const id = button.dataset["bookmark"] as string;
-        const show = (on: boolean) => button.setAttribute("aria-pressed", String(on));
+        const off = button.querySelector<HTMLElement>(".bookmark-label-off");
+        const on = button.querySelector<HTMLElement>(".bookmark-label-on");
+        const status = button.nextElementSibling;
+        const show = (value: boolean) => {
+            button.dataset["on"] = String(value);
+            off?.classList.toggle("invisible", value);
+            on?.classList.toggle("invisible", !value);
+            off?.setAttribute("aria-hidden", String(value));
+            on?.setAttribute("aria-hidden", String(!value));
+        };
         show(readBookmarks().includes(id));
         button.addEventListener("click", () => {
             const ids = readBookmarks().filter((other) => other !== id);
-            const on = button.getAttribute("aria-pressed") !== "true";
-            writeBookmarks(on ? [id, ...ids] : ids);
-            show(on);
+            const value = button.dataset["on"] !== "true";
+            writeBookmarks(value ? [id, ...ids] : ids);
+            show(value);
+            if (status)
+                status.textContent =
+                    (value ? button.dataset["added"] : button.dataset["removed"]) ?? "";
         });
     }
 </script>

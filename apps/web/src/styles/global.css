@@ -453,11 +453,12 @@
     }
 
     /* A bookmarked tool: the bookmark icon is filled. */
-    .bookmark-button[aria-pressed="true"] {
+    .bookmark-button[data-on="true"] {
         color: var(--hw-primary-text);
+        font-weight: 600;
     }
 
-    .bookmark-button[aria-pressed="true"] path {
+    .bookmark-button[data-on="true"] path {
         fill: currentColor;
     }
 
