@@ -34,7 +34,7 @@ const t = useTranslations(locale);
         </span>
     </span>
 </button>
-<span class="sr-only" role="status" data-bookmark-status></span>
+<span class="sr-only" aria-live="polite" data-bookmark-status></span>
 
 <script>
     import { readBookmarks, writeBookmarks } from "../../scripts/bookmarks";
