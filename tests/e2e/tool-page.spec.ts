@@ -631,6 +631,17 @@ test.describe("small text tools", () => {
         await expect(page.locator("[data-tool-output]")).toHaveValue("three two one");
     });
 
+    test("rot13 rotates and rot47 preset rotates ASCII", async ({ page }) => {
+        await page.goto("/en/tools/rot13/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-input]").fill("Hello, World!");
+        await expect(page.locator("[data-tool-output]")).toHaveValue("Uryyb, Jbeyq!");
+        await page.goto("/fa/tools/rot13/?preset=rot47");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-input]").fill("abc");
+        await expect(page.locator("[data-tool-output]")).toHaveValue("234");
+    });
+
     test("text repeater repeats with a new line", async ({ page }) => {
         await page.goto("/fa/tools/text-repeater/");
         await page.locator("[data-tool-ready]").waitFor();

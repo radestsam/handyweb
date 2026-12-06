@@ -63,7 +63,7 @@ export function featuredTools(): ToolDefinition[] {
  * moves to that tool. The id must be a published tool: `isNewTool` throws at
  * build time if it is missing.
  */
-export const NEW_TOOL = "sqlite-viewer";
+export const NEW_TOOL = "rot13";
 
 export function isNewTool(tool: ToolDefinition): boolean {
     if (!tools.some((t) => t.id === NEW_TOOL)) {

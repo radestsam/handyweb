@@ -190,4 +190,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "robots-txt-validator": () => import("./developer/robots-txt-validator/ui"),
     "robots-txt-generator": () => import("./developer/robots-txt-generator/ui"),
     "meta-tag-generator": () => import("./developer/meta-tag-generator/ui"),
+    rot13: () => import("./encoding/rot13/ui"),
 };
