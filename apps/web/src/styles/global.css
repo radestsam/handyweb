@@ -452,6 +452,15 @@
         white-space: nowrap;
     }
 
+    /* A bookmarked tool: the bookmark icon is filled. */
+    .bookmark-button[aria-pressed="true"] {
+        color: var(--hw-primary-text);
+    }
+
+    .bookmark-button[aria-pressed="true"] path {
+        fill: currentColor;
+    }
+
     /* The promise of the site leads the footer. The dot matches the privacy
        badge on each tool page, so the two read as the same signal. */
     .sidebar-foot-promise {

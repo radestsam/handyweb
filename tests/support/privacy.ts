@@ -1,7 +1,7 @@
 import { test as base, expect, type Page, type Request } from "@playwright/test";
 
 /** The only browser storage keys that HandyWeb may write (D5). */
-export const ALLOWED_STORAGE_KEYS = ["handyweb:theme", "handyweb:locale"];
+export const ALLOWED_STORAGE_KEYS = ["handyweb:theme", "handyweb:locale", "handyweb:bookmarks"];
 
 export interface RecordedRequest {
     url: string;

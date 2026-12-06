@@ -49,4 +49,4 @@ Not done yet: a second host in Iran, the reachability test, and a separate origi
 
 ## Browser Storage
 
-Only `handyweb:theme` and `handyweb:locale` in `localStorage`. `tests/privacy/tools.spec.ts` fails on any other key, on cookies, on IndexedDB, and on Cache Storage.
+Only `handyweb:theme`, `handyweb:locale`, and `handyweb:bookmarks` (tool ids) in `localStorage`. `tests/privacy/tools.spec.ts` fails on any other key, on cookies, on IndexedDB, and on Cache Storage.

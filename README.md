@@ -22,6 +22,7 @@ Free, open-source browser tools in Persian and English. Every tool runs on your 
 - More than 100 tools: text, developer, image, PDF, calculators, QR codes, network, encoding, hashing, and Persian text. See the [full list](docs/tools.md).
 - Persian (right to left) and English (left to right) on every page.
 - The newest tool has a "New" badge until the next tool is added.
+- Bookmark a tool from its page, and it shows at the top of the home page. The list stays in your browser.
 - A static site. Nothing runs on a server, and tools keep working offline after the first visit.
 
 ## Run It on Your Machine
@@ -160,7 +161,7 @@ The `Deploy` workflow (`.github/workflows/deploy.yml`) runs the checks, builds t
 - A tool marked `local` never sends its input, its output, or a file name over the network.
 - The only third-party script is Google Analytics, loaded through Google Tag Manager (`apps/web/src/analytics.ts`). It sends page views only, never tool content. It does not load in automated browsers, so tests and CI send no visits. Tags added in Tag Manager must not read page content.
 - No advertising trackers, session recording, or remote fonts.
-- The only browser storage keys are `handyweb:theme` and `handyweb:locale`, plus the `_ga` cookies of Google Analytics. The site stores no user content.
+- The only browser storage keys are `handyweb:theme`, `handyweb:locale`, and `handyweb:bookmarks` (tool ids only), plus the `_ga` cookies of Google Analytics. The site stores no user content.
 - A strict Content-Security-Policy blocks everything that does not come from the site or from the Google Analytics hosts.
 
 Tests enforce these rules on every published tool. See [Privacy Checks](docs/architecture.md#privacy-checks).

@@ -1,0 +1,44 @@
+---
+/*
+ * Adds the tool to the bookmarks of the home page, or removes it. The state is
+ * in aria-pressed, so the accessible name stays the same.
+ */
+import type { Locale } from "@handyweb/core";
+import { useTranslations } from "../../i18n/site";
+import Icon from "../Icon.astro";
+
+interface Props {
+    toolId: string;
+    locale: Locale;
+}
+
+const { toolId, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<button
+    type="button"
+    data-bookmark={toolId}
+    aria-pressed="false"
+    aria-label={t("bookmark.add")}
+    title={t("bookmark.add")}
+    class="bookmark-button inline-grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text"
+>
+    <Icon name="bookmark" />
+</button>
+
+<script>
+    import { readBookmarks, writeBookmarks } from "../../scripts/bookmarks";
+
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-bookmark]")) {
+        const id = button.dataset["bookmark"] as string;
+        const show = (on: boolean) => button.setAttribute("aria-pressed", String(on));
+        show(readBookmarks().includes(id));
+        button.addEventListener("click", () => {
+            const ids = readBookmarks().filter((other) => other !== id);
+            const on = button.getAttribute("aria-pressed") !== "true";
+            writeBookmarks(on ? [id, ...ids] : ids);
+            show(on);
+        });
+    }
+</script>

@@ -4,6 +4,7 @@ import Base from "../../../layouts/Base.astro";
 import PrivacyBadge from "../../../components/tool/PrivacyBadge.astro";
 import Unbroken from "../../../components/Unbroken.astro";
 import NewBadge from "../../../components/NewBadge.astro";
+import BookmarkButton from "../../../components/tool/BookmarkButton.astro";
 import NewTabHint from "../../../components/NewTabHint.astro";
 import ExternalCta from "../../../components/tool/ExternalCta.astro";
 import ToolIsland from "../../../components/tool/ToolIsland";
@@ -132,6 +133,7 @@ const jsonLd: unknown[] = [
                     <Unbroken text={tool.title[locale]} />
                 </h1>
                 {isNewTool(tool) && <NewBadge locale={locale} />}
+                <BookmarkButton toolId={tool.id} locale={locale} />
             </div>
             <p class="mt-2 max-w-[60ch] text-sm text-muted sm:mt-3 sm:text-base">
                 {tool.description[locale]}

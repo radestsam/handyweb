@@ -7,6 +7,7 @@ import { homeJsonLd } from "../../seo";
 import { localeStaticPaths } from "../../i18n/static-paths";
 import { HOME_COPY } from "../../i18n/home-tools";
 import { featuredTools, tools } from "../../i18n/tools";
+import bookmarksHome from "../../scripts/bookmarks-home.js?raw";
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -15,6 +16,19 @@ const t = useTranslations(locale);
 const featured = featuredTools();
 const total =
     locale === "fa" ? new Intl.NumberFormat("fa-IR").format(tools.length) : `${tools.length}`;
+
+// The title, description, and link of each tool, for the bookmarked tools.
+// The script reads it; nothing else on the page does.
+const bookmarkTools = Object.fromEntries(
+    tools.map((tool) => [
+        tool.id,
+        {
+            href: localePath(locale, `/tools/${tool.slug}`),
+            title: tool.title[locale],
+            description: tool.description[locale],
+        },
+    ]),
+);
 
 const text = {
     fa: {
@@ -51,6 +65,31 @@ const text = {
             </h1>
             <p class="mt-5 max-w-[56ch] text-muted">{text.lead}</p>
             <div class="hero-beam mt-12 sm:mt-16" aria-hidden="true"></div>
+        </section>
+
+        <section aria-labelledby="bookmarks" class="mb-12" data-bookmarks hidden>
+            <h2 id="bookmarks" class="pb-3 text-sm font-semibold text-text">
+                {t("bookmark.title")}
+            </h2>
+            <ul class="border-t border-border" data-tool-list></ul>
+            <template>
+                <li class="border-b border-border" data-tool-row>
+                    <a
+                        href="#"
+                        class="group grid gap-1 rounded-lg px-2 py-4 text-text no-underline transition-colors duration-150 hover:bg-surface-2 active:bg-border/40 sm:grid-cols-[minmax(14rem,2fr)_3fr] sm:gap-8 sm:py-5"
+                    >
+                        <span class="font-semibold group-hover:text-primary-text" data-title></span>
+                        <span class="text-sm text-muted sm:line-clamp-2" data-description></span>
+                    </a>
+                </li>
+            </template>
+            <script
+                is:inline
+                type="application/json"
+                data-bookmark-tools
+                set:html={JSON.stringify(bookmarkTools)}
+            />
+            <script is:inline set:html={bookmarksHome} />
         </section>
 
         <section aria-labelledby="popular">
