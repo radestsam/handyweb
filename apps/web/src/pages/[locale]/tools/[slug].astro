@@ -128,8 +128,8 @@ const jsonLd: unknown[] = [
         ]}
     >
         <main id="main" class="mx-auto max-w-6xl px-safe pt-6 sm:pt-12">
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h1 class="max-w-[32ch] text-xl font-bold sm:text-2xl">
+            <div class="flex items-center gap-x-3">
+                <h1 class="max-w-[32ch] min-w-0 text-xl font-bold sm:text-2xl">
                     <Unbroken text={tool.title[locale]} />
                 </h1>
                 {isNewTool(tool) && <NewBadge locale={locale} />}
