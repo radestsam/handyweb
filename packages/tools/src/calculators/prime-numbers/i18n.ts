@@ -8,20 +8,20 @@ export const strings = {
     to: { fa: "تا", en: "To" },
     prime: { fa: "عدد اول است.", en: "is a prime number." },
     notPrime: { fa: "عدد اول نیست.", en: "is not a prime number." },
-    factors: { fa: "عامل‌های اول", en: "Prime factors" },
-    previous: { fa: "عدد اول پیشین", en: "Previous prime" },
+    factors: { fa: "عوامل اول", en: "Prime factors" },
+    previous: { fa: "عدد اول قبلی", en: "Previous prime" },
     next: { fa: "عدد اول بعدی", en: "Next prime" },
     none: { fa: "ندارد", en: "None" },
     noFactors: {
-        fa: "برای عددهای بزرگ‌تر از ۱۰ به توان ۱۲ عامل‌ها نشان داده نمی‌شوند.",
+        fa: "برای عددهای بزرگ‌تر از ۱۰ به توان ۱۲، عوامل اول نشان داده نمی‌شوند.",
         en: "Factors are not shown for numbers above 10 to the power of 12.",
     },
-    primes: { fa: "عددهای اول", en: "Prime numbers" },
+    primes: { fa: "اعداد اول", en: "Prime numbers" },
 } as const satisfies Record<string, LocalizedText>;
 
 export const modeLabels: Record<PrimeMode, LocalizedText> = {
-    check: { fa: "بررسی یک عدد", en: "Check a Number" },
-    range: { fa: "فهرست در بازه", en: "List a Range" },
+    check: { fa: "تشخیص عدد اول", en: "Check a Number" },
+    range: { fa: "لیست اعداد اول", en: "List Primes in a Range" },
 };
 
 export function countText(count: number, shown: number, locale: Locale): string {
