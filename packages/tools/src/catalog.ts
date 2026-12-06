@@ -61,6 +61,7 @@ import { totpMeta } from "./crypto/totp/meta";
 import { rot13Meta } from "./encoding/rot13/meta";
 import { gcdLcmMeta } from "./calculators/gcd-lcm/meta";
 import { primeNumbersMeta } from "./calculators/prime-numbers/meta";
+import { scientificNotationMeta } from "./calculators/scientific-notation/meta";
 import { fileSignatureMeta } from "./developer/file-signature/meta";
 import { pemDecoderMeta } from "./crypto/pem-decoder/meta";
 import { htmlPreviewMeta } from "./developer/html-preview/meta";
@@ -381,4 +382,5 @@ export const catalog: readonly ToolDefinition[] = [
     rot13Meta,
     gcdLcmMeta,
     primeNumbersMeta,
+    scientificNotationMeta,
 ];

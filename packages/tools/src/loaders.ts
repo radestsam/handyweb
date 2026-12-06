@@ -193,4 +193,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     rot13: () => import("./encoding/rot13/ui"),
     "gcd-lcm": () => import("./calculators/gcd-lcm/ui"),
     "prime-numbers": () => import("./calculators/prime-numbers/ui"),
+    "scientific-notation": () => import("./calculators/scientific-notation/ui"),
 };
