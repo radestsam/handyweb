@@ -192,4 +192,5 @@ export const loaders: Readonly<Record<string, ToolLoader>> = {
     "meta-tag-generator": () => import("./developer/meta-tag-generator/ui"),
     rot13: () => import("./encoding/rot13/ui"),
     "gcd-lcm": () => import("./calculators/gcd-lcm/ui"),
+    "prime-numbers": () => import("./calculators/prime-numbers/ui"),
 };

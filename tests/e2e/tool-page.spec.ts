@@ -651,6 +651,19 @@ test.describe("small text tools", () => {
         await expect(page.getByRole("alert")).toBeVisible();
     });
 
+    test("prime numbers checks a number and lists a range", async ({ page }) => {
+        await page.goto("/en/tools/prime-numbers/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-input]").fill("360");
+        await expect(page.locator("[data-tool-output]")).toHaveValue("360: not prime");
+        await expect(page.locator("[data-prime-factors]")).toContainText("2 × 2 × 2 × 3 × 3 × 5");
+        await page.goto("/fa/tools/prime-numbers/?preset=range");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-input]").fill("10");
+        await page.getByLabel("تا").fill("30");
+        await expect(page.locator("[data-tool-output]")).toHaveValue("11, 13, 17, 19, 23, 29");
+    });
+
     test("text repeater repeats with a new line", async ({ page }) => {
         await page.goto("/fa/tools/text-repeater/");
         await page.locator("[data-tool-ready]").waitFor();

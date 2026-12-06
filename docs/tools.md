@@ -628,6 +628,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | ROT13 Decoder and Encoder           | Encoding                 | `packages/tools/src/encoding/rot13`                     | None                                                                                                                                   |
 | ROT13 and ROT47 Encoder             | Encoding                 | `packages/tools/src/encoding/rot13`                     | None                                                                                                                                   |
 | GCD and LCM Calculator              | Calculators              | `packages/tools/src/calculators/gcd-lcm`                | None                                                                                                                                   |
+| Prime Number Checker and Generator  | Calculators              | `packages/tools/src/calculators/prime-numbers`          | None                                                                                                                                   |
 
 ## Add a Tool
 
