@@ -62,6 +62,7 @@ import { rot13Meta } from "./encoding/rot13/meta";
 import { gcdLcmMeta } from "./calculators/gcd-lcm/meta";
 import { primeNumbersMeta } from "./calculators/prime-numbers/meta";
 import { scientificNotationMeta } from "./calculators/scientific-notation/meta";
+import { fullWidthMeta } from "./text/full-width/meta";
 import { fileSignatureMeta } from "./developer/file-signature/meta";
 import { pemDecoderMeta } from "./crypto/pem-decoder/meta";
 import { htmlPreviewMeta } from "./developer/html-preview/meta";
@@ -383,4 +384,5 @@ export const catalog: readonly ToolDefinition[] = [
     gcdLcmMeta,
     primeNumbersMeta,
     scientificNotationMeta,
+    fullWidthMeta,
 ];

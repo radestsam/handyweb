@@ -673,6 +673,17 @@ test.describe("small text tools", () => {
         await expect(page.locator('[data-notation="scientific"]')).toHaveText("1.23 × 10⁵");
     });
 
+    test("full-width converts both ways", async ({ page }) => {
+        await page.goto("/en/tools/full-width/");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-input]").fill("ＡＢＣ　１２３");
+        await expect(page.locator("[data-tool-output]")).toHaveValue("ABC 123");
+        await page.goto("/fa/tools/full-width/?preset=full");
+        await page.locator("[data-tool-ready]").waitFor();
+        await page.locator("[data-tool-input]").fill("A1");
+        await expect(page.locator("[data-tool-output]")).toHaveValue("Ａ１");
+    });
+
     test("text repeater repeats with a new line", async ({ page }) => {
         await page.goto("/fa/tools/text-repeater/");
         await page.locator("[data-tool-ready]").waitFor();
