@@ -19,7 +19,7 @@ export const fullWidthMeta: ToolDefinition = {
         en: "Full-Width and Half-Width Converter Online",
     },
     description: {
-        fa: "حروف و اعداد تمام‌عرض مثل ＡＢＣ و ２０２６ را به متن معمولی برگردانید، یا متن معمولی را تمام‌عرض کنید. این نویسه‌ها معمولا از متن چینی و ژاپنی کپی می‌شوند و جست‌وجو را خراب می‌کنند.",
+        fa: "حروف و اعداد تمام‌عرض مثل ＡＢＣ و ２０２６ را به متن معمولی برگردانید، یا متن معمولی را تمام‌عرض کنید. این حروف از متن چینی و ژاپنی می‌آیند و جست‌وجو را خراب می‌کنند.",
         en: "Turn full-width characters like ＡＢＣ and １２３ back into normal text, or make ｗｉｄｅ aesthetic text from normal letters. Fixes text copied from Chinese or Japanese sources.",
     },
     keywords: {
