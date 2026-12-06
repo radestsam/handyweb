@@ -18,16 +18,20 @@ const total =
     locale === "fa" ? new Intl.NumberFormat("fa-IR").format(tools.length) : `${tools.length}`;
 
 // The title, description, and link of each tool, for the bookmarked tools.
-// The script reads it; nothing else on the page does.
+// The script reads it; nothing else on the page does. A popular tool uses its
+// home page copy, so it reads the same in both sections.
 const bookmarkTools = Object.fromEntries(
-    tools.map((tool) => [
-        tool.id,
-        {
-            href: localePath(locale, `/tools/${tool.slug}`),
-            title: tool.title[locale],
-            description: tool.description[locale],
-        },
-    ]),
+    tools.map((tool) => {
+        const home = (HOME_COPY as Partial<typeof HOME_COPY>)[tool.slug as keyof typeof HOME_COPY];
+        return [
+            tool.id,
+            {
+                href: localePath(locale, `/tools/${tool.slug}`),
+                title: home?.[locale].title ?? tool.title[locale],
+                description: home?.[locale].description ?? tool.description[locale],
+            },
+        ];
+    }),
 );
 
 const text = {

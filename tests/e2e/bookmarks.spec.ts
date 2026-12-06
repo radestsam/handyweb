@@ -16,7 +16,7 @@ test("a bookmarked tool shows on the home page until it is removed", async ({ pa
         '["base64"]',
     );
 
-    await page.goto("/fa/tools/hash/");
+    await page.goto("/fa/tools/password-generator/");
     await page.getByRole("button", { name: "نشان کردن این ابزار" }).click();
 
     await page.goto("/en/");
@@ -25,15 +25,20 @@ test("a bookmarked tool shows on the home page until it is removed", async ({ pa
     await expect(section.getByRole("heading")).toHaveText("Bookmarked Tools");
     const links = section.getByRole("link");
     await expect(links).toHaveCount(2);
+    // A popular tool reads the same in both sections.
+    const popular = page.locator(
+        'section[aria-labelledby="popular"] a[href="/en/tools/password-generator/"]',
+    );
+    await expect(links.first()).toHaveText((await popular.textContent()) ?? "");
     // The newest bookmark comes first.
-    await expect(links.first()).toHaveAttribute("href", "/en/tools/hash/");
+    await expect(links.first()).toHaveAttribute("href", "/en/tools/password-generator/");
     await expect(links.nth(1)).toHaveAttribute("href", "/en/tools/base64/");
 
     await page.goto("/fa/tools/base64/");
     const fa = page.getByRole("button", { name: "نشان کردن این ابزار" });
     await expect(fa).toHaveAttribute("aria-pressed", "true");
     await fa.click();
-    await page.goto("/fa/tools/hash/");
+    await page.goto("/fa/tools/password-generator/");
     await page.getByRole("button", { name: "نشان کردن این ابزار" }).click();
     expect(await page.evaluate(() => localStorage.getItem("handyweb:bookmarks"))).toBeNull();
 
