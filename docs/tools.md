@@ -625,6 +625,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | Robots.txt Validator                | Developer                | `packages/tools/src/developer/robots-txt-validator`     | None                                                                                                                                   |
 | Robots.txt Generator                | Developer                | `packages/tools/src/developer/robots-txt-generator`     | None                                                                                                                                   |
 | Meta Tag Generator                  | Developer                | `packages/tools/src/developer/meta-tag-generator`       | None                                                                                                                                   |
+| ROT13 Decoder and Encoder           | Encoding                 | `packages/tools/src/encoding/rot13`                     | None                                                                                                                                   |
 
 ## Add a Tool
 

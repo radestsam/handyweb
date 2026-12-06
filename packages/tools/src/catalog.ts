@@ -58,6 +58,7 @@ import { gzipMeta } from "./encoding/gzip/meta";
 import { subtitleConverterMeta } from "./text/subtitle-converter/meta";
 import { aesGcmMeta } from "./crypto/aes-gcm/meta";
 import { totpMeta } from "./crypto/totp/meta";
+import { rot13Meta } from "./encoding/rot13/meta";
 import { fileSignatureMeta } from "./developer/file-signature/meta";
 import { pemDecoderMeta } from "./crypto/pem-decoder/meta";
 import { htmlPreviewMeta } from "./developer/html-preview/meta";
@@ -375,4 +376,5 @@ export const catalog: readonly ToolDefinition[] = [
     robotsTxtValidatorMeta,
     robotsTxtGeneratorMeta,
     metaTagGeneratorMeta,
+    rot13Meta,
 ];
