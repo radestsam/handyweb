@@ -13,6 +13,10 @@ const KB = 1024;
 const BUDGET = {
     // A page without a tool: the theme, language, and search scripts only.
     page: 15 * KB,
+    // The home page (en/index.html, fa/index.html): the page scripts plus the
+    // inline title and description of every tool for the bookmarked tools
+    // (about 13 to 15 KB gzip). Owner decision of 2026-12-06, see docs/ci.md.
+    home: 22 * KB,
     // A tool page: React, the island, and the shared tool UI.
     toolPage: 90 * KB,
     // One tool chunk, loaded on demand.
@@ -79,8 +83,9 @@ for (const html of files(DIST).filter((f) => f.endsWith(".html"))) {
         .reduce((a, b) => a + b, 0);
     const total = [...seen].map(gz).reduce((a, b) => a + b, 0) + inline;
     const isTool = text.includes("<astro-island");
-    const budget = isTool ? BUDGET.toolPage : BUDGET.page;
     const page = relative(DIST, html);
+    const isHome = /^(fa|en)\/index\.html$/.test(page);
+    const budget = isTool ? BUDGET.toolPage : isHome ? BUDGET.home : BUDGET.page;
     report.push([total, page]);
     if (total > budget) failures.push(`${page}: ${(total / KB).toFixed(1)} KB > ${budget / KB} KB`);
 }
