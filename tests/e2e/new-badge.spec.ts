@@ -10,12 +10,13 @@ const newTool = catalog.find((tool) => tool.id === NEW_TOOL);
 test("the newest tool has the badge in the tool list", async ({ page }) => {
     expect(newTool).toBeDefined();
     await page.goto("/en/tools/");
-    const badges = page.locator("main [data-new-badge]");
-    await expect(badges).toHaveCount(1);
-    await expect(badges).toHaveText("New");
-    await expect(
-        page.locator(`main a[href="/en/tools/${newTool!.slug}/"] [data-new-badge]`),
-    ).toHaveCount(1);
+    // A tool with `alsoIn` is listed in more than one group, so count links.
+    const links = page.locator(`main a[href="/en/tools/${newTool!.slug}/"]`);
+    const count = await links.count();
+    expect(count).toBeGreaterThan(0);
+    await expect(links.locator("[data-new-badge]")).toHaveCount(count);
+    await expect(page.locator("main [data-new-badge]")).toHaveCount(count);
+    await expect(page.locator("main [data-new-badge]").first()).toHaveText("New");
 });
 
 test("the newest tool has the badge on its page", async ({ page }) => {
