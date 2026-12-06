@@ -63,7 +63,7 @@ export function featuredTools(): ToolDefinition[] {
  * moves to that tool. The id must be a published tool: `isNewTool` throws at
  * build time if it is missing.
  */
-export const NEW_TOOL = "gcd-lcm";
+export const NEW_TOOL = "prime-numbers";
 
 export function isNewTool(tool: ToolDefinition): boolean {
     if (!tools.some((t) => t.id === NEW_TOOL)) {

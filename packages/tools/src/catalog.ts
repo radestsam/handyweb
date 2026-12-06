@@ -60,6 +60,7 @@ import { aesGcmMeta } from "./crypto/aes-gcm/meta";
 import { totpMeta } from "./crypto/totp/meta";
 import { rot13Meta } from "./encoding/rot13/meta";
 import { gcdLcmMeta } from "./calculators/gcd-lcm/meta";
+import { primeNumbersMeta } from "./calculators/prime-numbers/meta";
 import { fileSignatureMeta } from "./developer/file-signature/meta";
 import { pemDecoderMeta } from "./crypto/pem-decoder/meta";
 import { htmlPreviewMeta } from "./developer/html-preview/meta";
@@ -379,4 +380,5 @@ export const catalog: readonly ToolDefinition[] = [
     metaTagGeneratorMeta,
     rot13Meta,
     gcdLcmMeta,
+    primeNumbersMeta,
 ];
