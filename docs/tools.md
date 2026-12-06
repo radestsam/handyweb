@@ -630,6 +630,7 @@ Every tool of the site, and how to add one. The list is also in the [catalog](..
 | GCD and LCM Calculator              | Calculators              | `packages/tools/src/calculators/gcd-lcm`                | None                                                                                                                                   |
 | Prime Number Checker and Generator  | Calculators              | `packages/tools/src/calculators/prime-numbers`          | None                                                                                                                                   |
 | Scientific Notation Converter       | Calculators              | `packages/tools/src/calculators/scientific-notation`    | None                                                                                                                                   |
+| Full-Width and Half-Width Converter | Text                     | `packages/tools/src/text/full-width`                    | None                                                                                                                                   |
 
 ## Add a Tool
 
