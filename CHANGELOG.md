@@ -4,6 +4,23 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+## 1.4.0 - 2026-12-06
+
+### Added
+
+- ROT13 Decoder and Encoder: one step encodes and decodes, with ROT47 for digits and symbols. The page says that it is not encryption.
+- GCD and LCM Calculator: two or more whole numbers, with Persian digits. Very large numbers stay exact.
+- Prime Number Checker and Generator: check a number, see its prime factors and the next and previous prime, or list the primes of a range up to 10 million.
+- Scientific Notation Converter: scientific, E, engineering, and standard forms, with optional rounding to significant figures. No digit is lost.
+- Full-Width and Half-Width Converter: turn characters such as ＡＢＣ and １２３ into normal text, or make full-width text.
+- A "New" badge on the newest tool, in the tool lists, in the sidebar, and on its page. It moves when the next tool is added.
+- Bookmarks: a Bookmark button next to the title of each tool page, and a Bookmarked Tools section above Popular Tools on the home page. The list stays in your browser.
+
+### Changed
+
+- The browser stores a third key, `handyweb:bookmarks`, with the ids of the bookmarked tools only. The privacy page lists it.
+- Titles, descriptions, and keywords of the new tools use the phrases that people search for, in Persian and English.
+
 ## 1.3.1 - 2026-12-05
 
 ### Changed
