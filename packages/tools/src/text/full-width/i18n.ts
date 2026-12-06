@@ -6,8 +6,8 @@ export const strings = {
 } as const satisfies Record<string, LocalizedText>;
 
 export const modeLabels: Record<WidthMode, LocalizedText> = {
-    half: { fa: "نیم‌پهنا (ASCII)", en: "Half-Width (ASCII)" },
-    full: { fa: "تمام‌پهنا", en: "Full-Width" },
+    half: { fa: "نیم‌عرض (متن معمولی)", en: "Half-Width (Normal Text)" },
+    full: { fa: "تمام‌عرض", en: "Full-Width" },
 };
 
 export function changedText(count: number, locale: Locale): string {
