@@ -156,6 +156,17 @@ The `Deploy` workflow (`.github/workflows/deploy.yml`) runs the checks, builds t
 | `/` answers with a 301                     | `/` is a page with a meta refresh to `/fa/`.                                                                                                                               | GitHub Pages does not read `_redirects`.                                                                                                    |
 | Release deploys to the production server   | The release job attaches the build as `handyweb-vX.Y.Z.tar.gz`. The deploy job uses the `production` environment.                                                          | The same build can go to a second host later.                                                                                               |
 
+## Fonts
+
+The Markdown to PDF tool lets people choose fonts. All of them are self-hosted: the files come from pinned `@fontsource` packages in `packages/tools`, are built into `/_astro/`, and load from this site only when a person picks the font. No font comes from Google Fonts or any other font service. The list is in `packages/tools/src/pdf/markdown-to-pdf/fonts.ts`, and every font needs a loader in `font-loaders.ts` (a unit test checks that the two match).
+
+| Role              | Fonts                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| Body and headings | Vazirmatn, Estedad, Noto Naskh Arabic, Inter, Noto Sans, Merriweather, Noto Serif (Lalezar for headings only) |
+| Code              | JetBrains Mono, Fira Code                                                                                     |
+
+All of them use the SIL Open Font License 1.1. The credits are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The tool page says that the fonts are from Google Fonts under this license. To add a font, add the package with an exact version, add it to the notices, and add an entry to `fonts.ts` and `font-loaders.ts`.
+
 ## Privacy Promise
 
 - A tool marked `local` never sends its input, its output, or a file name over the network.

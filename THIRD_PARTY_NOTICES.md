@@ -4,10 +4,18 @@ HandyWeb is licensed under the Apache License 2.0 (see `LICENSE`). It ships the 
 
 ## Fonts
 
-| Component | Version                                | License                   | Source                                            | Shipped files                           |
-| --------- | -------------------------------------- | ------------------------- | ------------------------------------------------- | --------------------------------------- |
-| Noto Sans | `@fontsource-variable/noto-sans` 5.3.0 | SIL Open Font License 1.1 | https://github.com/notofonts/latin-greek-cyrillic | Latin and Latin Extended variable WOFF2 |
-| Estedad   | `@fontsource-variable/estedad` 5.3.0   | SIL Open Font License 1.1 | https://github.com/aminabedi68/Estedad            | Arabic-script variable WOFF2            |
+| Component         | Version                                        | License                   | Source                                            | Shipped files                                         |
+| ----------------- | ---------------------------------------------- | ------------------------- | ------------------------------------------------- | ----------------------------------------------------- |
+| Noto Sans         | `@fontsource-variable/noto-sans` 5.3.0         | SIL Open Font License 1.1 | https://github.com/notofonts/latin-greek-cyrillic | Latin and Latin Extended variable WOFF2               |
+| Estedad           | `@fontsource-variable/estedad` 5.3.0           | SIL Open Font License 1.1 | https://github.com/aminabedi68/Estedad            | Arabic-script variable WOFF2                          |
+| Vazirmatn         | `@fontsource-variable/vazirmatn` 5.3.1         | SIL Open Font License 1.1 | https://github.com/rastikerdar/vazirmatn          | Markdown to PDF tool: Arabic and Latin variable WOFF2 |
+| Noto Naskh Arabic | `@fontsource-variable/noto-naskh-arabic` 5.3.1 | SIL Open Font License 1.1 | https://github.com/notofonts/arabic               | Markdown to PDF tool: Arabic and Latin variable WOFF2 |
+| Lalezar           | `@fontsource/lalezar` 5.3.1                    | SIL Open Font License 1.1 | https://github.com/BornaIz/Lalezar                | Markdown to PDF tool: Arabic and Latin WOFF2 and WOFF |
+| Inter             | `@fontsource-variable/inter` 5.3.1             | SIL Open Font License 1.1 | https://github.com/rsms/inter                     | Markdown to PDF tool: variable WOFF2                  |
+| Merriweather      | `@fontsource-variable/merriweather` 5.3.1      | SIL Open Font License 1.1 | https://github.com/EbenSorkin/Merriweather4       | Markdown to PDF tool: variable WOFF2                  |
+| Noto Serif        | `@fontsource-variable/noto-serif` 5.3.1        | SIL Open Font License 1.1 | https://github.com/notofonts/latin-greek-cyrillic | Markdown to PDF tool: variable WOFF2                  |
+| JetBrains Mono    | `@fontsource-variable/jetbrains-mono` 5.3.1    | SIL Open Font License 1.1 | https://github.com/JetBrains/JetBrainsMono        | Markdown to PDF tool: variable WOFF2                  |
+| Fira Code         | `@fontsource-variable/fira-code` 5.3.1         | SIL Open Font License 1.1 | https://github.com/tonsky/FiraCode                | Markdown to PDF tool: variable WOFF2                  |
 
 The full license text of each font is in its package: `node_modules/@fontsource-variable/<name>/LICENSE`.
 

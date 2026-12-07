@@ -1,0 +1,50 @@
+import type { LocalizedText } from "@handyweb/core";
+
+export const strings = {
+    markdown: { fa: "Markdown", en: "Markdown" },
+    placeholder: {
+        fa: "Markdown را بنویسید، بچسبانید یا فایل .md را اینجا رها کنید",
+        en: "Write or paste Markdown, or drop an .md file here",
+    },
+    openFile: { fa: "باز کردن", en: "Open file" },
+    tooLarge: {
+        fa: "فایل بیش از ۲ مگابایت است.",
+        en: "The file is larger than 2 MB.",
+    },
+    bodyFont: { fa: "قلم متن", en: "Body font" },
+    headingFont: { fa: "قلم سرتیترها", en: "Heading font" },
+    codeFont: { fa: "قلم کد", en: "Code font" },
+    scriptArabic: { fa: "فارسی", en: "Persian" },
+    scriptLatin: { fa: "لاتین", en: "Latin" },
+    fontLoading: { fa: "در حال بارگیری قلم…", en: "Loading the font…" },
+    pageSize: { fa: "اندازهٔ برگه", en: "Page size" },
+    a4: { fa: "A4", en: "A4" },
+    letter: { fa: "Letter", en: "Letter" },
+    margin: { fa: "حاشیه", en: "Margins" },
+    narrow: { fa: "کم", en: "Narrow" },
+    normal: { fa: "متوسط", en: "Normal" },
+    wide: { fa: "زیاد", en: "Wide" },
+    textSize: { fa: "اندازهٔ متن", en: "Text size" },
+    small: { fa: "کوچک", en: "Small" },
+    medium: { fa: "متوسط", en: "Medium" },
+    large: { fa: "بزرگ", en: "Large" },
+    direction: { fa: "جهت متن", en: "Text direction" },
+    auto: { fa: "خودکار", en: "Auto" },
+    rtl: { fa: "راست‌به‌چپ", en: "Right to left" },
+    ltr: { fa: "چپ‌به‌راست", en: "Left to right" },
+    preview: { fa: "پیش‌نمایش", en: "Preview" },
+    previewEmpty: {
+        fa: "برگه با نوشتن شما پر می‌شود.",
+        en: "The sheet fills as you write.",
+    },
+    print: { fa: "ساخت PDF", en: "Make PDF" },
+    preparing: { fa: "در حال آماده‌سازی…", en: "Getting ready…" },
+    blocked: {
+        fa: "تصویر اینترنتی بارگیری نمی‌شود و در PDF یک برچسب جای آن می‌آید. تعداد",
+        en: "Web images are not loaded. A label replaces each one in the PDF. Count",
+    },
+    credits: {
+        fa: "همهٔ قلم‌ها از Google Fonts هستند و با پروانهٔ SIL Open Font License 1.1 منتشر شده‌اند.",
+        en: "All fonts are from Google Fonts and are licensed under the SIL Open Font License 1.1.",
+    },
+} as const satisfies Record<string, LocalizedText>;

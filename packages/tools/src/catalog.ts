@@ -99,6 +99,7 @@ import { pdfSignatureMeta } from "./pdf/pdf-signature/meta";
 import { pdfCropMeta } from "./pdf/pdf-crop/meta";
 import { pdfFlattenMeta } from "./pdf/pdf-flatten/meta";
 import { pdfImagesMeta } from "./pdf/pdf-images/meta";
+import { markdownToPdfMeta } from "./pdf/markdown-to-pdf/meta";
 import { textToPdfMeta } from "./pdf/text-to-pdf/meta";
 import { cbzToPdfMeta } from "./pdf/cbz-to-pdf/meta";
 import { docxToMarkdownMeta } from "./text/docx-to-markdown/meta";
@@ -290,6 +291,7 @@ export const catalog: readonly ToolDefinition[] = [
     pdfCropMeta,
     pdfFlattenMeta,
     pdfImagesMeta,
+    markdownToPdfMeta,
     textToPdfMeta,
     cbzToPdfMeta,
     docxToMarkdownMeta,

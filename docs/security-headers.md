@@ -34,6 +34,8 @@ The HTML Previewer and the Markdown Editor show their result in a `srcdoc` frame
 - `html-preview`: `script-src` and `style-src`, because the preview can run the inline scripts and styles of the pasted HTML.
 - `markdown-editor`: `style-src`, for the style of the preview.
 
+The Markdown to PDF tool needs no override. It prints a copy of the page in the page itself, sets its fonts and sizes through custom properties set from script (`element.style.setProperty`), and sets the page size with a constructed style sheet (`document.adoptedStyleSheets`). None of these is an inline style, so `style-src 'self'` allows them.
+
 `'unsafe-inline'` turns hashes off, so these pages get no hashes. The frames are sandboxed without `allow-same-origin`, and their own meta policy blocks every network request. A separate origin for the previews would remove the override, but the site has no second origin.
 
 ## Other Headers

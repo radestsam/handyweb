@@ -4,6 +4,10 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+### Added
+
+- Markdown to PDF: Markdown or an `.md` file to a PDF with text that can be selected. Pick the body, heading, and code fonts from ten self-hosted fonts (Vazirmatn, Estedad, Noto Naskh Arabic, Lalezar, Inter, Noto Sans, Merriweather, Noto Serif, JetBrains Mono, Fira Code), the page size, margins, text size, and direction. A line with `<!-- pagebreak -->` or `\pagebreak` starts a new page. The browser makes the PDF through its print dialog, and the first level 1 heading names the file.
+
 ## 1.4.0 - 2026-12-06
 
 ### Added
