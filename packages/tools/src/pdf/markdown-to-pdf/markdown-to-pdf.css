@@ -1,0 +1,304 @@
+/*
+ * The page style of the Markdown to PDF tool. It is the same style for the
+ * preview and for the printed copy. The font, the size, and the weights come
+ * from custom properties that the tool sets on the element.
+ */
+.hw-md {
+    font-family: var(--hw-md-body);
+    font-size: var(--hw-md-size);
+    line-height: 1.75;
+    color: #111827;
+    background: #ffffff;
+    overflow-wrap: anywhere;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.hw-md > :first-child {
+    margin-block-start: 0;
+}
+
+.hw-md h1,
+.hw-md h2,
+.hw-md h3,
+.hw-md h4,
+.hw-md h5,
+.hw-md h6 {
+    font-family: var(--hw-md-heading);
+    font-weight: var(--hw-md-heading-weight);
+    line-height: 1.35;
+    margin-block: 1.5em 0.5em;
+    break-after: avoid;
+    break-inside: avoid;
+}
+
+.hw-md h1 {
+    font-size: 2em;
+    padding-block-end: 0.25em;
+    border-block-end: 1px solid #d1d5db;
+}
+
+.hw-md h2 {
+    font-size: 1.6em;
+    padding-block-end: 0.2em;
+    border-block-end: 1px solid #e5e7eb;
+}
+
+.hw-md h3 {
+    font-size: 1.3em;
+}
+
+.hw-md h4 {
+    font-size: 1.1em;
+}
+
+.hw-md h5,
+.hw-md h6 {
+    font-size: 1em;
+}
+
+.hw-md p,
+.hw-md ul,
+.hw-md ol,
+.hw-md blockquote,
+.hw-md table,
+.hw-md pre {
+    margin-block: 0 1em;
+}
+
+.hw-md strong,
+.hw-md b,
+.hw-md th {
+    font-weight: var(--hw-md-bold);
+}
+
+.hw-md ul,
+.hw-md ol {
+    padding-inline-start: 1.75em;
+}
+
+.hw-md li > ul,
+.hw-md li > ol {
+    margin-block-end: 0;
+}
+
+.hw-md li {
+    margin-block: 0.2em;
+}
+
+.hw-md input[type="checkbox"] {
+    margin-inline: 0 0.5em;
+}
+
+.hw-md blockquote {
+    margin-inline: 0;
+    padding-inline: 1em 0.5em;
+    border-inline-start: 4px solid #cbd5e1;
+    color: #475569;
+    break-inside: avoid;
+}
+
+.hw-md a {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.hw-md code,
+.hw-md pre {
+    font-family: var(--hw-md-code);
+    direction: ltr;
+    text-align: start;
+}
+
+.hw-md code {
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: #f1f5f9;
+    unicode-bidi: isolate;
+}
+
+.hw-md pre {
+    padding: 0.8em 1em;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #f8fafc;
+    font-size: 0.9em;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    break-inside: avoid;
+}
+
+.hw-md pre code {
+    padding: 0;
+    background: none;
+    font-size: 1em;
+}
+
+.hw-md table {
+    border-collapse: collapse;
+    max-inline-size: 100%;
+    break-inside: avoid;
+}
+
+.hw-md th,
+.hw-md td {
+    padding: 0.4em 0.7em;
+    border: 1px solid #cbd5e1;
+    text-align: start;
+}
+
+.hw-md th {
+    background: #f1f5f9;
+}
+
+.hw-md img {
+    max-inline-size: 100%;
+    block-size: auto;
+    break-inside: avoid;
+}
+
+.hw-md hr {
+    margin-block: 1.5em;
+    border: 0;
+    border-block-start: 1px solid #cbd5e1;
+}
+
+.hw-md-blocked {
+    padding: 0.1em 0.5em;
+    border-radius: 4px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 0.85em;
+}
+
+/* A page break. On the screen it is a dashed line; in print it is invisible. */
+.hw-md-break {
+    block-size: 0;
+    break-after: page;
+}
+
+.hw-md-preview .hw-md-break {
+    margin-block: 1.2em;
+    border-block-start: 1px dashed #94a3b8;
+}
+
+/*
+ * The printed copy sits in the body and is the only thing the print shows.
+ * The page has no margin, so the browser prints no title and no address. The
+ * side space is the padding of the root. The top and bottom space is the
+ * header and the footer of the frame table, which repeat on each page.
+ */
+.hw-md-print-root {
+    display: none;
+    padding-inline: var(--hw-md-margin);
+    box-sizing: border-box;
+}
+
+.hw-md-frame {
+    inline-size: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.hw-md-frame > thead > tr > td,
+.hw-md-frame > tfoot > tr > td,
+.hw-md-frame > tbody > tr > td {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    vertical-align: top;
+}
+
+.hw-md-gap {
+    block-size: var(--hw-md-margin);
+}
+
+@media print {
+    body.hw-md-printing > *:not(.hw-md-print-root) {
+        display: none !important;
+    }
+
+    body.hw-md-printing > .hw-md-print-root {
+        display: block !important;
+    }
+
+    body.hw-md-printing,
+    html:has(body.hw-md-printing) {
+        background: #ffffff !important;
+        color: #111827 !important;
+    }
+
+    .hw-md-break {
+        margin: 0;
+        border: 0;
+    }
+}
+
+/*
+ * The preview: a sheet of paper on a desk. The sheet has the shape of the page.
+ * Its text and margins scale with its width (a container query unit), so the
+ * lines wrap where they wrap in the PDF. The dashed lines show the margins.
+ */
+.hw-desk {
+    /* Defaults for the page before the script sets the real values. */
+    --hw-sheet-mm: 210;
+    --hw-sheet-ratio: 210 / 297;
+    --hw-md-pt: 12;
+    --hw-md-margin-mm: 20;
+    overflow: auto;
+    background: #ffffff;
+}
+
+.hw-sheet {
+    container-type: inline-size;
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: var(--hw-sheet-ratio);
+    background: #ffffff;
+}
+
+.hw-sheet::before,
+.hw-sheet::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-color: color-mix(in srgb, var(--hw-primary) 30%, transparent);
+    border-style: dashed;
+    border-width: 0;
+    transition: inset 0.25s ease;
+}
+
+.hw-sheet::before {
+    inset-block: 0;
+    inset-inline: calc(var(--hw-md-margin-mm) / var(--hw-sheet-mm) * 100cqw);
+    border-inline-width: 1px;
+}
+
+.hw-sheet::after {
+    inset-inline: 0;
+    inset-block-start: calc(var(--hw-md-margin-mm) / var(--hw-sheet-mm) * 100cqw);
+    border-block-start-width: 1px;
+}
+
+.hw-md-preview {
+    position: relative;
+    padding: calc(var(--hw-md-margin-mm) / var(--hw-sheet-mm) * 100cqw);
+    font-size: calc(var(--hw-md-pt) * 25.4 / 72 / var(--hw-sheet-mm) * 100cqw);
+    background: transparent;
+}
+
+.hw-md-preview .hw-md-empty {
+    margin: 0;
+    color: #64748b;
+    font-family: var(--hw-md-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hw-sheet::before,
+    .hw-sheet::after {
+        transition: none;
+    }
+}
