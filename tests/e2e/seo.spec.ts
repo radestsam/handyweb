@@ -11,6 +11,17 @@ test("sitemap pages have unique, complete metadata", async ({ request, browserNa
     );
     expect(urls.length).toBeGreaterThan(10);
 
+    // A tool page has a `lastmod` date (the last commit of its folder). Other
+    // pages have none, because no date is exact for them. A date is a plain
+    // date that is not in the future.
+    const dates = [...xml.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)];
+    expect(dates.length, "tool pages with lastmod").toBeGreaterThan(100);
+    for (const [, loc, date] of dates) {
+        expect(new URL(loc as string).pathname, "lastmod only on tool pages").toContain("/tools/");
+        expect(date, loc).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(Date.parse(date as string), loc).toBeLessThanOrEqual(Date.now() + 864e5);
+    }
+
     const titles = new Map<string, string>();
     const images = new Set<string>();
     const descriptions = new Map<string, string>();

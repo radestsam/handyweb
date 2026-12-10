@@ -14,14 +14,14 @@ This document describes the system as the code defines it. Update it in the same
 
 ## Routes
 
-| Path                             | Source                                                                                                   |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `/`                              | `pages/index.astro`: meta refresh to `/fa/`. Hosts that read `public/_redirects` answer with a 301 first |
-| `/{fa,en}/` and the static pages | `pages/[locale]/*.astro`                                                                                 |
-| `/{fa,en}/tools/`                | Directory of published tools                                                                             |
-| `/{fa,en}/tools/<slug>/`         | One page per published tool. Each alias slug is a redirect page with `noindex`                           |
-| `/{fa,en}/categories/<slug>/`    | Only categories with a published tool                                                                    |
-| `/sitemap.xml`                   | Canonical pages only, with `hreflang` alternates                                                         |
+| Path                             | Source                                                                                                                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                              | `pages/index.astro`: meta refresh to `/fa/`. Hosts that read `public/_redirects` answer with a 301 first                                                                             |
+| `/{fa,en}/` and the static pages | `pages/[locale]/*.astro`                                                                                                                                                             |
+| `/{fa,en}/tools/`                | Directory of published tools                                                                                                                                                         |
+| `/{fa,en}/tools/<slug>/`         | One page per published tool. Each alias slug is a redirect page with `noindex`                                                                                                       |
+| `/{fa,en}/categories/<slug>/`    | Only categories with a published tool                                                                                                                                                |
+| `/sitemap.xml`                   | Canonical pages only, with `hreflang` alternates. Tool pages have `lastmod` (date of the last commit of the tool folder; needs full git history, `deploy.yml` uses `fetch-depth: 0`) |
 
 ## CI
 
