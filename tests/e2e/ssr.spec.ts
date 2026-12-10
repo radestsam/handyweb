@@ -41,7 +41,13 @@ for (const path of toolPaths) {
         const errors: string[] = [];
         page.on("pageerror", (error) => errors.push(error.message));
         page.on("console", (message) => {
-            if (message.type() === "error") errors.push(message.text());
+            if (message.type() !== "error") return;
+            // The preview frames of html-preview and markdown-editor are sandboxed
+            // without allow-scripts, and their documents have no script. Playwright
+            // Chromium still logs this line when its own injected script is refused
+            // there. It is not an error of the page.
+            if (message.text().startsWith("Blocked script execution in 'about:srcdoc'")) return;
+            errors.push(message.text());
         });
         await page.goto(path);
         await page.waitForLoadState("networkidle");
