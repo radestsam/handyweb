@@ -4,6 +4,22 @@ All notable changes to HandyWeb are listed here. The project uses [Semantic Vers
 
 ## Unreleased
 
+## 1.5.1 - 2026-12-10
+
+### Added
+
+- The sitemap lists a `lastmod` date for each tool page. The date comes from the last Git change to that tool.
+
+### Changed
+
+- Dependencies: Astro 7.5.0, Vite 8.4.1, Playwright 1.65.2, Prettier 3.10.2, marked 18.4.0, `@cfworker/json-schema` 4.1.7, and `actions/setup-node` 7.2.0. The `css-what` package moves to 8.1.0 to clear the audit warnings.
+- The browser test jobs in CI have a 40-minute limit, and three browser tests allow for differences in Firefox and WebKit.
+
+### Fixed
+
+- Time Zone Converter: the page renders the same on the server and in the browser, so the hydration error in Firefox and WebKit is gone.
+- Image Watermark: the preview no longer fails when the font does not load.
+
 ## 1.5.0 - 2026-12-07
 
 ### Added
