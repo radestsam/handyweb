@@ -137,6 +137,7 @@ export default function ImageWatermark({ locale, presetOptions }: ToolUiProps) {
         const family = getComputedStyle(document.body).fontFamily || "sans-serif";
         void document.fonts
             .load(`600 40px ${family}`, settings.text || "a")
+            .catch(() => []) // A font that fails to load leaves the fallback font.
             .then(() => setFontFamily(family));
     }, [settings.text]);
 

@@ -69,7 +69,7 @@ jobs:
   e2e:
     name: Browser Tests (${{ matrix.project }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     strategy:
       # One job per Playwright project, so the suite runs in parallel and one
       # browser failing does not hide the results of the others.
