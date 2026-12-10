@@ -41,6 +41,7 @@
     },
     "resolutions": {
         "**/cross-spawn": "^7.1.0",
+        "**/css-what": "^8.1.0",
         "**/js-beautify/glob": "14.0.6",
         "**/js-beautify/glob/minimatch": "11.0.10",
         "**/js-beautify/editorconfig/minimatch": "11.0.10"
