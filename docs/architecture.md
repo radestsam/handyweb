@@ -34,7 +34,7 @@ Every page has a Persian and an English URL: `/fa/...` and `/en/...`. `/` goes t
 | `/<locale>/opensource/`        | License and dependencies                                             |
 | `/<locale>/contribute/`        | How to help                                                          |
 
-`/sitemap.xml` lists every canonical page in both languages.
+`/sitemap.xml` lists every canonical page in both languages. A tool page has a `lastmod` date from `git log` of its folder. The date is left out when git history is not there.
 
 ### Search Metadata
 
