@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { toToolError } from "@handyweb/core/runtime";
-import { Button, ErrorMessage, Ltr, type ToolUiProps } from "@handyweb/core/ui";
+import { Button, ErrorMessage, Ltr, useClient, type ToolUiProps } from "@handyweb/core/ui";
 import { strings } from "./i18n";
 import { DEFAULT_ZONES, formatOffset, offsetMinutes, parseWallTime, zonedToUtc } from "./logic";
 
@@ -34,10 +34,16 @@ function localInput(now: number, zone: string): string {
 
 export default function TimeZoneConverter({ locale }: ToolUiProps) {
     const t = (key: keyof typeof strings) => strings[key][locale];
-    const zones = useMemo(() => allZones(), []);
-    const [from, setFrom] = useState(
-        () => Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Tehran",
-    );
+    // The server and the first client render must give the same HTML. The zone
+    // list and the time zone of the device differ between Node and a browser,
+    // so until the page is on the client the tool shows the short default list
+    // and UTC. React then renders again with the real values.
+    const client = useClient();
+    const zones = useMemo(() => (client ? allZones() : DEFAULT_ZONES), [client]);
+    const [chosenFrom, setFrom] = useState<string | null>(null);
+    const from =
+        chosenFrom ??
+        (client ? Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Tehran" : "UTC");
     const [time, setTime] = useState("");
     const [targets, setTargets] = useState<string[]>(DEFAULT_ZONES);
     const [adding, setAdding] = useState("");
