@@ -10,9 +10,9 @@
         "check": "astro check"
     },
     "dependencies": {
-        "@astrojs/react": "7.1.9",
-        "@fontsource-variable/estedad": "5.3.0",
-        "@fontsource-variable/noto-sans": "5.3.0",
+        "@astrojs/react": "7.1.10",
+        "@fontsource-variable/estedad": "5.3.1",
+        "@fontsource-variable/noto-sans": "5.3.1",
         "@handyweb/core": "0.0.0",
         "@handyweb/tools": "0.0.0",
         "@tailwindcss/vite": "4.3.5",
