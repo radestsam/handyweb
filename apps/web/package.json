@@ -10,20 +10,20 @@
         "check": "astro check"
     },
     "dependencies": {
-        "@astrojs/react": "7.1.9",
-        "@fontsource-variable/estedad": "5.3.0",
-        "@fontsource-variable/noto-sans": "5.3.0",
+        "@astrojs/react": "7.1.10",
+        "@fontsource-variable/estedad": "5.3.1",
+        "@fontsource-variable/noto-sans": "5.3.1",
         "@handyweb/core": "0.0.0",
         "@handyweb/tools": "0.0.0",
         "@tailwindcss/vite": "4.3.5",
-        "astro": "7.5.0",
+        "astro": "7.5.2",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "tailwindcss": "4.3.5"
     },
     "devDependencies": {
         "@astrojs/check": "0.9.12",
-        "@types/react": "19.3.3",
+        "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0"
     }
 }
